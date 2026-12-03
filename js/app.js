@@ -1,8 +1,9 @@
 /**
  * KASHBOT AGRI SYSTEMS — ALPINE FIELD-ENGINEERING APPLICATION LOGIC
- * Accessible, zero-dependency ES6 interactivity & kinetic telemetry engine
- * Supports Motion Pause/Play, Hero LiDAR Canvas, AIROS Blueprint Targeting SVG,
- * Catalog View Transitions, Pipeline Progress Rail, Impact Console & Web3Forms
+ * Single-Page Multi-Tab Architecture with Kinetic Telemetry & Graphics
+ * Zero-dependency ES6 interactivity: Multi-Tab View Transitions, Hero LiDAR/Row Canvas,
+ * AIROS Blueprint FX & Auto-Tour, Vector Gallery, Mower Physics Simulator,
+ * Dual-Lane Drift Canvas, Lifecycle Stage Visualizer & Web3Forms AJAX
  */
 
 const AIROS_SUBSYSTEMS = {
@@ -16,7 +17,16 @@ const AIROS_SUBSYSTEMS = {
       ['Droplet VMD', '180 – 240 μm'],
       ['Zone Control', 'Independent multi-tier shutoff'],
       ['Coverage', '3.2m vertical canopy reach']
-    ]
+    ],
+    miniSvg: `
+      <svg viewBox="0 0 260 66" class="mini-schematic-svg">
+        <rect x="8" y="14" width="12" height="42" rx="3" class="mini-svg-frame" />
+        <path d="M22,22 L72,12 L72,32 Z" class="mini-svg-cone" />
+        <path d="M22,44 L72,34 L72,54 Z" class="mini-svg-cone" />
+        <circle cx="96" cy="33" r="18" class="mini-svg-canopy" />
+        <text x="128" y="29" class="mini-svg-label">DUAL-TIER AIR ASSIST</text>
+        <text x="128" y="44" class="mini-svg-sub">180-240 um VMD · ZERO GAP DRIFT</text>
+      </svg>`
   },
   sensors: {
     code: 'SUB-02 // PERCEPTION SUITE',
@@ -28,7 +38,16 @@ const AIROS_SUBSYSTEMS = {
       ['Localization', 'Dual-Antenna RTK-GNSS'],
       ['Canopy Scan', 'Triple ultrasonic + depth vision'],
       ['Obstacle Guard', '360° LiDAR safety envelope']
-    ]
+    ],
+    miniSvg: `
+      <svg viewBox="0 0 260 66" class="mini-schematic-svg">
+        <circle cx="48" cy="33" r="6" fill="#4ADE80" />
+        <circle cx="48" cy="33" r="14" fill="none" stroke="#4ADE80" stroke-width="1.2" stroke-dasharray="3 2" />
+        <circle cx="48" cy="33" r="24" fill="none" stroke="rgba(74,222,128,0.4)" stroke-width="1.1" />
+        <path d="M62,33 L106,18 L106,48 Z" class="mini-svg-cone" />
+        <text x="124" y="29" class="mini-svg-label">DUAL-ANTENNA RTK + SONAR</text>
+        <text x="124" y="44" class="mini-svg-sub">±1.5 CM LOCK · 360° LIDAR ENVELOPE</text>
+      </svg>`
   },
   manifold: {
     code: 'SUB-03 // FLUID MANIFOLD',
@@ -40,7 +59,17 @@ const AIROS_SUBSYSTEMS = {
       ['Actuation', '< 15 ms solenoid response'],
       ['Operating Bar', 'Adjustable 2.0 – 6.5 Bar'],
       ['Tank Material', 'SS-304 corrosion-resistant bay']
-    ]
+    ],
+    miniSvg: `
+      <svg viewBox="0 0 260 66" class="mini-schematic-svg">
+        <rect x="14" y="20" width="88" height="26" rx="5" class="mini-svg-frame" />
+        <rect x="24" y="26" width="14" height="14" rx="2" fill="#4ADE80" opacity="0.8" />
+        <rect x="48" y="26" width="14" height="14" rx="2" fill="#FF6B4A" opacity="0.85" />
+        <rect x="72" y="26" width="14" height="14" rx="2" fill="#4ADE80" opacity="0.8" />
+        <line x1="10" y1="33" x2="108" y2="33" stroke="#9EF5C0" stroke-width="1.5" stroke-dasharray="4 3" />
+        <text x="124" y="29" class="mini-svg-label">50 HZ PWM VALVES</text>
+        <text x="124" y="44" class="mini-svg-sub">2.0 - 6.5 BAR · &lt;15 MS RESPONSE</text>
+      </svg>`
   },
   compute: {
     code: 'SUB-04 // CONTROL CORE',
@@ -52,7 +81,15 @@ const AIROS_SUBSYSTEMS = {
       ['Ingress Rating', 'IP67 dust & moisture sealed'],
       ['Bus Network', 'Triple CAN 2.0B + Ethernet'],
       ['Thermal Envelope', '-20°C to +60°C field duty']
-    ]
+    ],
+    miniSvg: `
+      <svg viewBox="0 0 260 66" class="mini-schematic-svg">
+        <rect x="28" y="16" width="58" height="34" rx="5" class="mini-svg-frame" />
+        <circle cx="57" cy="33" r="8" fill="rgba(217,78,40,0.35)" stroke="#FF6B4A" stroke-width="1.4" />
+        <path d="M12,24 L28,24 M12,42 L28,42 M86,24 L106,24 M86,42 L106,42" stroke="#4ADE80" stroke-width="1.6" stroke-dasharray="4 2" />
+        <text x="124" y="29" class="mini-svg-label">ROS2 / TRIPLE CAN 2.0B</text>
+        <text x="124" y="44" class="mini-svg-sub">IP67 SEALED · -20°C TO +60°C</text>
+      </svg>`
   },
   drivetrain: {
     code: 'SUB-05 // MOBILITY PLATFORM',
@@ -64,7 +101,17 @@ const AIROS_SUBSYSTEMS = {
       ['Drive Train', '4WD independent electric hubs'],
       ['Payload Hitch', 'Up to 180 kg modular bay'],
       ['Endurance', '8 Hours continuous field run']
-    ]
+    ],
+    miniSvg: `
+      <svg viewBox="0 0 260 66" class="mini-schematic-svg">
+        <circle cx="34" cy="36" r="14" fill="none" stroke="#4ADE80" stroke-width="2" />
+        <circle cx="88" cy="36" r="14" fill="none" stroke="#4ADE80" stroke-width="2" />
+        <line x1="34" y1="36" x2="88" y2="36" stroke="#FF6B4A" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="34" cy="36" r="4" fill="#FF6B4A" />
+        <circle cx="88" cy="36" r="4" fill="#FF6B4A" />
+        <text x="124" y="29" class="mini-svg-label">4WD ELECTRIC HUBS</text>
+        <text x="124" y="44" class="mini-svg-sub">180 KG HITCH · 8 HR FIELD DUTY</text>
+      </svg>`
   }
 };
 
@@ -107,8 +154,35 @@ const MOWER_MODES = {
   }
 };
 
+const LIFECYCLE_STAGES = [
+  {
+    code: 'STAGE 01 // FIELD DISCOVERY',
+    title: 'Problem Identification',
+    meta: 'Direct grower interviews, canopy architecture audits & input wastage baseline measurements across Kashmir orchards.'
+  },
+  {
+    code: 'STAGE 02 // CAD & KINEMATICS',
+    title: 'Concept Engineering',
+    meta: '3D chassis kinematics, track-width geometry for trellised rows, and structural finite element analysis.'
+  },
+  {
+    code: 'STAGE 03 // MECHATRONICS BUS',
+    title: 'Hardware Integration',
+    meta: 'Integrating dual RTK-GNSS antennas, ultrasonic arrays, 50Hz PWM manifolds & ROS2/CAN compute nodes.'
+  },
+  {
+    code: 'STAGE 04 // SKUAST-K TRIAL PLOTS',
+    title: 'Prototype Validation',
+    meta: 'Controlled orchard trials in Srinagar measuring spray drift reduction, traction stability & laser burn efficacy.'
+  },
+  {
+    code: 'STAGE 05 // FIELD READINESS',
+    title: 'Refinement & Deployment',
+    meta: 'Iterative enclosure sealing, firmware tuning & reliability verification ahead of grower deployment.'
+  }
+];
+
 let isMotionPaused = false;
-let lidarAnimationControl = null;
 let cursorAnimationControl = null;
 const animationControllers = [];
 
@@ -162,9 +236,7 @@ function runWithViewTransition(updateFn) {
  */
 function calculateImpact(acres) {
   const numericAcres = Number(acres) || 1;
-  // Based on empirical trial data: 255 Liters of chemical wastage avoided per acre per season
   const chemicalSavedLiters = Math.round(numericAcres * 255);
-  // Machine hours saved: ~8 hours saved per acre across full season
   const fuelSavedHours = Math.round(numericAcres * 8);
   const reductionPercent = 85;
 
@@ -175,11 +247,18 @@ function calculateImpact(acres) {
   };
 }
 
-/**
- * Formats a number with comma separators (e.g. 3,825)
- */
 function formatNumber(num) {
   return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /**
@@ -227,7 +306,7 @@ function initMotionToggle() {
 }
 
 /**
- * AIROS First-Visit Boot Sequence Intro
+ * AIROS First-Visit Boot Sequence Intro (Snappy & Immediately Skippable)
  */
 function initBootSequence() {
   if (typeof document === 'undefined' || !document.documentElement) return;
@@ -271,7 +350,7 @@ function initBootSequence() {
           sessionStorage.setItem('kb-booted', '1');
         }
       } catch (_) {}
-    }, 500);
+    }, 450);
   }
 
   lines.forEach((line, idx) => {
@@ -279,10 +358,10 @@ function initBootSequence() {
       if (logEl && !exited) {
         logEl.textContent += (idx > 0 ? '\n' : '') + line;
       }
-    }, idx * 220));
+    }, idx * 155));
   });
 
-  timers.push(setTimeout(finishExit, 1150));
+  timers.push(setTimeout(finishExit, 820));
 
   if (typeof window !== 'undefined') {
     window.addEventListener('keydown', finishExit, { once: true });
@@ -292,135 +371,7 @@ function initBootSequence() {
 }
 
 /**
- * Hero Headline Telemetry Decode Effect
- */
-function initHeadlineDecode() {
-  if (typeof document === 'undefined' || typeof requestAnimationFrame !== 'function') return;
-  const span = document.querySelector('.hero-title .highlight');
-  if (!span) return;
-
-  const targetText = span.textContent || 'High-Altitude';
-  if (isMotionPaused || prefersReducedMotion()) return;
-
-  const upperGlyphs = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
-  const lowerGlyphs = 'abcdefghjklmnprstuvwxyz0123456789';
-  const startDelay = document.documentElement && document.documentElement.classList.contains('is-booting') ? 1350 : 250;
-
-  setTimeout(() => {
-    if (isMotionPaused || prefersReducedMotion()) {
-      span.textContent = targetText;
-      span.removeAttribute('aria-hidden');
-      return;
-    }
-
-    span.setAttribute('aria-hidden', 'true');
-    const duration = 550;
-    const t0 = performance.now();
-
-    function tick(now) {
-      if (isMotionPaused || prefersReducedMotion()) {
-        span.textContent = targetText;
-        span.removeAttribute('aria-hidden');
-        return;
-      }
-
-      const progress = Math.min((now - t0) / duration, 1);
-      const lockedCount = Math.floor(progress * targetText.length);
-      let out = '';
-
-      for (let i = 0; i < targetText.length; i++) {
-        const ch = targetText[i];
-        if (ch === '-' || i < lockedCount) {
-          out += ch;
-        } else {
-          const pool = (ch >= 'A' && ch <= 'Z') ? upperGlyphs : lowerGlyphs;
-          out += pool[Math.floor(Math.random() * pool.length)];
-        }
-      }
-
-      span.textContent = out;
-
-      if (progress < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        span.textContent = targetText;
-        span.removeAttribute('aria-hidden');
-      }
-    }
-
-    requestAnimationFrame(tick);
-  }, startDelay);
-}
-
-/**
- * Synchronize Field Camera Vision Mode across #trials grid and #trial-lightbox
- */
-function applyVisionMode(mode, useTransition) {
-  const safeMode = mode || 'rgb';
-  const trialsSection = document.getElementById('trials');
-  const trialsGrid = document.querySelector('.trials-grid');
-  const trialsButtons = document.querySelectorAll('#trials .vision-btn[data-vision]');
-  const readout = document.getElementById('vision-readout');
-  const lightbox = document.getElementById('trial-lightbox');
-  const lbButtons = document.querySelectorAll('.lightbox-vision-btn[data-lb-vision]');
-
-  const readouts = {
-    rgb: 'SENSOR: RGB OPTICAL',
-    ndvi: 'SENSOR: NDVI MULTISPECTRAL',
-    thermal: 'SENSOR: LWIR THERMAL'
-  };
-
-  const applyDOM = () => {
-    if (trialsSection) trialsSection.setAttribute('data-vision', safeMode);
-    if (lightbox) lightbox.setAttribute('data-vision', safeMode);
-
-    trialsButtons.forEach(b => {
-      const active = b.getAttribute('data-vision') === safeMode;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    lbButtons.forEach(b => {
-      const active = b.getAttribute('data-lb-vision') === safeMode;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    if (readout) {
-      readout.textContent = readouts[safeMode] || readouts.rgb;
-    }
-  };
-
-  if (useTransition && trialsGrid) {
-    trialsGrid.classList.add('vt-vision');
-    const transition = runWithViewTransition(applyDOM);
-    if (transition && transition.finished && typeof transition.finished.finally === 'function') {
-      transition.finished.finally(() => trialsGrid.classList.remove('vt-vision'));
-    } else {
-      trialsGrid.classList.remove('vt-vision');
-    }
-  } else {
-    applyDOM();
-  }
-}
-
-/**
- * Field Trial Camera Vision Modes (RGB / NDVI / Thermal with View Transition Sweep)
- */
-function initVisionModes() {
-  const buttons = document.querySelectorAll('#trials .vision-btn[data-vision]');
-  if (!buttons.length) return;
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-vision') || 'rgb';
-      applyVisionMode(mode, true);
-    });
-  });
-}
-
-/**
- * Hero LiDAR Point-Cloud & Alpine Topographic Sweep Canvas
+ * Hero LiDAR Point-Cloud, Topographic Contours & Autonomous Row Rover Canvas
  */
 function initHeroLidarCanvas() {
   const canvas = document.getElementById('hero-lidar-canvas');
@@ -435,55 +386,82 @@ function initHeroLidarCanvas() {
   let rafId = null;
   let isVisible = true;
   let angle = 0;
+  let roverProgress = 0;
   let pointerX = 0.72;
   let pointerY = 0.45;
 
-  // Deterministic orchard canopy & terrain points
-  const points = Array.from({ length: 46 }, (_, i) => ({
+  const points = Array.from({ length: 48 }, (_, i) => ({
     xNorm: ((i * 37) % 100) / 100,
     yNorm: ((i * 53 + 11) % 100) / 100,
-    radius: 1.3 + (i % 3) * 0.7,
-    isTarget: i % 9 === 0
+    radius: 1.4 + (i % 3) * 0.75,
+    isTarget: i % 8 === 0
   }));
 
   function resize() {
-    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 1200, height: 700 };
+    const rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 1200, height: 650 };
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(rect.width || 800, 320);
-    height = Math.max(rect.height || 600, 320);
+    height = Math.max(rect.height || 560, 320);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  function isDark() {
+    return document.documentElement && document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
   function drawFrame() {
     ctx.clearRect(0, 0, width, height);
 
+    const dark = isDark();
+    const sigRGB = dark ? '74, 222, 128' : '31, 107, 72';
     const originX = width * pointerX;
     const originY = height * pointerY;
-    const maxRadius = Math.hypot(width, height) * 0.55;
+    const maxRadius = Math.hypot(width, height) * 0.52;
 
-    // Subtle Alpine Topographic Wave Contours
-    ctx.lineWidth = 1;
-    for (let ring = 0; ring < 4; ring++) {
-      const yBase = height * (0.28 + ring * 0.16);
+    // Alpine Topographic Elevation Contours
+    ctx.lineWidth = 1.1;
+    for (let ring = 0; ring < 5; ring++) {
+      const yBase = height * (0.22 + ring * 0.15);
       ctx.beginPath();
-      for (let x = 0; x <= width; x += 28) {
+      for (let x = 0; x <= width; x += 26) {
         const wave = Math.sin(x * 0.0055 + angle * 0.8 + ring * 1.1) * 14 +
           Math.cos(x * 0.011 - angle * 0.4) * 7;
         if (x === 0) ctx.moveTo(x, yBase + wave);
         else ctx.lineTo(x, yBase + wave);
       }
-      ctx.strokeStyle = `rgba(74, 222, 128, ${0.045 + ring * 0.012})`;
+      ctx.strokeStyle = `rgba(${sigRGB}, ${(dark ? 0.06 : 0.075) + ring * 0.015})`;
       ctx.stroke();
     }
 
+    // Autonomous Orchard Row Track & Patrolling Rover Dot
+    const trackY = height * 0.84;
+    ctx.beginPath();
+    ctx.setLineDash([6, 6]);
+    ctx.moveTo(width * 0.08, trackY);
+    ctx.lineTo(width * 0.92, trackY);
+    ctx.strokeStyle = `rgba(${sigRGB}, ${dark ? 0.18 : 0.22})`;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const rx = width * (0.08 + roverProgress * 0.84);
+    ctx.beginPath();
+    ctx.arc(rx, trackY, 10 + Math.sin(angle * 4) * 3, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${sigRGB}, 0.28)`;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(rx, trackY, 3.8, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${sigRGB}, 0.85)`;
+    ctx.fill();
+
     // LiDAR Sweep Cone
-    const sweepWidth = 0.42;
+    const sweepWidth = 0.44;
     const grad = ctx.createRadialGradient(originX, originY, 0, originX, originY, maxRadius);
-    grad.addColorStop(0, 'rgba(74, 222, 128, 0.12)');
-    grad.addColorStop(0.55, 'rgba(42, 111, 78, 0.06)');
-    grad.addColorStop(1, 'rgba(11, 16, 13, 0)');
+    grad.addColorStop(0, `rgba(${sigRGB}, ${dark ? 0.14 : 0.12})`);
+    grad.addColorStop(0.55, `rgba(${sigRGB}, ${dark ? 0.06 : 0.05})`);
+    grad.addColorStop(1, `rgba(${sigRGB}, 0)`);
 
     ctx.beginPath();
     ctx.moveTo(originX, originY);
@@ -496,10 +474,10 @@ function initHeroLidarCanvas() {
     ctx.beginPath();
     ctx.moveTo(originX, originY);
     ctx.lineTo(originX + Math.cos(angle) * maxRadius, originY + Math.sin(angle) * maxRadius);
-    ctx.strokeStyle = 'rgba(74, 222, 128, 0.22)';
+    ctx.strokeStyle = `rgba(${sigRGB}, ${dark ? 0.26 : 0.24})`;
     ctx.stroke();
 
-    // Orchard Point Cloud Blips illuminated by Sweep
+    // Orchard Point Cloud Blips
     points.forEach(pt => {
       const px = pt.xNorm * width;
       const py = pt.yNorm * height;
@@ -511,24 +489,25 @@ function initHeroLidarCanvas() {
       ctx.beginPath();
       ctx.arc(px, py, pt.radius, 0, Math.PI * 2);
       ctx.fillStyle = pt.isTarget
-        ? `rgba(217, 78, 40, ${0.22 + lit * 0.65})`
-        : `rgba(74, 222, 128, ${0.12 + lit * 0.55})`;
+        ? `rgba(217, 78, 40, ${0.22 + lit * 0.62})`
+        : `rgba(${sigRGB}, ${0.14 + lit * 0.55})`;
       ctx.fill();
     });
   }
 
   function tick() {
-    if (isMotionPaused || !isVisible || !isElementInActiveView(canvas) || (typeof document !== 'undefined' && document.hidden)) {
+    if (isMotionPaused || !isVisible || (typeof document !== 'undefined' && document.hidden)) {
       rafId = null;
       return;
     }
     angle = (angle + 0.009) % (Math.PI * 2);
+    roverProgress = (roverProgress + 0.0014) % 1;
     drawFrame();
     rafId = requestAnimationFrame(tick);
   }
 
   function start() {
-    if (!rafId && !isMotionPaused && isVisible && isElementInActiveView(canvas)) {
+    if (!rafId && !isMotionPaused && isVisible) {
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -540,22 +519,18 @@ function initHeroLidarCanvas() {
     }
   }
 
-  const homeViewEl = typeof canvas.closest === 'function' ? canvas.closest('.spa-view') : null;
-  lidarAnimationControl = {
+  registerAnimationController({
     start: () => {
-      if (isElementInActiveView(canvas)) {
-        isVisible = true;
-        start();
-      }
+      isVisible = true;
+      start();
     },
     stop,
     resize: () => {
       resize();
       drawFrame();
     },
-    viewEl: homeViewEl
-  };
-  registerAnimationController(lidarAnimationControl);
+    viewEl: null
+  });
 
   resize();
   drawFrame();
@@ -610,7 +585,7 @@ function initHeroTelemetry() {
       if (isMotionPaused) return;
       idx = (idx + 1) % satStates.length;
       satReadout.textContent = satStates[idx];
-    }, 3400);
+    }, 3200);
   }
 
   if (isMotionPaused || prefersReducedMotion() || typeof requestAnimationFrame !== 'function') return;
@@ -622,28 +597,36 @@ function initHeroTelemetry() {
     const pad = parseInt(el.getAttribute('data-pad') || '0', 10);
     if (Number.isNaN(target)) return;
 
-    const duration = 550;
-    const startTime = performance.now();
+    const runCount = () => {
+      const duration = 380;
+      const startTime = performance.now();
 
-    function frame(now) {
-      const p = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = target * eased;
-      let text = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
-      if (pad > 0) text = text.padStart(pad, '0');
-      el.textContent = text;
-      if (p < 1) requestAnimationFrame(frame);
-    }
+      function frame(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = target * (0.4 + 0.6 * eased);
+        let text = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+        if (pad > 0) text = text.padStart(pad, '0');
+        el.textContent = text;
+        if (p < 1) requestAnimationFrame(frame);
+      }
 
-    requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
+    };
+
+    const bootOffset = document.documentElement && document.documentElement.classList.contains('is-booting') ? 760 : 0;
+    if (bootOffset > 0) setTimeout(runCount, bootOffset);
+    else runCount();
   });
 }
 
 /**
- * Initialize Interactive AIROS Hardware Blueprint Hotspots & Targeting SVG
+ * Initialize Interactive AIROS Hardware Blueprint Hotspots, FX Overlays & Auto-Cycle
  */
 function initAirosBlueprint() {
   const hotspotBtns = document.querySelectorAll('[data-hotspot]');
+  const stageEl = document.querySelector('.blueprint-stage');
+  const miniPreview = document.getElementById('hotspot-svg-preview');
   const codeEl = document.getElementById('hotspot-code');
   const titleEl = document.getElementById('hotspot-title');
   const badgeEl = document.getElementById('hotspot-badge');
@@ -652,12 +635,22 @@ function initAirosBlueprint() {
   const leaderLine = document.getElementById('blueprint-leader-line');
   const reticle = document.getElementById('blueprint-reticle');
   const readoutBox = document.querySelector('.blueprint-readout');
+  const autoBtn = document.getElementById('blueprint-auto-btn');
 
   if (!hotspotBtns.length || !titleEl) return;
+
+  const keys = Object.keys(AIROS_SUBSYSTEMS);
+  let activeKey = 'masts';
+  let autoTimer = null;
 
   function selectSubsystem(key) {
     const data = AIROS_SUBSYSTEMS[key];
     if (!data) return;
+    activeKey = key;
+
+    if (stageEl) {
+      stageEl.setAttribute('data-active-sub', key);
+    }
 
     hotspotBtns.forEach(btn => {
       const isMatch = btn.getAttribute('data-hotspot') === key;
@@ -675,6 +668,10 @@ function initAirosBlueprint() {
     if (reticle && data.coords) {
       reticle.setAttribute('cx', String(data.coords[0]));
       reticle.setAttribute('cy', String(data.coords[1]));
+    }
+
+    if (miniPreview && data.miniSvg) {
+      miniPreview.innerHTML = data.miniSvg;
     }
 
     if (readoutBox && !isMotionPaused) {
@@ -695,17 +692,62 @@ function initAirosBlueprint() {
     }
   }
 
+  function stopAutoTour() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    if (autoBtn) autoBtn.setAttribute('aria-pressed', 'false');
+  }
+
   hotspotBtns.forEach(btn => {
     btn.addEventListener('click', () => {
+      stopAutoTour();
       const key = btn.getAttribute('data-hotspot');
       selectSubsystem(key);
+    });
+  });
+
+  if (autoBtn && typeof setInterval === 'function') {
+    autoBtn.addEventListener('click', () => {
+      if (autoTimer) {
+        stopAutoTour();
+        return;
+      }
+      autoBtn.setAttribute('aria-pressed', 'true');
+      autoTimer = setInterval(() => {
+        if (isMotionPaused || !isElementInActiveView(autoBtn)) return;
+        const nextIdx = (keys.indexOf(activeKey) + 1) % keys.length;
+        selectSubsystem(keys[nextIdx]);
+      }, 2800);
+    });
+  }
+}
+
+/**
+ * Vector Graphics Gallery Quick-Jump to Systems Category Tabs
+ */
+function initVectorGallery() {
+  const cards = document.querySelectorAll('.vector-card[data-jump-tab]');
+  if (!cards.length) return;
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const cat = card.getAttribute('data-jump-tab');
+      const targetTab = document.querySelector(`.tabs .tab[data-tab="${cat}"]`);
+      if (targetTab && typeof targetTab.click === 'function') {
+        targetTab.click();
+      }
+      const catalogEl = document.getElementById('technologies');
+      if (catalogEl && typeof catalogEl.scrollIntoView === 'function') {
+        catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 }
 
 /**
  * Initialize Category Tabs (with View Transitions)
- * Supports switching between panels (All, Robotics, Machinery, Spraying, Laser, R&D)
  */
 function initSorrelTabs() {
   const tabsNav = document.querySelector('[data-tabs]');
@@ -794,9 +836,6 @@ function applyActiveFilters() {
   }
 }
 
-/**
- * Initialize Field Filter Chips (with View Transitions)
- */
 function initSorrelFilters() {
   const chips = document.querySelectorAll('.chip[data-diet]');
   if (!chips.length) return;
@@ -812,9 +851,6 @@ function initSorrelFilters() {
   });
 }
 
-/**
- * Initialize Expandable Tech Specification Drawers
- */
 function initItemToggles() {
   const toggles = document.querySelectorAll('[data-toggle]');
   if (!toggles.length) return;
@@ -831,12 +867,22 @@ function initItemToggles() {
 }
 
 /**
- * Initialize 5-Stage Engineering Lifecycle Interactive Nodes & Progress Rail
+ * Initialize 5-Stage Engineering Lifecycle Nodes, Visualizer & Auto-Walk
  */
 function initLifecycle() {
   const stepNodes = document.querySelectorAll('.step-node');
   const railFill = document.getElementById('pipeline-rail-fill');
+  const visCode = document.getElementById('lifecycle-vis-code');
+  const visTitle = document.getElementById('lifecycle-vis-title');
+  const visMeta = document.getElementById('lifecycle-vis-meta');
+  const orbitRing = document.getElementById('lc-active-orbit');
+  const svgNodes = document.querySelectorAll('.lc-node');
+  const autoBtn = document.getElementById('lifecycle-auto-btn');
+
   if (!stepNodes.length) return;
+
+  let currentIdx = 0;
+  let autoTimer = null;
 
   function activateNode(targetNode) {
     let activeIdx = 0;
@@ -846,22 +892,65 @@ function initLifecycle() {
       n.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       if (isActive) activeIdx = idx;
     });
+    currentIdx = activeIdx;
 
     if (railFill && railFill.style) {
       const progress = ((activeIdx + 1) / stepNodes.length).toFixed(2);
       railFill.style.setProperty('--pipeline-progress', progress);
     }
+
+    const stageInfo = LIFECYCLE_STAGES[activeIdx];
+    if (stageInfo) {
+      if (visCode) visCode.textContent = stageInfo.code;
+      if (visTitle) visTitle.textContent = stageInfo.title;
+      if (visMeta) visMeta.textContent = stageInfo.meta;
+    }
+
+    if (orbitRing && orbitRing.style) {
+      orbitRing.style.transform = `translateX(${activeIdx * 54}px)`;
+    }
+
+    svgNodes.forEach((sn, idx) => {
+      sn.classList.toggle('is-on', idx <= activeIdx);
+    });
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    if (autoBtn) autoBtn.setAttribute('aria-pressed', 'false');
   }
 
   stepNodes.forEach(node => {
-    node.addEventListener('click', () => activateNode(node));
+    node.addEventListener('click', () => {
+      stopAuto();
+      activateNode(node);
+    });
     node.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
+        stopAuto();
         activateNode(node);
       }
     });
   });
+
+  if (autoBtn && typeof setInterval === 'function') {
+    autoBtn.addEventListener('click', () => {
+      if (autoTimer) {
+        stopAuto();
+        return;
+      }
+      autoBtn.setAttribute('aria-pressed', 'true');
+      autoTimer = setInterval(() => {
+        if (isMotionPaused || !isElementInActiveView(autoBtn)) return;
+        const nextIdx = (currentIdx + 1) % stepNodes.length;
+        activateNode(stepNodes[nextIdx]);
+      }, 2400);
+    });
+  }
 }
 
 /**
@@ -950,7 +1039,7 @@ function initImpactSlider() {
 }
 
 /**
- * Initialize Dual-Mode Inquiry Form Switcher
+ * Dual-Mode Inquiry Form Switcher
  */
 function initFormSwitcher() {
   const growerBtn = document.getElementById('mode-grower-btn');
@@ -1001,9 +1090,6 @@ function initFormSwitcher() {
   });
 }
 
-/**
- * Generate formatted WhatsApp URL for one-tap inquiry
- */
 function generateWhatsAppInquiryUrl(params) {
   const { name, phone, email, category, org, message } = params;
   const lines = [
@@ -1021,22 +1107,6 @@ function generateWhatsAppInquiryUrl(params) {
   return `https://wa.me/917006613634?text=${encodeURIComponent(fullText)}`;
 }
 
-/**
- * Escape HTML characters to prevent XSS in dynamic DOM insertions
- */
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-/**
- * Initialize Form Submission Handler
- */
 function initInquiryForm() {
   const form = document.getElementById('kashbot-inquiry-form');
   const feedbackMsg = document.getElementById('form-feedback-msg');
@@ -1092,9 +1162,7 @@ function initInquiryForm() {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      if (emailInput) {
-        emailInput.setAttribute('aria-invalid', 'true');
-      }
+      if (emailInput) emailInput.setAttribute('aria-invalid', 'true');
       feedbackMsg.className = 'feedback-msg feedback-msg--alert';
       feedbackMsg.style.display = 'block';
       feedbackMsg.style.background = 'rgba(var(--tomato-rgb), 0.1)';
@@ -1124,9 +1192,7 @@ function initInquiryForm() {
       const response = await fetch(form.action || 'https://api.web3forms.com/submit', {
         method: 'POST',
         body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
+        headers: { 'Accept': 'application/json' }
       });
 
       const data = await response.json();
@@ -1137,9 +1203,8 @@ function initInquiryForm() {
           if (el) el.removeAttribute('aria-invalid');
         });
         const growerBtn = document.getElementById('mode-grower-btn');
-        if (growerBtn && typeof growerBtn.click === 'function') {
-          growerBtn.click();
-        }
+        if (growerBtn && typeof growerBtn.click === 'function') growerBtn.click();
+
         feedbackMsg.className = 'feedback-msg feedback-msg--success';
         feedbackMsg.style.display = 'block';
         feedbackMsg.style.background = 'rgba(var(--herb-rgb), 0.12)';
@@ -1188,9 +1253,6 @@ function initInquiryForm() {
   });
 }
 
-/**
- * Initialize Mobile Navigation Drawer
- */
 function initMobileNav() {
   const openBtn = document.getElementById('mobile-menu-open-btn');
   const closeBtn = document.getElementById('mobile-menu-close-btn');
@@ -1223,17 +1285,9 @@ function initMobileNav() {
     }
   }
 
-  if (openBtn) {
-    openBtn.addEventListener('click', openDrawer);
-  }
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeDrawer);
-  }
-
-  drawerLinks.forEach(link => {
-    link.addEventListener('click', closeDrawer);
-  });
+  if (openBtn) openBtn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
 
   if (typeof document !== 'undefined') {
     document.addEventListener('keydown', (e) => {
@@ -1265,8 +1319,8 @@ function initInteractiveEffects() {
       card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
       card.style.setProperty('--my', `${e.clientY - rect.top}px`);
       if (!prefersReducedMotion()) {
-        const rx = ((relY - 0.5) * -8).toFixed(2);
-        const ry = ((relX - 0.5) * 8).toFixed(2);
+        const rx = ((relY - 0.5) * -6).toFixed(2);
+        const ry = ((relX - 0.5) * 6).toFixed(2);
         card.style.setProperty('--rx', `${rx}deg`);
         card.style.setProperty('--ry', `${ry}deg`);
       }
@@ -1293,9 +1347,6 @@ function initInteractiveEffects() {
   });
 }
 
-/**
- * Precision Targeting Reticle Cursor (Fine Pointer Only, Non-Invasive)
- */
 function initTargetingCursor() {
   if (
     typeof window === 'undefined' ||
@@ -1386,7 +1437,7 @@ function initTargetingCursor() {
     }
 
     const interactive = e.target && typeof e.target.closest === 'function' &&
-      e.target.closest('a, button, [role="button"], .hotspot-btn, .tab, .chip');
+      e.target.closest('a, button, [role="button"], .hotspot-btn, .tab, .chip, .workspace-tab');
     cursor.classList.toggle('is-hovering', Boolean(interactive));
 
     start();
@@ -1400,46 +1451,6 @@ function initTargetingCursor() {
   }
 }
 
-/**
- * Progressive Enhancement IntersectionObserver Scroll Reveal Fallback
- */
-function initScrollRevealFallback() {
-  if (
-    typeof window === 'undefined' ||
-    typeof CSS === 'undefined' ||
-    typeof CSS.supports !== 'function' ||
-    typeof IntersectionObserver !== 'function' ||
-    prefersReducedMotion()
-  ) {
-    return;
-  }
-
-  if (CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
-    return;
-  }
-
-  if (document.documentElement) {
-    document.documentElement.classList.add('js-reveal-fallback');
-  }
-
-  const targets = document.querySelectorAll('.reveal-on-scroll');
-  if (!targets.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  targets.forEach(el => observer.observe(el));
-}
-
-/**
- * Initialize Header Scroll State & ScrollSpy
- */
 function initHeaderScroll() {
   const header = document.getElementById('site-header');
   if (!header || typeof window === 'undefined') return;
@@ -1449,36 +1460,67 @@ function initHeaderScroll() {
   }, { passive: true });
 }
 
-function initScrollSpy() {
-  const contactSection = document.getElementById('contact');
-  const homeView = document.getElementById('view-home');
-  const navLinks = document.querySelectorAll('.site-header .nav-link');
+function applyVisionMode(mode, useTransition) {
+  const safeMode = mode || 'rgb';
+  const trialsSection = document.getElementById('trials');
+  const trialsGrid = document.querySelector('.trials-grid');
+  const trialsButtons = document.querySelectorAll('#trials .vision-btn[data-vision]');
+  const readout = document.getElementById('vision-readout');
+  const lightbox = document.getElementById('trial-lightbox');
+  const lbButtons = document.querySelectorAll('.lightbox-vision-btn[data-lb-vision]');
 
-  if (!contactSection || !homeView || !navLinks.length || typeof window === 'undefined') return;
+  const readouts = {
+    rgb: 'SENSOR: RGB OPTICAL',
+    ndvi: 'SENSOR: NDVI MULTISPECTRAL',
+    thermal: 'SENSOR: LWIR THERMAL'
+  };
 
-  window.addEventListener('scroll', () => {
-    if (homeView.classList.contains('inactive')) return;
-    const scrollPos = window.scrollY + 180;
-    const top = contactSection.offsetTop;
-    const inContact = scrollPos >= top && scrollPos < top + contactSection.offsetHeight;
+  const applyDOM = () => {
+    if (trialsSection) trialsSection.setAttribute('data-vision', safeMode);
+    if (lightbox) lightbox.setAttribute('data-vision', safeMode);
 
-    navLinks.forEach(link => {
-      const target = link.getAttribute('data-scroll-target');
-      const route = link.getAttribute('data-route');
-      if (target === 'contact') {
-        link.classList.toggle('active', inContact);
-      } else if (route === 'home') {
-        link.classList.toggle('active', !inContact);
-      } else {
-        link.classList.remove('active');
-      }
+    trialsButtons.forEach(b => {
+      const active = b.getAttribute('data-vision') === safeMode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-  }, { passive: true });
+
+    lbButtons.forEach(b => {
+      const active = b.getAttribute('data-lb-vision') === safeMode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (readout) {
+      readout.textContent = readouts[safeMode] || readouts.rgb;
+    }
+  };
+
+  if (useTransition && trialsGrid) {
+    trialsGrid.classList.add('vt-vision');
+    const transition = runWithViewTransition(applyDOM);
+    if (transition && transition.finished && typeof transition.finished.finally === 'function') {
+      transition.finished.finally(() => trialsGrid.classList.remove('vt-vision'));
+    } else {
+      trialsGrid.classList.remove('vt-vision');
+    }
+  } else {
+    applyDOM();
+  }
 }
 
-/**
- * Feature-detect discrete display transitions (guards Firefox allow-discrete quirk)
- */
+function initVisionModes() {
+  const buttons = document.querySelectorAll('#trials .vision-btn[data-vision]');
+  if (!buttons.length) return;
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-vision') || 'rgb';
+      applyVisionMode(mode, true);
+    });
+  });
+}
+
 let supportsDisplayTransition;
 function canTransitionDisplay() {
   if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
@@ -1528,13 +1570,9 @@ async function closeTopLayer(element) {
     if (!element.hasAttribute('data-closing')) return;
     element.removeAttribute('data-closing');
   }
-
   element.close();
 }
 
-/**
- * Native <dialog> Full-Screen Field Trial Photo Lightbox
- */
 function initTrialLightbox() {
   const dialog = document.getElementById('trial-lightbox');
   const triggers = document.querySelectorAll('[data-trial-inspect]');
@@ -1624,20 +1662,13 @@ function initTrialLightbox() {
       return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
     };
     let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (e) => {
-      pressedOutside = outside(e);
-    });
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
     dialog.addEventListener('pointerup', (e) => {
-      if (pressedOutside && outside(e)) {
-        closeTopLayer(dialog);
-      }
+      if (pressedOutside && outside(e)) closeTopLayer(dialog);
     });
   }
 }
 
-/**
- * Auto-hide floating WhatsApp CTA when Contact or Footer is visible
- */
 function initFloatingFabAutoHide() {
   if (typeof IntersectionObserver !== 'function' || typeof document === 'undefined') return;
 
@@ -1651,11 +1682,8 @@ function initFloatingFabAutoHide() {
   const activeDockSections = new Set();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        activeDockSections.add(entry.target);
-      } else {
-        activeDockSections.delete(entry.target);
-      }
+      if (entry.isIntersecting) activeDockSections.add(entry.target);
+      else activeDockSections.delete(entry.target);
     });
     fab.classList.toggle('is-docked', activeDockSections.size > 0);
   }, { threshold: 0.08 });
@@ -1663,9 +1691,6 @@ function initFloatingFabAutoHide() {
   dockTargets.forEach(target => observer.observe(target));
 }
 
-/**
- * Interactive Autonomous Grass-Cutting & Laser-Weeding Mower Showcase
- */
 function initLaserMower() {
   const section = document.getElementById('laser-mower');
   const buttons = document.querySelectorAll('.mower-mode-btn[data-mower-mode]');
@@ -1717,7 +1742,7 @@ function initLaserMower() {
 }
 
 /**
- * Sub-Page Hero Canvas Engines (constellation | laser-grid | topography)
+ * Module Banner Canvas Engines (constellation | laser-grid | topography)
  */
 function initPageHeroCanvas() {
   if (typeof document === 'undefined' || typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
@@ -1735,7 +1760,7 @@ function setupHeroCanvasInstance(canvas) {
   if (!ctx) return;
 
   const mode = canvas.getAttribute('data-hero-canvas') || 'constellation';
-  const hero = canvas.closest('.page-hero');
+  const hero = canvas.closest('.module-banner, .page-hero');
   const viewEl = canvas.closest('.spa-view');
   let width = 0;
   let height = 0;
@@ -1767,11 +1792,15 @@ function setupHeroCanvasInstance(canvas) {
     { xNorm: 0.89, yNorm: 0.42, label: 'SRINAGAR 1,585M' }
   ];
 
+  function isDark() {
+    return document.documentElement && document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
   function resize() {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = rect.width || 960;
-    height = rect.height || 340;
+    height = rect.height || 260;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1779,6 +1808,8 @@ function setupHeroCanvasInstance(canvas) {
 
   function drawConstellation() {
     ctx.clearRect(0, 0, width, height);
+    const dark = isDark();
+    const rgb = dark ? '74, 222, 128' : '31, 107, 72';
 
     constNodes.forEach(n => {
       n.xNorm += n.vx;
@@ -1797,11 +1828,11 @@ function setupHeroCanvasInstance(canvas) {
         const by = b.yNorm * height;
         const dist = Math.hypot(bx - ax, by - ay);
         if (dist < 175) {
-          const alpha = (1 - dist / 175) * 0.24;
+          const alpha = (1 - dist / 175) * (dark ? 0.25 : 0.22);
           ctx.beginPath();
           ctx.moveTo(ax, ay);
           ctx.lineTo(bx, by);
-          ctx.strokeStyle = `rgba(74, 222, 128, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
 
@@ -1810,8 +1841,8 @@ function setupHeroCanvasInstance(canvas) {
             const px = ax + (bx - ax) * p;
             const py = ay + (by - ay) * p;
             ctx.beginPath();
-            ctx.arc(px, py, 2, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(158, 245, 192, 0.85)';
+            ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, 0.85)`;
             ctx.fill();
           }
         }
@@ -1820,12 +1851,12 @@ function setupHeroCanvasInstance(canvas) {
       const nearPointer = Math.hypot(pointerX - ax, pointerY - ay) < 120;
       ctx.beginPath();
       ctx.arc(ax, ay, a.label ? 3.5 : 2, 0, Math.PI * 2);
-      ctx.fillStyle = nearPointer ? '#FF8A6B' : 'rgba(74, 222, 128, 0.72)';
+      ctx.fillStyle = nearPointer ? '#D94E28' : `rgba(${rgb}, 0.72)`;
       ctx.fill();
 
       if (a.label) {
         ctx.font = '600 10px "JetBrains Mono", monospace';
-        ctx.fillStyle = 'rgba(245, 246, 242, 0.42)';
+        ctx.fillStyle = dark ? 'rgba(245, 246, 242, 0.45)' : 'rgba(15, 23, 18, 0.42)';
         ctx.fillText(a.label, ax + 7, ay + 3);
       }
     }
@@ -1833,8 +1864,10 @@ function setupHeroCanvasInstance(canvas) {
 
   function drawLaserGrid() {
     ctx.clearRect(0, 0, width, height);
+    const dark = isDark();
+    const rgb = dark ? '74, 222, 128' : '31, 107, 72';
     const originX = width * 0.78;
-    const originY = 24;
+    const originY = 20;
     const activeIdx = Math.floor((t * 0.9) % laserTargets.length);
     const target = laserTargets[activeIdx];
     const tx = target.xNorm * width;
@@ -1845,7 +1878,7 @@ function setupHeroCanvasInstance(canvas) {
     ctx.moveTo(originX, originY);
     ctx.arc(originX, originY, Math.max(width, height) * 0.65, sweepAngle - 0.12, sweepAngle + 0.12);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(74, 222, 128, 0.04)';
+    ctx.fillStyle = `rgba(${rgb}, 0.05)`;
     ctx.fill();
 
     laserTargets.forEach((pt, idx) => {
@@ -1855,13 +1888,13 @@ function setupHeroCanvasInstance(canvas) {
       const ringR = locked ? 10 + Math.sin(t * 8) * 3 : 8;
       ctx.beginPath();
       ctx.arc(px, py, ringR, 0, Math.PI * 2);
-      ctx.strokeStyle = locked ? 'rgba(255, 107, 74, 0.9)' : 'rgba(74, 222, 128, 0.25)';
-      ctx.lineWidth = locked ? 1.5 : 1;
+      ctx.strokeStyle = locked ? 'rgba(217, 78, 40, 0.9)' : `rgba(${rgb}, 0.3)`;
+      ctx.lineWidth = locked ? 1.6 : 1;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(px, py, 3, 0, Math.PI * 2);
-      ctx.fillStyle = locked ? '#FF6B4A' : 'rgba(74, 222, 128, 0.45)';
+      ctx.fillStyle = locked ? '#D94E28' : `rgba(${rgb}, 0.55)`;
       ctx.fill();
     });
 
@@ -1875,25 +1908,28 @@ function setupHeroCanvasInstance(canvas) {
     ctx.beginPath();
     ctx.moveTo(originX, originY);
     ctx.lineTo(tx, ty);
-    ctx.strokeStyle = 'rgba(255, 226, 214, 0.9)';
+    ctx.strokeStyle = dark ? 'rgba(255, 226, 214, 0.9)' : 'rgba(255, 240, 234, 0.95)';
     ctx.lineWidth = 1.1;
     ctx.stroke();
   }
 
   function drawTopography() {
     ctx.clearRect(0, 0, width, height);
+    const dark = isDark();
+    const rgb = dark ? '74, 222, 128' : '31, 107, 72';
     const layers = 6;
+
     for (let l = 0; l < layers; l++) {
       ctx.beginPath();
-      const baseY = height * (0.34 + l * 0.11);
+      const baseY = height * (0.3 + l * 0.12);
       for (let x = 0; x <= width; x += 18) {
         const y = baseY +
-          Math.sin(x * 0.008 + t * (0.45 + l * 0.08) + l * 1.1) * (16 + l * 2) +
-          Math.cos(x * 0.015 - t * 0.35 + l) * 8;
+          Math.sin(x * 0.008 + t * (0.45 + l * 0.08) + l * 1.1) * (15 + l * 2) +
+          Math.cos(x * 0.015 - t * 0.35 + l) * 7;
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = l % 2 === 0 ? 'rgba(74, 222, 128, 0.22)' : 'rgba(159, 174, 163, 0.14)';
+      ctx.strokeStyle = l % 2 === 0 ? `rgba(${rgb}, 0.24)` : `rgba(${rgb}, 0.12)`;
       ctx.lineWidth = 1.4;
       ctx.stroke();
     }
@@ -1904,17 +1940,17 @@ function setupHeroCanvasInstance(canvas) {
       const pulse = ((t * 0.7 + idx * 0.33) % 1);
       ctx.beginPath();
       ctx.arc(bx, by, 4 + pulse * 14, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(74, 222, 128, ${(1 - pulse) * 0.5})`;
+      ctx.strokeStyle = `rgba(${rgb}, ${(1 - pulse) * 0.55})`;
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(bx, by, 3, 0, Math.PI * 2);
-      ctx.fillStyle = '#4ADE80';
+      ctx.fillStyle = `rgb(${rgb})`;
       ctx.fill();
 
       ctx.font = '600 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(245, 246, 242, 0.45)';
+      ctx.fillStyle = dark ? 'rgba(245, 246, 242, 0.5)' : 'rgba(15, 23, 18, 0.5)';
       ctx.fillText(b.label, bx + 8, by + 3);
     });
   }
@@ -2022,7 +2058,6 @@ function initSprayDriftCanvas() {
     const laneBotY = height * 0.77;
     const hx = headNorm * width;
 
-    // Top lane: Conventional continuous blast (excess drift everywhere)
     for (let i = 0; i < 2; i++) {
       particles.push({
         x: hx,
@@ -2034,7 +2069,6 @@ function initSprayDriftCanvas() {
       });
     }
 
-    // Bottom lane: Kashbot AIROS fires ONLY over detected tree canopies
     if (inCanopy(headNorm)) {
       particles.push({
         x: hx,
@@ -2057,15 +2091,13 @@ function initSprayDriftCanvas() {
     const laneBotY = height * 0.77;
     const hx = headNorm * width;
 
-    // Divider line
     ctx.beginPath();
     ctx.moveTo(0, height * 0.5);
     ctx.lineTo(width, height * 0.5);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Draw canopy silhouettes on both lanes
     treeCenters.forEach(cx => {
       const tx = cx * width;
       [laneTopY, laneBotY].forEach((ly, idx) => {
@@ -2081,23 +2113,21 @@ function initSprayDriftCanvas() {
       });
     });
 
-    // Draw moving sprayer nodes
     [laneTopY, laneBotY].forEach((ly, idx) => {
       const firing = idx === 0 || inCanopy(headNorm);
       if (idx === 1 && firing) {
         ctx.beginPath();
         ctx.arc(hx, ly, 14, -0.5, 0.5);
-        ctx.strokeStyle = 'rgba(74, 222, 128, 0.75)';
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.78)';
         ctx.lineWidth = 1.4;
         ctx.stroke();
       }
       ctx.beginPath();
       ctx.rect(hx - 6, ly - 5, 12, 10);
-      ctx.fillStyle = idx === 0 ? 'rgba(255, 255, 255, 0.75)' : (firing ? '#4ADE80' : '#4B584E');
+      ctx.fillStyle = idx === 0 ? 'rgba(255, 255, 255, 0.78)' : (firing ? '#4ADE80' : '#4B584E');
       ctx.fill();
     });
 
-    // Update & render spray droplets
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.x += p.vx;
@@ -2184,6 +2214,7 @@ function initMowerSimulator() {
   const weedsBurnedEl = document.getElementById('sim-weeds-burned');
   const spawnBtn = document.getElementById('sim-spawn-weeds-btn');
   const regrowBtn = document.getElementById('sim-regrow-btn');
+  const speedBtn = document.getElementById('sim-speed-btn');
   const stageTabs = document.querySelectorAll('.mower-stage-tab[data-stage-view]');
   const simPanel = document.getElementById('mower-view-sim');
   const cadPanel = document.getElementById('mower-view-cad');
@@ -2195,8 +2226,9 @@ function initMowerSimulator() {
   let stageActive = true;
   let burnedCount = 0;
   let time = 0;
+  let speedMultiplier = 1;
 
-  let roverX = 0.2; // Normalized 0.08 .. 0.92
+  let roverX = 0.2;
   let roverDir = 1;
   const blades = [];
   const weeds = [];
@@ -2204,7 +2236,7 @@ function initMowerSimulator() {
 
   function createGrass() {
     blades.length = 0;
-    const count = 64;
+    const count = 66;
     for (let i = 0; i < count; i++) {
       blades.push({
         xNorm: 0.03 + (i / (count - 1)) * 0.94,
@@ -2253,8 +2285,8 @@ function initMowerSimulator() {
     const cutEnabled = mode === 'dual' || mode === 'mow';
     const laserEnabled = mode === 'dual' || mode === 'burn';
 
-    time += 0.04;
-    roverX += roverDir * 0.0028;
+    time += 0.04 * speedMultiplier;
+    roverX += roverDir * 0.0028 * speedMultiplier;
     if (roverX > 0.88) {
       roverX = 0.88;
       roverDir = -1;
@@ -2266,10 +2298,9 @@ function initMowerSimulator() {
     const deckXNorm = roverX + roverDir * 0.048;
     const groundY = height * 0.84;
 
-    // Front rotary deck cuts tall grass & emits green clippings
     if (cutEnabled) {
       blades.forEach(b => {
-        if (!b.cut && Math.abs(b.xNorm - deckXNorm) < 0.032) {
+        if (!b.cut && Math.abs(b.xNorm - deckXNorm) < 0.035) {
           b.cut = true;
           b.currentH = 12;
           for (let k = 0; k < 2; k++) {
@@ -2286,7 +2317,6 @@ function initMowerSimulator() {
       });
     }
 
-    // Rear/underbody galvo laser targets nearest living weed within optical bay range
     const laserXNorm = roverX - roverDir * 0.025;
     let activeTarget = null;
     if (laserEnabled) {
@@ -2302,7 +2332,7 @@ function initMowerSimulator() {
 
       if (activeTarget) {
         activeTarget.burning = true;
-        activeTarget.health -= 0.055;
+        activeTarget.health -= 0.055 * speedMultiplier;
         particles.push({
           x: activeTarget.xNorm * width + (Math.random() - 0.5) * 6,
           y: groundY - 10,
@@ -2347,15 +2377,16 @@ function initMowerSimulator() {
 
     const groundY = height * 0.84;
     const rx = roverX * width;
+    const bounce = Math.sin(time * 2.2) * 1.1;
     const chassisW = Math.min(148, width * 0.28);
     const chassisH = 44;
     const wheelR = 14;
     const deckX = rx + roverDir * (chassisW * 0.28);
     const visionX = rx + roverDir * (chassisW * 0.04);
     const laserOriginX = rx - roverDir * (chassisW * 0.16);
-    const laserOriginY = groundY - 46;
+    const laserOriginY = groundY - 46 + bounce;
 
-    // Subtle CAD grid background
+    // CAD grid background + subtle orchard horizon
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
     ctx.lineWidth = 1;
     for (let gx = 0; gx < width; gx += 40) {
@@ -2365,11 +2396,13 @@ function initMowerSimulator() {
       ctx.stroke();
     }
 
-    // Soil line
+    // Soil line & strata
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+    ctx.fillRect(12, groundY, width - 24, height - groundY);
     ctx.beginPath();
     ctx.moveTo(12, groundY);
     ctx.lineTo(width - 12, groundY);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -2380,12 +2413,12 @@ function initMowerSimulator() {
       ctx.beginPath();
       ctx.moveTo(bx - 2, groundY);
       ctx.quadraticCurveTo(bx + sway, groundY - b.currentH, bx + 2, groundY);
-      ctx.strokeStyle = b.cut ? 'rgba(74, 222, 128, 0.52)' : 'rgba(86, 168, 118, 0.86)';
+      ctx.strokeStyle = b.cut ? 'rgba(74, 222, 128, 0.55)' : 'rgba(86, 168, 118, 0.88)';
       ctx.lineWidth = b.cut ? 1.4 : 1.8;
       ctx.stroke();
     });
 
-    // Weeds + thermal burn lock rings + laser beam
+    // Weeds + thermal burn lock rings
     let firingWeed = null;
     weeds.forEach(w => {
       const wx = w.xNorm * width;
@@ -2397,7 +2430,6 @@ function initMowerSimulator() {
         ctx.stroke();
       }
 
-      // Broadleaf weed silhouette
       ctx.beginPath();
       ctx.moveTo(wx, groundY);
       ctx.lineTo(wx - 8, groundY - 13);
@@ -2431,7 +2463,7 @@ function initMowerSimulator() {
       ctx.lineTo(visionX - 24, groundY);
       ctx.lineTo(visionX + 24, groundY);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(74, 222, 128, 0.13)';
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.14)';
       ctx.fill();
     }
 
@@ -2457,15 +2489,15 @@ function initMowerSimulator() {
     // Spinning front rotary cutting deck indicator
     if (cutEnabled) {
       ctx.beginPath();
-      ctx.ellipse(deckX, groundY - 15, 22, 4, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(74, 222, 128, 0.7)';
+      ctx.ellipse(deckX, groundY - 15 + bounce, 22, 4, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.72)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       const bladeSpan = Math.cos(time * 9) * 20;
       ctx.beginPath();
-      ctx.moveTo(deckX - bladeSpan, groundY - 15);
-      ctx.lineTo(deckX + bladeSpan, groundY - 15);
+      ctx.moveTo(deckX - bladeSpan, groundY - 15 + bounce);
+      ctx.lineTo(deckX + bladeSpan, groundY - 15 + bounce);
       ctx.strokeStyle = '#F5F6F2';
       ctx.lineWidth = 2.6;
       ctx.stroke();
@@ -2477,9 +2509,9 @@ function initMowerSimulator() {
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     if (typeof ctx.roundRect === 'function') {
-      ctx.roundRect(rx - chassisW * 0.5, groundY - chassisH - 22, chassisW, chassisH, 8);
+      ctx.roundRect(rx - chassisW * 0.5, groundY - chassisH - 22 + bounce, chassisW, chassisH, 8);
     } else {
-      ctx.rect(rx - chassisW * 0.5, groundY - chassisH - 22, chassisW, chassisH);
+      ctx.rect(rx - chassisW * 0.5, groundY - chassisH - 22 + bounce, chassisW, chassisH);
     }
     ctx.fill();
     ctx.stroke();
@@ -2487,13 +2519,13 @@ function initMowerSimulator() {
     // Lidar / RTK mast
     const mastX = rx + roverDir * (chassisW * 0.12);
     ctx.beginPath();
-    ctx.moveTo(mastX, groundY - chassisH - 22);
-    ctx.lineTo(mastX, groundY - chassisH - 42);
+    ctx.moveTo(mastX, groundY - chassisH - 22 + bounce);
+    ctx.lineTo(mastX, groundY - chassisH - 42 + bounce);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(mastX, groundY - chassisH - 45, 4, 0, Math.PI * 2);
+    ctx.arc(mastX, groundY - chassisH - 45 + bounce, 4, 0, Math.PI * 2);
     ctx.fillStyle = '#4ADE80';
     ctx.fill();
 
@@ -2501,7 +2533,7 @@ function initMowerSimulator() {
     ctx.font = '700 9px "JetBrains Mono", monospace';
     ctx.fillStyle = '#4ADE80';
     ctx.textAlign = 'center';
-    ctx.fillText('AIROS-M // ACTIVE', rx, groundY - chassisH - 2);
+    ctx.fillText('AIROS-M // ACTIVE', rx, groundY - chassisH - 2 + bounce);
     ctx.textAlign = 'start';
 
     // Wheels
@@ -2523,7 +2555,7 @@ function initMowerSimulator() {
       ctx.stroke();
     });
 
-    // Particles (grass clippings & thermal laser embers)
+    // Particles
     particles.forEach(p => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.type === 'ember' ? 2.2 : 2, 0, Math.PI * 2);
@@ -2566,6 +2598,14 @@ function initMowerSimulator() {
       drawFrame();
     }
   });
+
+  if (speedBtn) {
+    speedBtn.addEventListener('click', () => {
+      speedMultiplier = speedMultiplier === 1 ? 1.8 : 1;
+      speedBtn.textContent = speedMultiplier === 1 ? 'Speed: 1x' : 'Speed: 1.8x';
+      speedBtn.setAttribute('aria-pressed', speedMultiplier > 1 ? 'true' : 'false');
+    });
+  }
 
   if (spawnBtn) {
     spawnBtn.addEventListener('click', () => {
@@ -2633,49 +2673,82 @@ function initMowerSimulator() {
 }
 
 /**
- * Single-URL Multi-View SPA Router with State Caching & Same-Document Directional Transitions
+ * Single-Page Multi-Tab Router with Sliding Pill, Directional View Transitions & Keyboard Support
  */
 function initSpaRouter() {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   const views = document.querySelectorAll('.spa-view[data-view]');
   if (!views.length) return;
 
-  const routeOrder = { home: 0, systems: 1, mower: 2, about: 3 };
+  const routeList = ['home', 'systems', 'mower', 'trials', 'about'];
+  const routeOrder = { home: 0, systems: 1, mower: 2, trials: 3, about: 4 };
+  const routeLabels = {
+    home: 'Overview & AIROS',
+    systems: 'Systems Matrix',
+    mower: 'Laser Mower',
+    trials: 'Trials & Impact',
+    about: 'About & Pipeline'
+  };
   const hashAliases = {
     '': 'home',
     home: 'home',
-    hero: 'home',
     overview: 'home',
     'airos-blueprint': 'home',
-    trials: 'home',
-    impact: 'home',
-    incubation: 'home',
-    contact: 'home',
     systems: 'systems',
     technologies: 'systems',
     'motion-schematic': 'systems',
     'laser-mower': 'mower',
     mower: 'mower',
     'mower-architecture': 'mower',
+    trials: 'trials',
+    impact: 'trials',
     about: 'about',
     lifecycle: 'about',
-    'about-incubation': 'about'
-  };
-  const titles = {
-    home: 'Kashbot Agri Systems — Alpine Precision Agricultural Robotics',
-    systems: 'Systems & Research Portfolio — Kashbot Agri Systems',
-    mower: 'Grass-Cutting & Laser-Weeding Mower (R&D) — Kashbot Agri Systems',
-    about: 'About, Pipeline & JKCIP/SKIEE Incubation — Kashbot Agri Systems'
+    incubation: 'about'
   };
   const routeHashes = {
     home: '#home',
     systems: '#systems',
     mower: '#laser-mower',
+    trials: '#trials',
     about: '#about'
   };
 
   let currentView = 'home';
   const navLinks = document.querySelectorAll('.site-header .nav-link');
+  const workspaceTabs = document.querySelectorAll('.workspace-tab[data-route]');
+  const activeIndicatorEl = document.getElementById('workspace-active-label');
+  const prevBtn = document.getElementById('tab-prev-btn');
+  const nextBtn = document.getElementById('tab-next-btn');
+  const prevLabelEl = document.getElementById('tab-prev-label');
+  const nextLabelEl = document.getElementById('tab-next-label');
+  const pagerDots = document.querySelectorAll('.pager-dot[data-dot-route]');
+
+  function syncDockAndPager(viewName) {
+    const idx = routeOrder[viewName] ?? 0;
+    const prevIdx = (idx - 1 + routeList.length) % routeList.length;
+    const nextIdx = (idx + 1) % routeList.length;
+
+    workspaceTabs.forEach(tab => {
+      const match = tab.getAttribute('data-route') === viewName;
+      tab.classList.toggle('is-active', match);
+      tab.setAttribute('aria-selected', match ? 'true' : 'false');
+      tab.setAttribute('tabindex', match ? '0' : '-1');
+    });
+
+    if (activeIndicatorEl) {
+      activeIndicatorEl.textContent = `MODULE 0${idx + 1} / 0${routeList.length}`;
+    }
+
+    if (prevBtn) prevBtn.setAttribute('data-target-route', routeList[prevIdx]);
+    if (nextBtn) nextBtn.setAttribute('data-target-route', routeList[nextIdx]);
+    if (prevLabelEl) prevLabelEl.textContent = routeLabels[routeList[prevIdx]];
+    if (nextLabelEl) nextLabelEl.textContent = routeLabels[routeList[nextIdx]];
+
+    pagerDots.forEach(dot => {
+      dot.classList.toggle('is-active', dot.getAttribute('data-dot-route') === viewName);
+    });
+  }
 
   function updateNavHighlight(viewName, scrollTarget) {
     navLinks.forEach(link => {
@@ -2690,16 +2763,19 @@ function initSpaRouter() {
     });
   }
 
-  function finishFocusAndScroll(targetViewEl, scrollTarget, shouldFocus) {
-    if (scrollTarget) {
-      const el = document.getElementById(scrollTarget);
+  function scrollTargetSection(targetId, scrollToWorkspace) {
+    if (targetId) {
+      const el = document.getElementById(targetId);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
     }
-    if (shouldFocus && targetViewEl && typeof targetViewEl.focus === 'function') {
-      targetViewEl.focus({ preventScroll: true });
+    if (scrollToWorkspace) {
+      const ws = document.getElementById('workspace');
+      if (ws && typeof ws.scrollIntoView === 'function') {
+        ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   }
 
@@ -2708,6 +2784,7 @@ function initSpaRouter() {
     const scrollTarget = opts.scrollTarget || '';
     const animate = opts.animate !== false;
     const pushHash = opts.pushHash !== false;
+    const scrollToWorkspace = Boolean(opts.scrollToWorkspace);
     const isSameView = viewName === currentView;
     const targetViewEl = document.getElementById(`view-${viewName}`);
     if (!targetViewEl) return;
@@ -2721,11 +2798,8 @@ function initSpaRouter() {
 
     if (isSameView) {
       updateNavHighlight(viewName, scrollTarget);
-      if (scrollTarget) {
-        finishFocusAndScroll(targetViewEl, scrollTarget, false);
-      } else if (typeof window.scrollTo === 'function') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      syncDockAndPager(viewName);
+      scrollTargetSection(scrollTarget, scrollToWorkspace);
       return;
     }
 
@@ -2736,24 +2810,17 @@ function initSpaRouter() {
       views.forEach(v => {
         const match = v.getAttribute('data-view') === viewName;
         v.classList.toggle('inactive', !match);
-        v.classList.remove('is-entering');
+        v.classList.remove('is-entering', 'is-entering-forward', 'is-entering-backward', 'animate-children');
         v.setAttribute('aria-hidden', match ? 'false' : 'true');
         if (match) v.removeAttribute('inert');
         else v.setAttribute('inert', 'inert');
       });
 
       updateNavHighlight(viewName, scrollTarget);
-      if (titles[viewName]) document.title = titles[viewName];
+      syncDockAndPager(viewName);
 
-      // Replay staggered header entrance inside the newly visible view
-      targetViewEl.querySelectorAll('.page-stagger').forEach(el => {
-        el.style.animation = 'none';
-        void el.offsetWidth;
-        el.style.animation = '';
-      });
-
-      if (!scrollTarget && typeof window.scrollTo === 'function') {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+      if (animate && !isMotionPaused && !prefersReducedMotion()) {
+        targetViewEl.classList.add('animate-children');
       }
 
       syncViewCanvases();
@@ -2778,28 +2845,51 @@ function initSpaRouter() {
       if (transition && transition.finished && typeof transition.finished.finally === 'function') {
         transition.finished.finally(() => {
           syncViewCanvases();
-          finishFocusAndScroll(targetViewEl, scrollTarget, true);
+          scrollTargetSection(scrollTarget, scrollToWorkspace);
         });
       } else {
-        finishFocusAndScroll(targetViewEl, scrollTarget, true);
+        scrollTargetSection(scrollTarget, scrollToWorkspace);
       }
     } else {
       applyDom();
       if (animate && !isMotionPaused && !prefersReducedMotion()) {
-        targetViewEl.classList.add('is-entering');
+        targetViewEl.classList.add(direction === 'forward' ? 'is-entering-forward' : 'is-entering-backward');
       }
-      finishFocusAndScroll(targetViewEl, scrollTarget, true);
+      scrollTargetSection(scrollTarget, scrollToWorkspace);
     }
   }
 
+  // Click delegation for tab buttons, header nav, portal cards, footer links, and contact anchors
   document.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target && typeof e.target.closest === 'function' ? e.target.closest('a[data-route]') : null;
-    if (!link) return;
+
+    const contactOnly = e.target && typeof e.target.closest === 'function'
+      ? e.target.closest('a[data-scroll-target]:not([data-route])')
+      : null;
+
+    if (contactOnly) {
+      e.preventDefault();
+      const targetId = contactOnly.getAttribute('data-scroll-target');
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer && drawer.classList.contains('is-open')) {
+        const closeBtn = document.getElementById('mobile-menu-close-btn');
+        if (closeBtn) closeBtn.click();
+      }
+      updateNavHighlight(currentView, targetId);
+      scrollTargetSection(targetId, false);
+      return;
+    }
+
+    const trigger = e.target && typeof e.target.closest === 'function'
+      ? e.target.closest('[data-route]')
+      : null;
+    if (!trigger) return;
 
     e.preventDefault();
-    const targetRoute = link.getAttribute('data-route') || 'home';
-    const scrollTarget = link.getAttribute('data-scroll-target') || '';
+    const targetRoute = trigger.getAttribute('data-route') || 'home';
+    const scrollTarget = trigger.getAttribute('data-scroll-target') || '';
+    const isWorkspaceTab = trigger.classList.contains('workspace-tab');
+    const isBrand = trigger.classList.contains('brand');
 
     const drawer = document.getElementById('mobile-drawer');
     if (drawer && drawer.classList.contains('is-open')) {
@@ -2807,8 +2897,73 @@ function initSpaRouter() {
       if (closeBtn) closeBtn.click();
     }
 
-    switchView(targetRoute, { scrollTarget, pushHash: true, animate: true });
+    if (isBrand) {
+      switchView('home', { pushHash: true, animate: true, scrollToWorkspace: false });
+      if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    switchView(targetRoute, {
+      scrollTarget,
+      pushHash: true,
+      animate: true,
+      scrollToWorkspace: !isWorkspaceTab && !scrollTarget
+    });
+
+    if (isWorkspaceTab && typeof trigger.scrollIntoView === 'function') {
+      try {
+        trigger.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      } catch (_) {}
+    }
   });
+
+  // Sequential Prev / Next Pager Buttons
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const r = prevBtn.getAttribute('data-target-route') || 'about';
+      switchView(r, { pushHash: true, animate: true, scrollToWorkspace: true });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const r = nextBtn.getAttribute('data-target-route') || 'systems';
+      switchView(r, { pushHash: true, animate: true, scrollToWorkspace: true });
+    });
+  }
+
+  // WAI-ARIA Tablist Keyboard Navigation (ArrowLeft / ArrowRight / Home / End)
+  const tablistEl = document.getElementById('workspace-tablist');
+  if (tablistEl) {
+    tablistEl.addEventListener('keydown', (e) => {
+      const activeTab = document.activeElement;
+      const idx = Array.from(workspaceTabs).indexOf(activeTab);
+      if (idx === -1) return;
+
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % workspaceTabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + workspaceTabs.length) % workspaceTabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = workspaceTabs.length - 1;
+
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const nextTab = workspaceTabs[nextIdx];
+        nextTab.focus();
+        switchView(nextTab.getAttribute('data-route'), { pushHash: true, animate: true, scrollToWorkspace: false });
+      }
+    });
+  }
+
+  // ScrollSpy highlights Contact when scrolled to Contact Desk
+  const contactSection = document.getElementById('contact');
+  if (contactSection) {
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 220;
+      const top = contactSection.offsetTop;
+      const inContact = scrollPos >= top && scrollPos < top + contactSection.offsetHeight;
+      updateNavHighlight(currentView, inContact ? 'contact' : '');
+    }, { passive: true });
+  }
 
   const backTopBtn = document.getElementById('back-to-top-btn');
   if (backTopBtn) {
@@ -2822,12 +2977,23 @@ function initSpaRouter() {
 
   function applyHashFromLocation(animate) {
     const raw = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    if (raw === 'contact') {
+      scrollTargetSection('contact', false);
+      return;
+    }
     const targetRoute = hashAliases[raw] || 'home';
-    const isSubSection = raw && raw !== 'home' && raw !== 'systems' && raw !== 'laser-mower' && raw !== 'mower' && raw !== 'about';
+    const isSubSection = raw && !['home', 'systems', 'laser-mower', 'mower', 'trials', 'about'].includes(raw);
     const scrollTarget = isSubSection ? raw : '';
-    switchView(targetRoute, { scrollTarget, pushHash: false, animate });
+    const shouldScrollWorkspace = Boolean(raw && raw !== 'home');
+    switchView(targetRoute, {
+      scrollTarget,
+      pushHash: false,
+      animate,
+      scrollToWorkspace: shouldScrollWorkspace && !scrollTarget
+    });
   }
 
+  syncDockAndPager('home');
   window.addEventListener('hashchange', () => applyHashFromLocation(true));
   if (window.location.hash) {
     applyHashFromLocation(false);
@@ -2835,7 +3001,7 @@ function initSpaRouter() {
 }
 
 /**
- * Light (Default) / Dark Theme Toggle with <meta name="color-scheme"> + localStorage sync
+ * Light (Default) / Dark Theme Toggle
  */
 function initThemeToggle() {
   if (typeof document === 'undefined' || !document.documentElement) return;
@@ -2855,21 +3021,17 @@ function initThemeToggle() {
 
   function applyTheme(theme, persist) {
     const normalized = theme === 'dark' ? 'dark' : 'light';
-    if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute('content', normalized);
-    }
+    if (colorSchemeMeta) colorSchemeMeta.setAttribute('content', normalized);
     document.documentElement.setAttribute('data-theme', normalized);
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', normalized === 'dark' ? '#0B100D' : '#F5F6F2');
+      themeColorMeta.setAttribute('content', normalized === 'dark' ? '#0B100D' : '#F4F6F1');
     }
     toggleButtons.forEach((btn) => {
       btn.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
     });
     if (persist) {
       try {
-        if (window.localStorage) {
-          window.localStorage.setItem(STORAGE_KEY, normalized);
-        }
+        if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, normalized);
       } catch (_) {}
     }
   }
@@ -2904,9 +3066,9 @@ if (typeof document !== 'undefined') {
     initPageHeroCanvas();
     initSprayDriftCanvas();
     initMowerSimulator();
-    initHeadlineDecode();
     initHeroTelemetry();
     initAirosBlueprint();
+    initVectorGallery();
     initLaserMower();
     initSorrelTabs();
     initSorrelFilters();
@@ -2921,8 +3083,6 @@ if (typeof document !== 'undefined') {
     initFloatingFabAutoHide();
     initInteractiveEffects();
     initTargetingCursor();
-    initScrollRevealFallback();
     initHeaderScroll();
-    initScrollSpy();
   });
 }

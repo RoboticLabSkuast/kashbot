@@ -59,7 +59,12 @@ const requiredClasses = [
   '@property --rim-angle',
   'active-view-transition-type',
   '.mower-sim-canvas',
-  '.drift-sim-canvas'
+  '.drift-sim-canvas',
+  '.workspace-dock',
+  '.workspace-tab',
+  '.vector-gallery-grid',
+  '.lifecycle-visualizer',
+  '.viewfinder-oscilloscope'
 ];
 
 let failed = false;
