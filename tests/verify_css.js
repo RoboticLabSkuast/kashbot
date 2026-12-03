@@ -43,7 +43,9 @@ const requiredClasses = [
   '.contour-line',
   '.target-cursor',
   '.impact-gauge',
-  '.boot-screen'
+  '.boot-screen',
+  '.incubation-section',
+  '.incubation-card'
 ];
 
 let failed = false;

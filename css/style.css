@@ -346,6 +346,7 @@ body.motion-paused *::after {
 .hero-grid>*,
 .overview-grid>*,
 .blueprint-shell>*,
+.incubation-grid>*,
 .trials-grid>*,
 .impact-grid>*,
 .contact-card>*,
@@ -1119,11 +1120,18 @@ body.motion-paused *::after {
   border-bottom: 1px solid var(--line);
 }
 
+.institutional-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
 .institutional-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 1.5rem;
   padding: 0.55rem 0.95rem;
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1131,6 +1139,13 @@ body.motion-paused *::after {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--ink-soft);
+}
+
+.institutional-pill--accent {
+  border-color: rgba(var(--herb-rgb), 0.35);
+  background: rgba(var(--herb-rgb), 0.06);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .institutional-pill .pulse-dot {
@@ -3161,6 +3176,188 @@ body.motion-paused *::after {
 }
 
 /* ==========================================================================
+   INCUBATION & ECOSYSTEM SUPPORT (JKCIP & SKIEE)
+   ========================================================================== */
+.incubation-section {
+  position: relative;
+  padding: 5.25rem 0;
+  background: var(--void);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(var(--herb-rgb), 0.16), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  color: var(--ink-light);
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  overflow: clip;
+}
+
+.incubation-header {
+  max-width: 48rem;
+  margin-bottom: 2.75rem;
+}
+
+.incubation-lead {
+  margin-top: 1rem;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--ink-light-muted);
+}
+
+.incubation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.incubation-card {
+  background: linear-gradient(160deg, rgba(24, 35, 28, 0.92), rgba(13, 19, 16, 0.96));
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 1.25rem;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-dark);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.incubation-card:hover {
+  border-color: rgba(var(--signal-bright-rgb), 0.48);
+}
+
+.incubation-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.incubation-crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--signal-bright-rgb), 0.08);
+  border: 1px solid rgba(var(--signal-bright-rgb), 0.3);
+  color: var(--signal-bright);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.incubation-crest--skiee {
+  background: rgba(var(--tomato-rgb), 0.1);
+  border-color: rgba(var(--tomato-rgb), 0.35);
+  color: #FF8A6B;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .incubation-crest::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 1.05rem;
+    border: 1px solid currentColor;
+    opacity: 0.15;
+    animation: crest-breathe 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes crest-breathe {
+    0%, 100% { opacity: 0.12; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.04); }
+  }
+}
+
+.incubation-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(var(--signal-bright-rgb), 0.1);
+  border: 1px solid rgba(var(--signal-bright-rgb), 0.32);
+  color: var(--signal-bright);
+  white-space: nowrap;
+}
+
+.incubation-badge--amber {
+  background: rgba(var(--tomato-rgb), 0.14);
+  border-color: rgba(var(--tomato-rgb), 0.38);
+  color: #FF9478;
+}
+
+.incubation-acronym {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--paper);
+  margin-bottom: 0.65rem;
+}
+
+.incubation-full-name {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--signal-bright);
+  margin-bottom: 0.95rem;
+}
+
+.incubation-desc {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--ink-light-muted);
+  margin-bottom: 1.6rem;
+}
+
+.incubation-meta {
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px dashed var(--line-dark-strong);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-light-muted);
+}
+
+.incubation-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line-dark);
+  border-radius: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-light-muted);
+}
+
+.bridge-item strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.bridge-dot {
+  color: var(--signal-bright);
+}
+
+/* ==========================================================================
    CONTACT & INQUIRY SECTION
    ========================================================================== */
 .contact-section {
@@ -3563,6 +3760,7 @@ body.motion-paused *::after {
   .overview-grid,
   .blueprint-shell,
   .schematic-grid,
+  .incubation-grid,
   .trials-grid,
   .impact-grid,
   .contact-card {
@@ -3637,9 +3835,18 @@ body.motion-paused *::after {
   }
 
   .impact-console,
+  .incubation-card,
   .contact-left,
   .contact-right {
     padding: 1.5rem;
+  }
+
+  .incubation-bridge {
+    padding: 0.95rem 1.1rem;
+  }
+
+  .bridge-dot {
+    display: none;
   }
 
   .controls-sticky-wrap {
