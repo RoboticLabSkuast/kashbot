@@ -68,6 +68,45 @@ const AIROS_SUBSYSTEMS = {
   }
 };
 
+const MOWER_MODES = {
+  dual: {
+    code: 'MODE-01 // SYNCHRONIZED PASS',
+    badge: 'CUT + BURN ACTIVE',
+    title: 'Simultaneous Grass Mowing & Laser Weed Burn',
+    desc: 'In a single autonomous traverse, the front electric rotary deck trims overgrown grass while the rear AI-guided laser optical unit targets and thermally burns invasive weed meristems beneath the enclosed chassis skirt.',
+    specs: [
+      ['Cutting Deck', 'Brushless rotary (35–90 mm)'],
+      ['Thermal Laser', 'Galvo-steered meristem burn'],
+      ['Detection Loop', '< 20 ms edge weed vision'],
+      ['Herbicide Load', '0.0 kg · zero soil residue']
+    ]
+  },
+  mow: {
+    code: 'MODE-02 // MECHANICAL CUT DECK',
+    badge: 'ROTARY MOW ACTIVE',
+    title: 'Front Electric Rotary Grass Cutting',
+    desc: 'High-torque brushless rotary blade assembly trims tall orchard inter-row grass and uneven lawn growth evenly, clearing canopy overgrowth ahead of the vision sensor.',
+    specs: [
+      ['Cut Height', 'Adjustable 35 – 90 mm deck'],
+      ['Drive Motor', 'Direct brushless electric hub'],
+      ['Turf Action', 'Mulching airflow containment'],
+      ['Terrain', 'Orchard inter-rows & turf']
+    ]
+  },
+  burn: {
+    code: 'MODE-03 // PRECISION PHOTONICS',
+    badge: 'LASER WEED BURN',
+    title: 'Targeted Optical Thermal Weed Burning',
+    desc: 'RGB-NIR camera identifies weeds among healthy grass in milliseconds while dual-axis galvo mirrors steer focused laser pulses onto weed growth points inside the shielded optical bay.',
+    specs: [
+      ['Spot Precision', '±0.8 mm galvo mirror lock'],
+      ['Crop Safety', 'Edge AI spares healthy turf'],
+      ['Enclosure', 'Full underside light skirt'],
+      ['Chemical Use', '100% Herbicide-free burn']
+    ]
+  }
+};
+
 let isMotionPaused = false;
 let lidarAnimationControl = null;
 let cursorAnimationControl = null;
@@ -1574,6 +1613,59 @@ function initFloatingFabAutoHide() {
   dockTargets.forEach(target => observer.observe(target));
 }
 
+/**
+ * Interactive Autonomous Grass-Cutting & Laser-Weeding Mower Showcase
+ */
+function initLaserMower() {
+  const section = document.getElementById('laser-mower');
+  const buttons = document.querySelectorAll('.mower-mode-btn[data-mower-mode]');
+  const codeEl = document.getElementById('mower-mode-code');
+  const badgeEl = document.getElementById('mower-mode-badge');
+  const titleEl = document.getElementById('mower-mode-title');
+  const descEl = document.getElementById('mower-mode-desc');
+  const specsEl = document.getElementById('mower-mode-specs');
+  const readoutBox = document.querySelector('.mower-readout');
+
+  if (!section || !buttons.length || !titleEl) return;
+
+  function selectMowerMode(modeKey) {
+    const data = MOWER_MODES[modeKey];
+    if (!data) return;
+
+    section.setAttribute('data-mower-mode', modeKey);
+
+    buttons.forEach(btn => {
+      const isActive = btn.getAttribute('data-mower-mode') === modeKey;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    if (readoutBox && !isMotionPaused) {
+      readoutBox.classList.remove('is-switching');
+      void readoutBox.offsetWidth;
+      readoutBox.classList.add('is-switching');
+    }
+
+    if (codeEl) codeEl.textContent = data.code;
+    if (badgeEl) badgeEl.textContent = data.badge;
+    if (titleEl) titleEl.textContent = data.title;
+    if (descEl) descEl.textContent = data.desc;
+
+    if (specsEl && typeof document !== 'undefined') {
+      specsEl.innerHTML = data.specs
+        .map(([label, val]) => `<div class="spec-item"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(val)}</dd></div>`)
+        .join('');
+    }
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const modeKey = btn.getAttribute('data-mower-mode') || 'dual';
+      selectMowerMode(modeKey);
+    });
+  });
+}
+
 // Global DOM Initialization
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
@@ -1583,6 +1675,7 @@ if (typeof document !== 'undefined') {
     initHeadlineDecode();
     initHeroTelemetry();
     initAirosBlueprint();
+    initLaserMower();
     initSorrelTabs();
     initSorrelFilters();
     initItemToggles();

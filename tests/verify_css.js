@@ -48,7 +48,9 @@ const requiredClasses = [
   '.incubation-card',
   '.trial-lightbox',
   '.trial-inspect-btn',
-  '.is-docked'
+  '.is-docked',
+  '.mower-section',
+  '.mower-svg'
 ];
 
 let failed = false;

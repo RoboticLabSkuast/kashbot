@@ -362,6 +362,7 @@ body.motion-paused *::after {
 .hero-grid>*,
 .overview-grid>*,
 .blueprint-shell>*,
+.mower-shell>*,
 .incubation-grid>*,
 .trials-grid>*,
 .impact-grid>*,
@@ -2801,6 +2802,588 @@ body.motion-paused *::after {
 }
 
 /* ==========================================================================
+   ACTIVE R&D SHOWCASE: GRASS-CUTTING & LASER-WEEDING MOWER
+   ========================================================================== */
+.mower-section {
+  position: relative;
+  padding: 5.25rem 0;
+  background: var(--void);
+  background-image:
+    radial-gradient(ellipse 58% 48% at 24% 12%, rgba(var(--tomato-rgb), 0.12), transparent 68%),
+    radial-gradient(ellipse 58% 48% at 78% 85%, rgba(var(--herb-rgb), 0.14), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  color: var(--ink-light);
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  overflow: clip;
+}
+
+.mower-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.mower-lead {
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-light-muted);
+}
+
+.mower-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.mower-stage {
+  background: #070B09;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-dark);
+}
+
+.stage-meta--dark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-light-muted);
+}
+
+.mower-rd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(var(--tomato-rgb), 0.14);
+  border: 1px solid rgba(var(--tomato-rgb), 0.42);
+  color: #FF9478;
+  font-weight: 600;
+}
+
+.mower-canvas {
+  background: rgba(11, 16, 13, 0.85);
+  border: 1px solid var(--line-dark);
+  border-radius: 0.95rem;
+  padding: 0.65rem;
+  overflow: hidden;
+}
+
+.mower-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mower-svg-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--signal-bright);
+}
+
+.mower-svg-tag--right {
+  fill: var(--ink-light-muted);
+}
+
+.mower-svg-subtag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  fill: var(--ink-light-muted);
+}
+
+.mower-soil-line {
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.5;
+}
+
+.mower-turf-cut path {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.78;
+}
+
+.mower-turf-tall path {
+  fill: none;
+  stroke: #56A876;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.mower-safe-grass {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.mower-weed-leaf {
+  fill: none;
+  stroke: #FF8A6B;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.mower-weed-core {
+  fill: var(--tomato);
+}
+
+.mower-lock-ring {
+  fill: none;
+  stroke: var(--tomato);
+  stroke-width: 1.3;
+  stroke-dasharray: 3.5 3;
+  opacity: 0.75;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mower-burn-ring {
+  fill: rgba(var(--tomato-rgb), 0.25);
+  stroke: #FF6B4A;
+  stroke-width: 1.3;
+  opacity: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mower-vision-cone {
+  fill: rgba(var(--signal-bright-rgb), 0.14);
+  stroke: rgba(var(--signal-bright-rgb), 0.45);
+  stroke-width: 1;
+}
+
+.mower-vision-scanline {
+  stroke: var(--signal-bright);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.mower-module-housing {
+  fill: #18231D;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.3;
+}
+
+.mower-laser-emitter {
+  fill: var(--tomato);
+}
+
+.mower-laser-beam {
+  stroke: #FF5D3A;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.mower-laser-core {
+  stroke: #FFE2D6;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+
+.mower-deck-housing {
+  fill: #14221B;
+  stroke: rgba(var(--signal-bright-rgb), 0.45);
+  stroke-width: 1.5;
+}
+
+.mower-blade-bar {
+  stroke: #E4EDE7;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.mower-blade-hub {
+  fill: var(--signal-bright);
+}
+
+.mower-cut-arc {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  opacity: 0.75;
+}
+
+.mower-clipping {
+  fill: #9EF5C0;
+  opacity: 0.85;
+}
+
+.mower-chassis {
+  fill: #17231C;
+  stroke: rgba(255, 255, 255, 0.38);
+  stroke-width: 1.75;
+}
+
+.mower-battery-bay {
+  fill: #0E1612;
+  stroke: rgba(var(--signal-bright-rgb), 0.45);
+  stroke-width: 1.25;
+}
+
+.mower-chassis-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--signal-bright);
+}
+
+.mower-skirt-glass {
+  fill: rgba(var(--herb-rgb), 0.06);
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.mower-skirt-seal {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.mower-mast-pole {
+  stroke: rgba(255, 255, 255, 0.48);
+  stroke-width: 2.2;
+}
+
+.mower-lidar-puck {
+  fill: #1C2B23;
+  stroke: var(--signal-bright);
+  stroke-width: 1.4;
+}
+
+.mower-rtk-beacon {
+  fill: var(--signal-bright);
+}
+
+.mower-vision-lens {
+  fill: var(--signal-bright);
+}
+
+.mower-wheel-tire {
+  fill: #121A15;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 2.2;
+}
+
+.mower-wheel-spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mower-wheel-hub {
+  fill: #24382C;
+  stroke: var(--signal-bright);
+  stroke-width: 1.5;
+}
+
+.mower-wheel-spoke {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.4;
+}
+
+.mower-callout-line {
+  stroke: rgba(var(--tomato-rgb), 0.72);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.mower-callout-line--green {
+  stroke: rgba(var(--signal-bright-rgb), 0.7);
+}
+
+.mower-callout-text {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  fill: #FF9478;
+}
+
+.mower-callout-text--green {
+  fill: var(--signal-bright);
+}
+
+/* Mode Focus States */
+.mower-cut-group,
+.mower-vision-group,
+.mower-laser-group {
+  transition: opacity 0.35s var(--ease);
+}
+
+.mower-section[data-mower-mode="mow"] .mower-laser-group {
+  opacity: 0.16;
+}
+
+.mower-section[data-mower-mode="mow"] .mower-vision-group {
+  opacity: 0.28;
+}
+
+.mower-section[data-mower-mode="burn"] .mower-cut-group {
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mower-blade-spin {
+    animation: mower-spin 0.42s linear infinite;
+  }
+
+  .mower-wheel-spokes {
+    animation: mower-spin 4.2s linear infinite;
+  }
+
+  @keyframes mower-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .mower-lock-ring {
+    animation: mower-spin 5s linear infinite;
+  }
+
+  .mower-lock-ring--2 {
+    animation-direction: reverse;
+  }
+
+  .mower-laser-beam,
+  .mower-laser-core {
+    animation: mower-laser-pulse 1.5s ease-in-out infinite;
+  }
+
+  .mower-laser-beam--b {
+    animation-delay: 0.55s;
+  }
+
+  @keyframes mower-laser-pulse {
+    0%, 100% {
+      opacity: 0.25;
+    }
+    45%, 65% {
+      opacity: 1;
+    }
+  }
+
+  .mower-burn-ring {
+    animation: mower-burn-glow 1.5s ease-out infinite;
+  }
+
+  .mower-burn-ring--2 {
+    animation-delay: 0.55s;
+  }
+
+  @keyframes mower-burn-glow {
+    0%, 100% {
+      transform: scale(0.8);
+      opacity: 0.2;
+    }
+    50% {
+      transform: scale(1.25);
+      opacity: 0.9;
+    }
+  }
+
+  .mower-vision-cone {
+    animation: mower-vision-breathe 2.6s ease-in-out infinite;
+  }
+
+  @keyframes mower-vision-breathe {
+    0%, 100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  .mower-clipping {
+    animation: mower-clipping-drift 0.95s ease-out infinite;
+  }
+
+  .mower-clipping--2 {
+    animation-delay: 0.3s;
+  }
+
+  .mower-clipping--3 {
+    animation-delay: 0.6s;
+  }
+
+  @keyframes mower-clipping-drift {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0.95;
+    }
+    100% {
+      transform: translate(-14px, -10px);
+      opacity: 0;
+    }
+  }
+}
+
+.mower-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mower-mode-btn {
+  flex: 1 1 auto;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-light-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.mower-mode-btn:hover {
+  color: var(--paper);
+  border-color: rgba(var(--signal-bright-rgb), 0.45);
+}
+
+.mower-mode-btn.is-active,
+.mower-mode-btn[aria-pressed="true"] {
+  background: rgba(var(--herb-rgb), 0.3);
+  border-color: var(--signal-bright);
+  color: var(--signal-bright);
+}
+
+.mower-mode-btn[data-mower-mode="burn"].is-active {
+  background: rgba(var(--tomato-rgb), 0.22);
+  border-color: var(--tomato);
+  color: #FF9478;
+}
+
+.mower-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.mower-readout {
+  background: var(--void-elevated);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 1.25rem;
+  padding: 1.6rem;
+  box-shadow: var(--shadow-dark);
+}
+
+.mower-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 0.24rem 0.62rem;
+  border-radius: 0.4rem;
+  background: rgba(var(--signal-bright-rgb), 0.14);
+  border: 1px solid rgba(var(--signal-bright-rgb), 0.38);
+  color: var(--signal-bright);
+  white-space: nowrap;
+}
+
+.mower-section[data-mower-mode="burn"] .mower-status-badge {
+  background: rgba(var(--tomato-rgb), 0.18);
+  border-color: rgba(var(--tomato-rgb), 0.48);
+  color: #FF9478;
+}
+
+.mower-readout-title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--paper);
+  margin: 0.75rem 0 0.65rem;
+}
+
+.mower-readout-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-light-muted);
+  margin-bottom: 1.15rem;
+}
+
+.mower-readout .spec-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line-dark);
+}
+
+.mower-readout .spec-item dt {
+  color: var(--ink-light-muted);
+}
+
+.mower-readout .spec-item dd {
+  color: var(--paper);
+}
+
+.mower-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.mower-step-card {
+  background: var(--void-elevated);
+  border: 1px solid var(--line-dark);
+  border-radius: 0.85rem;
+  padding: 1rem;
+}
+
+.mower-step-idx {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--signal-bright);
+  margin-bottom: 0.4rem;
+}
+
+.mower-step-card:last-child .mower-step-idx {
+  color: #FF9478;
+}
+
+.mower-step-card p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-light-muted);
+}
+
+.mower-cta-row {
+  margin-top: auto;
+  display: flex;
+}
+
+/* ==========================================================================
    5-STAGE R&D PIPELINE SECTION
    ========================================================================== */
 .lifecycle-section {
@@ -4051,6 +4634,7 @@ dialog::backdrop {
   .hero-grid,
   .overview-grid,
   .blueprint-shell,
+  .mower-shell,
   .schematic-grid,
   .incubation-grid,
   .trials-grid,
@@ -4127,6 +4711,8 @@ dialog::backdrop {
   }
 
   .impact-console,
+  .mower-stage,
+  .mower-readout,
   .incubation-card,
   .contact-left,
   .contact-right {
@@ -4197,8 +4783,14 @@ dialog::backdrop {
     display: none;
   }
 
-  .spec-grid {
+  .spec-grid,
+  .mower-steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mower-stage,
+  .mower-readout {
+    padding: 1.15rem;
   }
 
   .floating-whatsapp-btn {

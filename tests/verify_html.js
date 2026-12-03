@@ -61,6 +61,8 @@ const requiredStrings = [
   'og:image',
   'application/ld+json',
   'id="trial-lightbox"',
+  'id="laser-mower"',
+  'Autonomous Grass-Cutting',
   'wa.me/917006613634',
   'floating-whatsapp-btn',
   'action="https://api.web3forms.com/submit"',
