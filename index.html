@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kashbot Agri Systems — Alpine Precision Agricultural Robotics</title>
-  <meta name="description" content="Kashbot Agri Systems Private Limited develops autonomous agricultural robotics, precision machinery, intelligent canopy spraying systems, and laser weed management prototypes in Srinagar, Jammu &amp; Kashmir.">
+  <meta name="description"
+    content="Kashbot Agri Systems Private Limited develops autonomous agricultural robotics, precision machinery, intelligent canopy spraying systems, and laser weed management prototypes in Srinagar, Jammu &amp; Kashmir.">
   <meta name="theme-color" content="#0B100D">
 
   <!-- Standalone Botanical Emblem Favicon -->
@@ -13,7 +15,9 @@
   <!-- Google Fonts: Space Grotesk (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
 
   <!-- Prevent first-visit boot flash when motion is enabled -->
   <script>
@@ -26,13 +30,14 @@
             document.documentElement.classList.remove('is-booting', 'boot-exit');
           }, 2600);
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <!-- AIROS First-Visit Boot Sequence -->
   <div class="boot-screen" id="boot-screen" aria-hidden="true" hidden>
@@ -82,8 +87,10 @@
         </div>
         <a href="#contact" class="btn-primary" id="header-cta-btn">Request Trial</a>
 
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-open-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open-btn" aria-label="Open Navigation Menu"
+          aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -99,15 +106,20 @@
       <div class="brand__logo-plate">
         <img src="assets/logo.svg" alt="Kashbot Agri Systems Logo" width="124" height="44">
       </div>
-      <button type="button" class="drawer-close-btn" id="mobile-menu-close-btn" aria-label="Close Mobile Menu">&times;</button>
+      <button type="button" class="drawer-close-btn" id="mobile-menu-close-btn"
+        aria-label="Close Mobile Menu">&times;</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Mobile Links">
-      <a href="#overview" class="mobile-drawer-link" style="--i: 0;"><span class="nav-idx">01</span> Overview &amp; AIROS</a>
-      <a href="#technologies" class="mobile-drawer-link" style="--i: 1;"><span class="nav-idx">02</span> Technologies</a>
+      <a href="#overview" class="mobile-drawer-link" style="--i: 0;"><span class="nav-idx">01</span> Overview &amp;
+        AIROS</a>
+      <a href="#technologies" class="mobile-drawer-link" style="--i: 1;"><span class="nav-idx">02</span>
+        Technologies</a>
       <a href="#trials" class="mobile-drawer-link" style="--i: 2;"><span class="nav-idx">03</span> Field Trials</a>
-      <a href="#lifecycle" class="mobile-drawer-link" style="--i: 3;"><span class="nav-idx">04</span> R&amp;D Pipeline</a>
+      <a href="#lifecycle" class="mobile-drawer-link" style="--i: 3;"><span class="nav-idx">04</span> R&amp;D
+        Pipeline</a>
       <a href="#impact" class="mobile-drawer-link" style="--i: 4;"><span class="nav-idx">05</span> Impact Console</a>
-      <a href="#about" class="mobile-drawer-link" style="--i: 5;"><span class="nav-idx">06</span> Purpose &amp; Vision</a>
+      <a href="#about" class="mobile-drawer-link" style="--i: 5;"><span class="nav-idx">06</span> Purpose &amp;
+        Vision</a>
       <a href="#contact" class="mobile-drawer-link" style="--i: 6;"><span class="nav-idx">07</span> Engineering Desk</a>
     </nav>
     <div class="mobile-drawer-footer">
@@ -120,7 +132,8 @@
     <section class="hero-section" id="hero">
       <!-- Full-bleed orchard photography backdrop (LCP prioritized) -->
       <div class="hero-backdrop" aria-hidden="true">
-        <img src="assets/rover-in-orchard.jpg" alt="" class="hero-bg-img" fetchpriority="high" width="1000" height="750" decoding="async">
+        <img src="assets/rover-in-orchard.jpg" alt="" class="hero-bg-img" fetchpriority="high" width="1000" height="750"
+          decoding="async">
         <div class="hero-scrim"></div>
         <div class="hero-grid-overlay"></div>
         <canvas id="hero-lidar-canvas" class="hero-lidar-canvas" aria-hidden="true"></canvas>
@@ -134,22 +147,27 @@
                 <span class="pulse-dot pulse-dot--tomato"></span>
                 <span>BUCHPORA, SRINAGAR · 34.14°N 74.81°E · JAMMU &amp; KASHMIR</span>
               </div>
-              <button type="button" class="motion-toggle-btn" id="motion-toggle-btn" aria-label="Pause ambient motion graphics">Pause Motion</button>
+              <button type="button" class="motion-toggle-btn" id="motion-toggle-btn"
+                aria-label="Pause ambient motion graphics">Pause Motion</button>
             </div>
 
-            <h1 class="hero-title hero-stagger" style="--delay: 90ms;" aria-label="Autonomous Robotics for High-Altitude Agriculture.">
+            <h1 class="hero-title hero-stagger" style="--delay: 90ms;"
+              aria-label="Autonomous Robotics for High-Altitude Agriculture.">
               Autonomous Robotics for <span class="highlight">High-Altitude</span> Agriculture.
             </h1>
 
             <p class="hero-desc hero-stagger" style="--delay: 170ms;">
-              Kashbot Agri Systems engineers autonomous field rovers, precision agricultural machinery, canopy-targeted spraying systems, and laser weed management prototypes designed for measurable, resource-conscious farming.
+              Kashbot Agri Systems engineers autonomous field rovers, precision agricultural machinery, canopy-targeted
+              spraying systems, and laser weed management prototypes designed for measurable, resource-conscious
+              farming.
             </p>
 
             <div class="hero-actions hero-stagger" style="--delay: 250ms;">
               <a href="#technologies" class="btn-primary">
                 <span>Explore Technologies</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </a>
               <a href="#airos-blueprint" class="btn-secondary btn-secondary--dark">
@@ -167,7 +185,9 @@
             </div>
 
             <div class="viewfinder-media">
-              <img src="assets/active-spraying-trial.jpg" alt="Kashbot AIROS spraying rover performing live canopy mist trial in a Kashmir apple orchard" class="viewfinder-img" width="1000" height="1500">
+              <img src="assets/active-spraying-trial.jpg"
+                alt="Kashbot AIROS spraying rover performing live canopy mist trial in a Kashmir apple orchard"
+                class="viewfinder-img" width="1000" height="1500">
               <div class="viewfinder-crosshair" aria-hidden="true"></div>
               <div class="viewfinder-scanline" aria-hidden="true"></div>
               <div class="viewfinder-telemetry-bar" aria-hidden="true">
@@ -198,7 +218,8 @@
             <div class="stat-label">Peak Chemical Drift Reduction</div>
           </div>
           <div class="stat-pill">
-            <div class="stat-number">&plusmn;<span class="stat-count" data-count-to="1.5" data-decimals="1">1.5</span><span>cm</span></div>
+            <div class="stat-number">&plusmn;<span class="stat-count" data-count-to="1.5"
+                data-decimals="1">1.5</span><span>cm</span></div>
             <div class="stat-label">Dual-Antenna RTK Navigation</div>
           </div>
           <div class="stat-pill">
@@ -213,8 +234,10 @@
     <div class="contour-divider contour-divider--on-dark" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
         <path class="contour-line" pathLength="1" d="M0,44 C210,12 420,70 640,36 S1020,10 1230,46 S1360,64 1440,32" />
-        <path class="contour-line contour-line--2" pathLength="1" d="M0,56 C240,24 440,76 680,46 S1060,20 1260,54 S1380,70 1440,42" />
-        <path class="contour-line contour-line--3" pathLength="1" d="M0,30 C190,6 400,58 610,26 S990,4 1200,36 S1350,54 1440,22" />
+        <path class="contour-line contour-line--2" pathLength="1"
+          d="M0,56 C240,24 440,76 680,46 S1060,20 1260,54 S1380,70 1440,42" />
+        <path class="contour-line contour-line--3" pathLength="1"
+          d="M0,30 C190,6 400,58 610,26 S990,4 1200,36 S1350,54 1440,22" />
       </svg>
     </div>
 
@@ -239,10 +262,15 @@
 
           <div class="overview-right">
             <p class="overview-lead">
-              Kashbot Agri Systems Private Limited is an agricultural technology company focused on developing agricultural robotics, precision agricultural machinery, and intelligent automation solutions for modern farming.
+              Kashbot Agri Systems Private Limited is an agricultural technology company focused on developing
+              agricultural robotics, precision agricultural machinery, and intelligent automation solutions for modern
+              farming.
             </p>
             <p class="overview-body">
-              We aim to help make agricultural operations more precise, efficient, and practical through the integration of engineering, robotics, sensing technologies, and intelligent control systems. Based in Buchpora, Srinagar, our work addresses high-value horticultural challenges—from high-density apple orchards to terraced terrain—replacing blanket input wastage with measurable, targeted performance.
+              We aim to help make agricultural operations more precise, efficient, and practical through the integration
+              of engineering, robotics, sensing technologies, and intelligent control systems. Based in Buchpora,
+              Srinagar, our work addresses high-value horticultural challenges—from high-density apple orchards to
+              terraced terrain—replacing blanket input wastage with measurable, targeted performance.
             </p>
           </div>
         </div>
@@ -254,7 +282,8 @@
               <div class="section-tag">Hardware Architecture // Interactive Inspection</div>
               <h3 class="blueprint-heading">AIROS Autonomous Orchard Platform</h3>
             </div>
-            <p class="blueprint-sub">Select any numbered subsystem marker on the chassis to inspect its field specifications.</p>
+            <p class="blueprint-sub">Select any numbered subsystem marker on the chassis to inspect its field
+              specifications.</p>
           </div>
 
           <div class="blueprint-shell">
@@ -265,26 +294,34 @@
               </div>
 
               <div class="rover-blueprint-canvas">
-                <img src="assets/rover.png" alt="Kashbot AIROS Autonomous Agricultural Robotics Rover with Precision Spray Masts" class="rover-hero-img" loading="lazy" width="424" height="673">
-                <svg class="blueprint-laser-svg" id="blueprint-laser-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <img src="assets/rover.png"
+                  alt="Kashbot AIROS Autonomous Agricultural Robotics Rover with Precision Spray Masts"
+                  class="rover-hero-img" loading="lazy" width="424" height="673">
+                <svg class="blueprint-laser-svg" id="blueprint-laser-svg" viewBox="0 0 100 100"
+                  preserveAspectRatio="none" aria-hidden="true">
                   <line class="laser-leader" id="blueprint-leader-line" x1="38" y1="16" x2="98" y2="16" />
                   <circle class="laser-reticle" id="blueprint-reticle" cx="38" cy="16" r="6" />
                 </svg>
 
                 <!-- 5 Interactive Subsystem Hotspots -->
-                <button type="button" class="hotspot-btn is-active" data-hotspot="masts" aria-pressed="true" aria-label="Inspect Vertical Air-Assist Spray Masts" style="left: 38%; top: 16%;">
+                <button type="button" class="hotspot-btn is-active" data-hotspot="masts" aria-pressed="true"
+                  aria-label="Inspect Vertical Air-Assist Spray Masts" style="left: 38%; top: 16%;">
                   <span>01</span>
                 </button>
-                <button type="button" class="hotspot-btn" data-hotspot="sensors" aria-pressed="false" aria-label="Inspect RTK-GNSS &amp; Canopy Sensor Array" style="left: 25%; top: 55%;">
+                <button type="button" class="hotspot-btn" data-hotspot="sensors" aria-pressed="false"
+                  aria-label="Inspect RTK-GNSS &amp; Canopy Sensor Array" style="left: 25%; top: 55%;">
                   <span>02</span>
                 </button>
-                <button type="button" class="hotspot-btn" data-hotspot="manifold" aria-pressed="false" aria-label="Inspect PWM Micro-Solenoid Fluid Manifold" style="left: 55%; top: 59%;">
+                <button type="button" class="hotspot-btn" data-hotspot="manifold" aria-pressed="false"
+                  aria-label="Inspect PWM Micro-Solenoid Fluid Manifold" style="left: 55%; top: 59%;">
                   <span>03</span>
                 </button>
-                <button type="button" class="hotspot-btn" data-hotspot="compute" aria-pressed="false" aria-label="Inspect IP67 CAN / ROS2 Compute Bay" style="left: 33%; top: 73%;">
+                <button type="button" class="hotspot-btn" data-hotspot="compute" aria-pressed="false"
+                  aria-label="Inspect IP67 CAN / ROS2 Compute Bay" style="left: 33%; top: 73%;">
                   <span>04</span>
                 </button>
-                <button type="button" class="hotspot-btn" data-hotspot="drivetrain" aria-pressed="false" aria-label="Inspect 4WD Electric Hub-Motor Drivetrain" style="left: 48%; top: 88%;">
+                <button type="button" class="hotspot-btn" data-hotspot="drivetrain" aria-pressed="false"
+                  aria-label="Inspect 4WD Electric Hub-Motor Drivetrain" style="left: 48%; top: 88%;">
                   <span>05</span>
                 </button>
               </div>
@@ -292,11 +329,16 @@
 
             <div class="blueprint-panel" aria-live="polite">
               <div class="hotspot-selectors" role="group" aria-label="AIROS Subsystems">
-                <button type="button" class="hotspot-selector-btn is-active" data-hotspot="masts" aria-pressed="true">01 Masts</button>
-                <button type="button" class="hotspot-selector-btn" data-hotspot="sensors" aria-pressed="false">02 Sensors</button>
-                <button type="button" class="hotspot-selector-btn" data-hotspot="manifold" aria-pressed="false">03 Manifold</button>
-                <button type="button" class="hotspot-selector-btn" data-hotspot="compute" aria-pressed="false">04 Compute</button>
-                <button type="button" class="hotspot-selector-btn" data-hotspot="drivetrain" aria-pressed="false">05 Drive</button>
+                <button type="button" class="hotspot-selector-btn is-active" data-hotspot="masts" aria-pressed="true">01
+                  Masts</button>
+                <button type="button" class="hotspot-selector-btn" data-hotspot="sensors" aria-pressed="false">02
+                  Sensors</button>
+                <button type="button" class="hotspot-selector-btn" data-hotspot="manifold" aria-pressed="false">03
+                  Manifold</button>
+                <button type="button" class="hotspot-selector-btn" data-hotspot="compute" aria-pressed="false">04
+                  Compute</button>
+                <button type="button" class="hotspot-selector-btn" data-hotspot="drivetrain" aria-pressed="false">05
+                  Drive</button>
               </div>
 
               <div class="blueprint-readout">
@@ -306,12 +348,22 @@
                 </div>
                 <h4 class="readout-title" id="hotspot-title">Vertical Air-Assist Spray Masts</h4>
                 <p class="readout-desc" id="hotspot-desc">
-                  Twin vertical aluminum spray masts fitted with individually modulated nozzles that match droplet velocity to trellised apple canopy height under anti-hail nets.
+                  Twin vertical aluminum spray masts fitted with individually modulated nozzles that match droplet
+                  velocity to trellised apple canopy height under anti-hail nets.
                 </p>
                 <dl class="spec-grid spec-grid--readout" id="hotspot-specs">
-                  <div class="spec-item"><dt>Droplet VMD</dt><dd>180 – 240 &mu;m</dd></div>
-                  <div class="spec-item"><dt>Zone Control</dt><dd>Independent multi-tier shutoff</dd></div>
-                  <div class="spec-item"><dt>Coverage</dt><dd>3.2m vertical canopy reach</dd></div>
+                  <div class="spec-item">
+                    <dt>Droplet VMD</dt>
+                    <dd>180 – 240 &mu;m</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Zone Control</dt>
+                    <dd>Independent multi-tier shutoff</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Coverage</dt>
+                    <dd>3.2m vertical canopy reach</dd>
+                  </div>
                 </dl>
               </div>
             </div>
@@ -328,7 +380,8 @@
             <div class="section-tag section-tag--light">Kinematic &amp; Optical Telemetry</div>
             <h2 class="schematic-title">Live Robotics Physics Schematics</h2>
           </div>
-          <p class="schematic-lead">Real-time control loops bridging RTK localization, ultrasonic canopy profiling, and sub-millimetre laser optics.</p>
+          <p class="schematic-lead">Real-time control loops bridging RTK localization, ultrasonic canopy profiling, and
+            sub-millimetre laser optics.</p>
         </div>
 
         <div class="schematic-grid">
@@ -364,7 +417,8 @@
             </div>
             <div class="schematic-meta">01 // RTK-GNSS ROW TRACKING</div>
             <h3 class="schematic-card-title">&plusmn;1.5 cm Corridor Lock</h3>
-            <p class="schematic-card-desc">Dual-antenna kinematics hold narrow trellised rows steady across damp orchard terrain.</p>
+            <p class="schematic-card-desc">Dual-antenna kinematics hold narrow trellised rows steady across damp orchard
+              terrain.</p>
           </article>
 
           <!-- Schematic 2: Adaptive Ultrasonic Mist -->
@@ -379,7 +433,8 @@
                 <circle cx="160" cy="64" r="4" class="svg-sensor-eye" />
                 <!-- Ultrasonic Sonar Cones -->
                 <path d="M148,64 Q126,52 118,40 M148,64 Q124,64 114,64 M148,64 Q126,76 118,88" class="svg-sonar-arc" />
-                <path d="M172,64 Q194,52 202,40 M172,64 Q196,64 206,64 M172,64 Q194,76 202,88" class="svg-sonar-arc svg-sonar-arc--r" />
+                <path d="M172,64 Q194,52 202,40 M172,64 Q196,64 206,64 M172,64 Q194,76 202,88"
+                  class="svg-sonar-arc svg-sonar-arc--r" />
                 <!-- Pulsing Micro-Mist Droplets -->
                 <g class="svg-mist-cloud">
                   <circle cx="122" cy="54" r="2.2" class="svg-mist-dot" />
@@ -394,7 +449,8 @@
             </div>
             <div class="schematic-meta">02 // ADAPTIVE CANOPY MISTING</div>
             <h3 class="schematic-card-title">50 Hz PWM Gap Shutoff</h3>
-            <p class="schematic-card-desc">Ultrasonic profiling fires micro-solenoids exclusively into foliage, eliminating inter-tree drift.</p>
+            <p class="schematic-card-desc">Ultrasonic profiling fires micro-solenoids exclusively into foliage,
+              eliminating inter-tree drift.</p>
           </article>
 
           <!-- Schematic 3: Galvo-Steered Laser Weeder -->
@@ -420,7 +476,8 @@
             </div>
             <div class="schematic-meta">03 // SUB-MM GALVO LASER</div>
             <h3 class="schematic-card-title">&lt; 20 ms Thermal Targeting</h3>
-            <p class="schematic-card-desc">Edge neural vision distinguishes crop seedlings and steers mirror pulses onto weed meristems.</p>
+            <p class="schematic-card-desc">Edge neural vision distinguishes crop seedlings and steers mirror pulses onto
+              weed meristems.</p>
           </article>
         </div>
       </div>
@@ -430,8 +487,10 @@
     <div class="contour-divider contour-divider--on-dark" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
         <path class="contour-line" pathLength="1" d="M0,40 C180,10 360,70 540,38 S900,12 1080,44 S1320,66 1440,30" />
-        <path class="contour-line contour-line--2" pathLength="1" d="M0,52 C200,22 390,74 580,46 S940,22 1120,52 S1340,72 1440,42" />
-        <path class="contour-line contour-line--3" pathLength="1" d="M0,28 C160,6 340,56 510,26 S870,6 1050,34 S1300,54 1440,20" />
+        <path class="contour-line contour-line--2" pathLength="1"
+          d="M0,52 C200,22 390,74 580,46 S940,22 1120,52 S1340,72 1440,42" />
+        <path class="contour-line contour-line--3" pathLength="1"
+          d="M0,28 C160,6 340,56 510,26 S870,6 1050,34 S1300,54 1440,20" />
       </svg>
     </div>
 
@@ -447,12 +506,18 @@
         <div class="controls" id="controls">
           <div class="container controls__inner">
             <div class="tabs" role="tablist" aria-label="Technology categories" data-tabs>
-              <button type="button" role="tab" class="tab is-active" data-tab="all" aria-selected="true">All Technologies</button>
-              <button type="button" role="tab" class="tab" data-tab="robotics" aria-selected="false">Agricultural Robotics</button>
-              <button type="button" role="tab" class="tab" data-tab="machinery" aria-selected="false">Precision Machinery</button>
-              <button type="button" role="tab" class="tab" data-tab="spraying" aria-selected="false">Intelligent Spraying</button>
-              <button type="button" role="tab" class="tab" data-tab="laser" aria-selected="false">Laser Weed Management</button>
-              <button type="button" role="tab" class="tab" data-tab="rd" aria-selected="false">Research &amp; Prototyping</button>
+              <button type="button" role="tab" class="tab is-active" data-tab="all" aria-selected="true">All
+                Technologies</button>
+              <button type="button" role="tab" class="tab" data-tab="robotics" aria-selected="false">Agricultural
+                Robotics</button>
+              <button type="button" role="tab" class="tab" data-tab="machinery" aria-selected="false">Precision
+                Machinery</button>
+              <button type="button" role="tab" class="tab" data-tab="spraying" aria-selected="false">Intelligent
+                Spraying</button>
+              <button type="button" role="tab" class="tab" data-tab="laser" aria-selected="false">Laser Weed
+                Management</button>
+              <button type="button" role="tab" class="tab" data-tab="rd" aria-selected="false">Research &amp;
+                Prototyping</button>
             </div>
 
             <div class="filters" data-filters>
@@ -476,7 +541,8 @@
           <div class="panel__header">
             <div class="panel__kicker">VECTOR 01</div>
             <h2 class="panel__title">Agricultural Robotics</h2>
-            <p class="panel__note">Autonomous robotic platforms engineered for rugged terrain, row-crop navigation, and precision field operations.</p>
+            <p class="panel__note">Autonomous robotic platforms engineered for rugged terrain, row-crop navigation, and
+              precision field operations.</p>
           </div>
           <ul class="dishes">
             <li class="item spotlight-card" data-item data-diet="tested ai">
@@ -485,13 +551,17 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Autonomous Field Rover Mk-II</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">TRL-5 Validated</span>
               </div>
-              <p class="item__desc">All-terrain electric drivetrain with centimetre-accurate RTK-GNSS navigation, LiDAR obstacle avoidance, and universal modular tool hitching.</p>
+              <p class="item__desc">All-terrain electric drivetrain with centimetre-accurate RTK-GNSS navigation, LiDAR
+                obstacle avoidance, and universal modular tool hitching.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
@@ -499,10 +569,22 @@
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Navigation</dt><dd>Dual-Antenna RTK-GNSS (&plusmn;1.5 cm)</dd></div>
-                  <div class="spec-item"><dt>Runtime</dt><dd>8 Hours continuous duty</dd></div>
-                  <div class="spec-item"><dt>Traction</dt><dd>Independent 4WD electric hub motors</dd></div>
-                  <div class="spec-item"><dt>Payload</dt><dd>Up to 180 kg equipment hitch</dd></div>
+                  <div class="spec-item">
+                    <dt>Navigation</dt>
+                    <dd>Dual-Antenna RTK-GNSS (&plusmn;1.5 cm)</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Runtime</dt>
+                    <dd>8 Hours continuous duty</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Traction</dt>
+                    <dd>Independent 4WD electric hub motors</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Payload</dt>
+                    <dd>Up to 180 kg equipment hitch</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -513,23 +595,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Multi-Spectral Crop Scout Drone &amp; Rover Link</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">Autonomous</span>
               </div>
-              <p class="item__desc">Coordinated aerial-ground telemetry mapping canopy density, localized moisture deficiency, and chlorophyll levels across high-density orchards.</p>
+              <p class="item__desc">Coordinated aerial-ground telemetry mapping canopy density, localized moisture
+                deficiency, and chlorophyll levels across high-density orchards.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Sensors</dt><dd>5-band Multispectral + Thermal</dd></div>
-                  <div class="spec-item"><dt>Resolution</dt><dd>1.2 cm/pixel GSD at 30m altitude</dd></div>
-                  <div class="spec-item"><dt>Telemetry</dt><dd>Direct 915MHz MAVLink ground link</dd></div>
-                  <div class="spec-item"><dt>Processing</dt><dd>On-edge NDVI calculation</dd></div>
+                  <div class="spec-item">
+                    <dt>Sensors</dt>
+                    <dd>5-band Multispectral + Thermal</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Resolution</dt>
+                    <dd>1.2 cm/pixel GSD at 30m altitude</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Telemetry</dt>
+                    <dd>Direct 915MHz MAVLink ground link</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Processing</dt>
+                    <dd>On-edge NDVI calculation</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -542,7 +640,8 @@
           <div class="panel__header">
             <div class="panel__kicker">VECTOR 02</div>
             <h2 class="panel__title">Precision Agricultural Machinery</h2>
-            <p class="panel__note">Development of machinery and control systems intended to make agricultural operations more targeted, measurable, and efficient.</p>
+            <p class="panel__note">Development of machinery and control systems intended to make agricultural operations
+              more targeted, measurable, and efficient.</p>
           </div>
           <ul class="dishes">
             <li class="item spotlight-card" data-item data-diet="tested ai">
@@ -551,23 +650,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Adaptive PWM Flow Control Assembly</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">&plusmn;2% Flow Precision</span>
               </div>
-              <p class="item__desc">Micro-solenoid pulse-width modulation regulating fluid flow rates dynamically proportional to forward rover speed and localized tree canopy volumes.</p>
+              <p class="item__desc">Micro-solenoid pulse-width modulation regulating fluid flow rates dynamically
+                proportional to forward rover speed and localized tree canopy volumes.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Frequency</dt><dd>50 Hz individual nozzle pulsing</dd></div>
-                  <div class="spec-item"><dt>Response</dt><dd>&lt; 15 ms valve actuation</dd></div>
-                  <div class="spec-item"><dt>Bus Protocol</dt><dd>ISOBUS / CAN 2.0B integration</dd></div>
-                  <div class="spec-item"><dt>Pressure</dt><dd>Adjustable 2.0 – 6.5 Bar</dd></div>
+                  <div class="spec-item">
+                    <dt>Frequency</dt>
+                    <dd>50 Hz individual nozzle pulsing</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Response</dt>
+                    <dd>&lt; 15 ms valve actuation</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Bus Protocol</dt>
+                    <dd>ISOBUS / CAN 2.0B integration</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Pressure</dt>
+                    <dd>Adjustable 2.0 – 6.5 Bar</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -578,23 +693,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Smart Micro-Dosing Fertilizer Injector</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">Targeted Delivery</span>
               </div>
-              <p class="item__desc">Direct root-zone nutrient micro-injection driven by real-time soil optical sensor feedback to minimize run-off and nitrate leaching.</p>
+              <p class="item__desc">Direct root-zone nutrient micro-injection driven by real-time soil optical sensor
+                feedback to minimize run-off and nitrate leaching.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Accuracy</dt><dd>&plusmn;1.0 mL per injection site</dd></div>
-                  <div class="spec-item"><dt>Depth</dt><dd>Adjustable 5 – 25 cm subsurface</dd></div>
-                  <div class="spec-item"><dt>Wastage</dt><dd>Zero surface atmospheric loss</dd></div>
-                  <div class="spec-item"><dt>Compatibility</dt><dd>Liquid organo-mineral formulas</dd></div>
+                  <div class="spec-item">
+                    <dt>Accuracy</dt>
+                    <dd>&plusmn;1.0 mL per injection site</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Depth</dt>
+                    <dd>Adjustable 5 – 25 cm subsurface</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Wastage</dt>
+                    <dd>Zero surface atmospheric loss</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Compatibility</dt>
+                    <dd>Liquid organo-mineral formulas</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -607,7 +738,8 @@
           <div class="panel__header">
             <div class="panel__kicker">VECTOR 03</div>
             <h2 class="panel__title">Intelligent Spraying Systems</h2>
-            <p class="panel__note">Smart spraying technologies for orchards and horticultural settings, using canopy sensing and adaptive control to curb chemical drift.</p>
+            <p class="panel__note">Smart spraying technologies for orchards and horticultural settings, using canopy
+              sensing and adaptive control to curb chemical drift.</p>
           </div>
           <ul class="dishes">
             <li class="item spotlight-card" data-item data-diet="tested ai patent">
@@ -616,13 +748,17 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Orchard Canopy Targeted Air-Assist Sprayer</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">85% Reduction</span>
               </div>
-              <p class="item__desc">Ultrasonic and stereoscopic vision sensors continuously profile tree geometry in real-time, shutting off nozzles in gaps to eliminate blanket overspray.</p>
+              <p class="item__desc">Ultrasonic and stereoscopic vision sensors continuously profile tree geometry in
+                real-time, shutting off nozzles in gaps to eliminate blanket overspray.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
@@ -630,16 +766,31 @@
               </ul>
               <div class="item__more" data-more>
                 <div class="item__visual-preview">
-                  <img src="assets/active-spraying-trial.jpg" alt="Active spraying field trial in SKUAST-K Shalimar apple orchard" class="item__preview-img" loading="lazy" width="1000" height="1500">
+                  <img src="assets/active-spraying-trial.jpg"
+                    alt="Active spraying field trial in SKUAST-K Shalimar apple orchard" class="item__preview-img"
+                    loading="lazy" width="1000" height="1500">
                   <div class="item__preview-caption">
-                    <strong>SKUAST-K Shalimar Field Validation:</strong> Real-time air-assist canopy mist deposition during orchard trial run.
+                    <strong>SKUAST-K Shalimar Field Validation:</strong> Real-time air-assist canopy mist deposition
+                    during orchard trial run.
                   </div>
                 </div>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Chemical Saving</dt><dd>65% to 85% vs. conventional blast</dd></div>
-                  <div class="spec-item"><dt>Sensors</dt><dd>Triple ultrasonic + Depth cameras</dd></div>
-                  <div class="spec-item"><dt>Droplet VMD</dt><dd>180 – 240 &mu;m drift-controlled</dd></div>
-                  <div class="spec-item"><dt>Target Crops</dt><dd>Apple, Pear, Walnut, Almond</dd></div>
+                  <div class="spec-item">
+                    <dt>Chemical Saving</dt>
+                    <dd>65% to 85% vs. conventional blast</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Sensors</dt>
+                    <dd>Triple ultrasonic + Depth cameras</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Droplet VMD</dt>
+                    <dd>180 – 240 &mu;m drift-controlled</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Target Crops</dt>
+                    <dd>Apple, Pear, Walnut, Almond</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -650,23 +801,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Electrostatic Low-Drift Nozzle Array</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">95% Underside Wrap</span>
               </div>
-              <p class="item__desc">Applies an electrostatic charge to atomized micro-droplets, forcing them to wrap around and adhere to leaf undersides for superior disease control.</p>
+              <p class="item__desc">Applies an electrostatic charge to atomized micro-droplets, forcing them to wrap
+                around and adhere to leaf undersides for superior disease control.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Charge Voltage</dt><dd>12 kV negative corona charge</dd></div>
-                  <div class="spec-item"><dt>Adhesion</dt><dd>3.8x higher deposition density</dd></div>
-                  <div class="spec-item"><dt>Water Volume</dt><dd>Reduces carrier water by 60%</dd></div>
-                  <div class="spec-item"><dt>Safety</dt><dd>Encapsulated low-current design</dd></div>
+                  <div class="spec-item">
+                    <dt>Charge Voltage</dt>
+                    <dd>12 kV negative corona charge</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Adhesion</dt>
+                    <dd>3.8x higher deposition density</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Water Volume</dt>
+                    <dd>Reduces carrier water by 60%</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Safety</dt>
+                    <dd>Encapsulated low-current design</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -679,7 +846,8 @@
           <div class="panel__header">
             <div class="panel__kicker">VECTOR 04</div>
             <h2 class="panel__title">Laser-Based Weed Management</h2>
-            <p class="panel__note">Laser lawn-weeding prototype exploring targeted weed treatment as an eco-conscious alternative to blanket synthetic herbicide application.</p>
+            <p class="panel__note">Laser lawn-weeding prototype exploring targeted weed treatment as an eco-conscious
+              alternative to blanket synthetic herbicide application.</p>
           </div>
           <ul class="dishes">
             <li class="item spotlight-card" data-item data-diet="ai laser patent">
@@ -688,13 +856,17 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Galvo-Steered Thermal Laser Weeder</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">Sub-mm Accuracy</span>
               </div>
-              <p class="item__desc">High-speed dual-axis galvano mirror deflecting targeted thermal laser pulses directly onto weed apical meristems, rupturing cells in milliseconds.</p>
+              <p class="item__desc">High-speed dual-axis galvano mirror deflecting targeted thermal laser pulses
+                directly onto weed apical meristems, rupturing cells in milliseconds.</p>
               <ul class="diet">
                 <li class="diet__tag">Sensor AI</li>
                 <li class="diet__tag diet__tag--alert">Zero Chemical</li>
@@ -702,10 +874,22 @@
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Laser Source</dt><dd>Fiber-coupled continuous / pulsed</dd></div>
-                  <div class="spec-item"><dt>Target Accuracy</dt><dd>&plusmn;0.8 mm spatial beam precision</dd></div>
-                  <div class="spec-item"><dt>Detection Time</dt><dd>&lt; 20 ms via edge neural model</dd></div>
-                  <div class="spec-item"><dt>Soil Impact</dt><dd>100% Zero chemical residue in soil</dd></div>
+                  <div class="spec-item">
+                    <dt>Laser Source</dt>
+                    <dd>Fiber-coupled continuous / pulsed</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Target Accuracy</dt>
+                    <dd>&plusmn;0.8 mm spatial beam precision</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Detection Time</dt>
+                    <dd>&lt; 20 ms via edge neural model</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Soil Impact</dt>
+                    <dd>100% Zero chemical residue in soil</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -716,23 +900,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Real-Time Weed Classification Edge Vision Unit</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">60 FPS Inference</span>
               </div>
-              <p class="item__desc">Custom deep learning vision engine trained on diverse high-altitude Kashmiri weeds to instantly differentiate crop seedlings from invasive species.</p>
+              <p class="item__desc">Custom deep learning vision engine trained on diverse high-altitude Kashmiri weeds
+                to instantly differentiate crop seedlings from invasive species.</p>
               <ul class="diet">
                 <li class="diet__tag">Sensor AI</li>
                 <li class="diet__tag diet__tag--alert">Zero Chemical</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Model Arch</dt><dd>Quantized MobileNetV4 / YOLO-Edge</dd></div>
-                  <div class="spec-item"><dt>Classification</dt><dd>98.4% species validation score</dd></div>
-                  <div class="spec-item"><dt>Hardware</dt><dd>Embedded Tensor NPU (32 TOPS)</dd></div>
-                  <div class="spec-item"><dt>Shutter</dt><dd>Global shutter RGB-NIR sensor</dd></div>
+                  <div class="spec-item">
+                    <dt>Model Arch</dt>
+                    <dd>Quantized MobileNetV4 / YOLO-Edge</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Classification</dt>
+                    <dd>98.4% species validation score</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Hardware</dt>
+                    <dd>Embedded Tensor NPU (32 TOPS)</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Shutter</dt>
+                    <dd>Global shutter RGB-NIR sensor</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -745,7 +945,8 @@
           <div class="panel__header">
             <div class="panel__kicker">VECTOR 05</div>
             <h2 class="panel__title">Research, Prototyping and Automation</h2>
-            <p class="panel__note">Engineering-led development bringing together mechanical systems, electronics, sensors, embedded computing, and software.</p>
+            <p class="panel__note">Engineering-led development bringing together mechanical systems, electronics,
+              sensors, embedded computing, and software.</p>
           </div>
           <ul class="dishes">
             <li class="item spotlight-card" data-item data-diet="tested ai">
@@ -754,23 +955,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>Embedded Agricultural CAN/ROS2 Compute Stack</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">Ruggedized</span>
               </div>
-              <p class="item__desc">Shock-resistant, IP67 industrial embedded compute module bridging automotive CAN buses, ROS2 robotics nodes, and real-time sensor feedback.</p>
+              <p class="item__desc">Shock-resistant, IP67 industrial embedded compute module bridging automotive CAN
+                buses, ROS2 robotics nodes, and real-time sensor feedback.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Ingress</dt><dd>IP67 Dust &amp; Moisture Sealed</dd></div>
-                  <div class="spec-item"><dt>OS</dt><dd>Real-Time Linux Kernel (PREEMPT_RT)</dd></div>
-                  <div class="spec-item"><dt>Temp Range</dt><dd>-20&deg;C to +60&deg;C operating</dd></div>
-                  <div class="spec-item"><dt>I/O</dt><dd>Triple CAN, Ethernet, RS485, PWM</dd></div>
+                  <div class="spec-item">
+                    <dt>Ingress</dt>
+                    <dd>IP67 Dust &amp; Moisture Sealed</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>OS</dt>
+                    <dd>Real-Time Linux Kernel (PREEMPT_RT)</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Temp Range</dt>
+                    <dd>-20&deg;C to +60&deg;C operating</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>I/O</dt>
+                    <dd>Triple CAN, Ethernet, RS485, PWM</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -781,23 +998,39 @@
                 <h3 class="item__name">
                   <button class="item__toggle" type="button" data-toggle aria-expanded="false">
                     <span>LoRaWAN Soil Health &amp; Micro-Climate Telemetry Station</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
                 <span class="item__leader" aria-hidden="true"></span>
                 <span class="item__badge">15 km Range</span>
               </div>
-              <p class="item__desc">Solar-harvesting sensor node transmitting real-time root volumetric water content, soil EC, and canopy leaf wetness to the central farm dashboard.</p>
+              <p class="item__desc">Solar-harvesting sensor node transmitting real-time root volumetric water content,
+                soil EC, and canopy leaf wetness to the central farm dashboard.</p>
               <ul class="diet">
                 <li class="diet__tag">Field Tested</li>
                 <li class="diet__tag">Sensor AI</li>
               </ul>
               <div class="item__more" data-more>
                 <dl class="spec-grid">
-                  <div class="spec-item"><dt>Radio</dt><dd>Sub-GHz LoRaWAN 865-867 MHz</dd></div>
-                  <div class="spec-item"><dt>Power</dt><dd>Supercap + 2W Monocrystalline solar</dd></div>
-                  <div class="spec-item"><dt>Battery Life</dt><dd>5+ years zero maintenance</dd></div>
-                  <div class="spec-item"><dt>Probes</dt><dd>FDR Moisture, Salinity, Temperature</dd></div>
+                  <div class="spec-item">
+                    <dt>Radio</dt>
+                    <dd>Sub-GHz LoRaWAN 865-867 MHz</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Power</dt>
+                    <dd>Supercap + 2W Monocrystalline solar</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Battery Life</dt>
+                    <dd>5+ years zero maintenance</dd>
+                  </div>
+                  <div class="spec-item">
+                    <dt>Probes</dt>
+                    <dd>FDR Moisture, Salinity, Temperature</dd>
+                  </div>
                 </dl>
               </div>
             </li>
@@ -815,7 +1048,9 @@
           <div class="section-tag section-tag--light">03 // Field Validation &amp; Trials</div>
           <h2 class="section-title section-title--light">Empirical Field Testing in High-Density Kashmir Orchards</h2>
           <p class="trials-lead">
-            Our robotic platforms and intelligent canopy spraying technologies undergo rigorous field evaluations in collaboration with the Division of Agricultural Engineering, COAE&amp;T SKUAST-K Shalimar, sponsored by the Department of Science &amp; Technology (DST).
+            Our robotic platforms and intelligent canopy spraying technologies undergo rigorous field evaluations in
+            collaboration with the Division of Agricultural Engineering, COAE&amp;T SKUAST-K Shalimar, sponsored by the
+            Department of Science &amp; Technology (DST).
           </p>
         </div>
 
@@ -830,14 +1065,18 @@
           <!-- Featured Card 1: Active Spraying -->
           <article class="trial-card trial-card--featured reveal-on-scroll" style="--stagger: 0;">
             <div class="trial-card__media">
-              <img src="assets/active-spraying-trial.jpg" alt="Active spraying field trial at SKUAST-K Shalimar high-density apple orchard" class="trial-card__img" loading="lazy" width="1000" height="1500">
+              <img src="assets/active-spraying-trial.jpg"
+                alt="Active spraying field trial at SKUAST-K Shalimar high-density apple orchard"
+                class="trial-card__img" loading="lazy" width="1000" height="1500">
               <span class="trial-card__badge">Live Action Trial</span>
             </div>
             <div class="trial-card__body">
               <div class="trial-card__meta">COAE&amp;T SKUAST-K SHALIMAR // DST SPONSORED</div>
               <h3 class="trial-card__title">Active Canopy Mist Deposition</h3>
               <p class="trial-card__desc">
-                High-pressure vertical spray masts deploying dynamic air-assisted micro-mist directly into apple canopy under protective hail netting, achieving up to 85% reduction in pesticide runoff and zero operator exposure.
+                High-pressure vertical spray masts deploying dynamic air-assisted micro-mist directly into apple canopy
+                under protective hail netting, achieving up to 85% reduction in pesticide runoff and zero operator
+                exposure.
               </p>
               <div class="trial-card__tags">
                 <span class="diet__tag">85% Chemical Saved</span>
@@ -851,14 +1090,17 @@
             <!-- Card 2: Row Navigation -->
             <article class="trial-card trial-card--wide reveal-on-scroll" style="--stagger: 1;">
               <div class="trial-card__media">
-                <img src="assets/rover-in-orchard.jpg" alt="AIROS autonomous rover navigating high-density apple orchard row" class="trial-card__img" loading="lazy" width="1000" height="750">
+                <img src="assets/rover-in-orchard.jpg"
+                  alt="AIROS autonomous rover navigating high-density apple orchard row" class="trial-card__img"
+                  loading="lazy" width="1000" height="750">
                 <span class="trial-card__badge">Row Navigation</span>
               </div>
               <div class="trial-card__body">
                 <div class="trial-card__meta">ORCHARD FIELD TRIALS // SRINAGAR</div>
                 <h3 class="trial-card__title">Centimetre-Accurate Row Following</h3>
                 <p class="trial-card__desc">
-                  Autonomous travel through narrow trellised orchard corridors utilizing dual-antenna RTK-GNSS and obstacle avoidance, handling damp valley soil and tree-support infrastructure with steady traction.
+                  Autonomous travel through narrow trellised orchard corridors utilizing dual-antenna RTK-GNSS and
+                  obstacle avoidance, handling damp valley soil and tree-support infrastructure with steady traction.
                 </p>
                 <div class="trial-card__tags">
                   <span class="diet__tag">&plusmn;1.5 cm RTK Precision</span>
@@ -871,14 +1113,16 @@
             <!-- Card 3: Calibration & Setup -->
             <article class="trial-card trial-card--split reveal-on-scroll" style="--stagger: 2;">
               <div class="trial-card__media">
-                <img src="assets/field-trial-setup.jpg" alt="AIROS rover setup and calibration on orchard track" class="trial-card__img" loading="lazy" width="1000" height="1500">
+                <img src="assets/field-trial-setup.jpg" alt="AIROS rover setup and calibration on orchard track"
+                  class="trial-card__img" loading="lazy" width="1000" height="1500">
                 <span class="trial-card__badge">Platform Calibration</span>
               </div>
               <div class="trial-card__body">
                 <div class="trial-card__meta">DST DEVICE DEVELOPMENT PROGRAM</div>
                 <h3 class="trial-card__title">AIROS Platform Architecture</h3>
                 <p class="trial-card__desc">
-                  Engineered for harsh valley orchards with automotive CAN bus networking, ruggedized fluid manifolds, intelligent PWM solenoid valves, and interchangeable agricultural implement bays.
+                  Engineered for harsh valley orchards with automotive CAN bus networking, ruggedized fluid manifolds,
+                  intelligent PWM solenoid valves, and interchangeable agricultural implement bays.
                 </p>
                 <div class="trial-card__tags">
                   <span class="diet__tag">TRL-5 Validated</span>
@@ -927,36 +1171,43 @@
             <h2 class="section-title">5-Stage Practical Engineering Lifecycle</h2>
           </div>
           <p class="lifecycle-lead">
-            We follow a rigorous, practical, engineering-driven approach from initial field observation to controlled prototype validation.
+            We follow a rigorous, practical, engineering-driven approach from initial field observation to controlled
+            prototype validation.
           </p>
         </div>
 
         <div class="pipeline-grid" role="list">
-          <div class="pipeline-rail" aria-hidden="true"><span class="pipeline-rail__fill" id="pipeline-rail-fill"></span></div>
+          <div class="pipeline-rail" aria-hidden="true"><span class="pipeline-rail__fill"
+              id="pipeline-rail-fill"></span></div>
           <div class="step-node active" role="button" tabindex="0" aria-pressed="true" style="--stagger: 0;">
             <div class="step-number">01</div>
             <h3 class="step-title">Problem Identification</h3>
-            <p class="step-desc">Identify a specific agricultural problem through direct grower engagement in valley orchards and farming communities.</p>
+            <p class="step-desc">Identify a specific agricultural problem through direct grower engagement in valley
+              orchards and farming communities.</p>
           </div>
           <div class="step-node" role="button" tabindex="0" aria-pressed="false" style="--stagger: 1;">
             <div class="step-number">02</div>
             <h3 class="step-title">Concept Engineering</h3>
-            <p class="step-desc">Develop a suitable mechanical and automation concept using CAD kinematics and finite element analysis.</p>
+            <p class="step-desc">Develop a suitable mechanical and automation concept using CAD kinematics and finite
+              element analysis.</p>
           </div>
           <div class="step-node" role="button" tabindex="0" aria-pressed="false" style="--stagger: 2;">
             <div class="step-number">03</div>
             <h3 class="step-title">Hardware Integration</h3>
-            <p class="step-desc">Integrate relevant sensors, control systems, and computing hardware onto ruggedized electrical buses.</p>
+            <p class="step-desc">Integrate relevant sensors, control systems, and computing hardware onto ruggedized
+              electrical buses.</p>
           </div>
           <div class="step-node" role="button" tabindex="0" aria-pressed="false" style="--stagger: 3;">
             <div class="step-number">04</div>
             <h3 class="step-title">Prototype Validation</h3>
-            <p class="step-desc">Build and test prototypes under defined conditions in Srinagar trial plots to evaluate real-world reliability.</p>
+            <p class="step-desc">Build and test prototypes under defined conditions in Srinagar trial plots to evaluate
+              real-world reliability.</p>
           </div>
           <div class="step-node" role="button" tabindex="0" aria-pressed="false" style="--stagger: 4;">
             <div class="step-number">05</div>
             <h3 class="step-title">Refinement &amp; Deployment</h3>
-            <p class="step-desc">Evaluate performance and refine the design iteratively before considering broader field deployment.</p>
+            <p class="step-desc">Evaluate performance and refine the design iteratively before considering broader field
+              deployment.</p>
           </div>
         </div>
       </div>
@@ -971,7 +1222,8 @@
               <div class="section-tag section-tag--light">05 // Resource Conservation</div>
               <h2 class="section-title section-title--light">Precision Impact Telemetry</h2>
               <p class="impact-lead">
-                Evaluate the quantifiable chemical reduction, operating hours saved, and drift prevention achieved by replacing conventional broadcast machinery with targeted canopy automation.
+                Evaluate the quantifiable chemical reduction, operating hours saved, and drift prevention achieved by
+                replacing conventional broadcast machinery with targeted canopy automation.
               </p>
 
               <div class="impact-slider-wrap">
@@ -979,7 +1231,8 @@
                   <label for="acreage-slider">Orchard / Farm Acreage</label>
                   <span class="acreage-readout"><span id="acreage-display">15</span> Acres</span>
                 </div>
-                <input type="range" id="acreage-slider" class="impact-slider" min="1" max="100" value="15" aria-label="Acreage slider">
+                <input type="range" id="acreage-slider" class="impact-slider" min="1" max="100" value="15"
+                  aria-label="Acreage slider">
 
                 <div class="preset-group" role="group" aria-label="Quick acreage presets">
                   <button type="button" class="preset-btn" data-acres="5">5 Ac</button>
@@ -1005,7 +1258,8 @@
               </div>
 
               <p class="impact-footnote">
-                Empirical reference: 255 Liters of chemical wastage avoided per acre/season; ~8 machine operating hours saved per acre.
+                Empirical reference: 255 Liters of chemical wastage avoided per acre/season; ~8 machine operating hours
+                saved per acre.
               </p>
             </div>
 
@@ -1023,8 +1277,8 @@
               <div class="impact-card spotlight-card">
                 <div class="impact-card__code">METRIC // 03</div>
                 <svg class="impact-gauge" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle class="gauge-track" cx="60" cy="60" r="50" pathLength="100"/>
-                  <circle class="gauge-fill" cx="60" cy="60" r="50" pathLength="100"/>
+                  <circle class="gauge-track" cx="60" cy="60" r="50" pathLength="100" />
+                  <circle class="gauge-fill" cx="60" cy="60" r="50" pathLength="100" />
                 </svg>
                 <div class="impact-val">85%</div>
                 <div class="impact-lbl">Peak Chemical Drift Reduction</div>
@@ -1044,8 +1298,10 @@
     <div class="contour-divider contour-divider--on-light" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
         <path class="contour-line" pathLength="1" d="M0,42 C220,14 410,68 650,36 S1040,12 1240,46 S1370,64 1440,32" />
-        <path class="contour-line contour-line--2" pathLength="1" d="M0,54 C240,26 440,74 680,46 S1080,22 1270,54 S1390,70 1440,42" />
-        <path class="contour-line contour-line--3" pathLength="1" d="M0,28 C190,6 390,56 610,24 S990,6 1190,34 S1340,52 1440,20" />
+        <path class="contour-line contour-line--2" pathLength="1"
+          d="M0,54 C240,26 440,74 680,46 S1080,22 1270,54 S1390,70 1440,42" />
+        <path class="contour-line contour-line--3" pathLength="1"
+          d="M0,28 C190,6 390,56 610,24 S990,6 1190,34 S1340,52 1440,20" />
       </svg>
     </div>
 
@@ -1058,7 +1314,9 @@
             <div class="section-tag">Our Purpose</div>
             <h3 class="diptych-title">Engineering Practical Agricultural Solutions</h3>
             <p class="diptych-body">
-              Our purpose is to contribute to more efficient and technology-enabled agriculture by developing solutions that address real operational needs. We aim to bridge agricultural engineering and emerging automation technologies through practical design, testing, and continuous improvement.
+              Our purpose is to contribute to more efficient and technology-enabled agriculture by developing solutions
+              that address real operational needs. We aim to bridge agricultural engineering and emerging automation
+              technologies through practical design, testing, and continuous improvement.
             </p>
           </div>
 
@@ -1067,7 +1325,8 @@
             <div class="section-tag">Our Vision</div>
             <h3 class="diptych-title">Advancing Resource-Conscious Robotics</h3>
             <p class="diptych-body">
-              To contribute to the advancement of agricultural robotics and precision machinery, helping farmers and the agricultural sector access practical, intelligent, and resource-conscious technologies.
+              To contribute to the advancement of agricultural robotics and precision machinery, helping farmers and the
+              agricultural sector access practical, intelligent, and resource-conscious technologies.
             </p>
           </div>
         </div>
@@ -1079,9 +1338,12 @@
       <div class="container">
         <div class="incubation-header reveal-on-scroll">
           <div class="section-tag section-tag--light">Incubation &amp; Ecosystem Support</div>
-          <h2 class="section-title section-title--light" id="incubation-heading">Incubation Support by JKCIP &amp; SKIEE</h2>
+          <h2 class="section-title section-title--light" id="incubation-heading">Incubation Support by JKCIP &amp; SKIEE
+          </h2>
           <p class="incubation-lead">
-            Backed by Jammu &amp; Kashmir's premier agricultural competitiveness and deep-tech incubation institutions, accelerating Kashbot's autonomous robotics from university R&amp;D prototypes to orchard-ready field machinery.
+            Backed by Jammu &amp; Kashmir's premier agricultural competitiveness and deep-tech incubation institutions,
+            accelerating Kashbot's autonomous robotics from university R&amp;D prototypes to orchard-ready field
+            machinery.
           </p>
         </div>
 
@@ -1090,7 +1352,8 @@
           <article class="incubation-card spotlight-card cad-frame reveal-on-scroll" style="--stagger: 0;">
             <div class="incubation-card__top">
               <div class="incubation-crest" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 24L11 13L17 20L22 10L28 24H4Z" />
                   <path d="M8 27H24" />
                   <circle cx="22" cy="7" r="2" />
@@ -1099,9 +1362,11 @@
               <span class="incubation-badge">PROGRAM SUPPORT</span>
             </div>
             <h3 class="incubation-acronym">JKCIP</h3>
-            <div class="incubation-full-name">Jammu &amp; Kashmir Competitiveness Improvement of Agriculture &amp; Allied Sectors Project</div>
+            <div class="incubation-full-name">Jammu &amp; Kashmir Competitiveness Improvement of Agriculture &amp;
+              Allied Sectors Project</div>
             <p class="incubation-desc">
-              Supporting climate-smart agricultural modernization, agri-startup commercialization, and precision horticulture transformation across Jammu &amp; Kashmir.
+              Supporting climate-smart agricultural modernization, agri-startup commercialization, and precision
+              horticulture transformation across Jammu &amp; Kashmir.
             </p>
             <div class="incubation-meta">
               <span>INITIATIVE // GOVT. OF J&amp;K · IFAD</span>
@@ -1113,7 +1378,8 @@
           <article class="incubation-card spotlight-card cad-frame reveal-on-scroll" style="--stagger: 1;">
             <div class="incubation-card__top">
               <div class="incubation-crest incubation-crest--skiee" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="16" cy="16" r="10" stroke-dasharray="4 3" />
                   <path d="M16 22C16 16 19 12 23 10C19 10 15 12 14 16C13 13 10 11 8 11C10 14 12 18 16 22Z" />
                   <circle cx="16" cy="6" r="1.7" />
@@ -1124,7 +1390,8 @@
             <h3 class="incubation-acronym">SKIEE</h3>
             <div class="incubation-full-name">SKUAST-Kashmir Innovation, Incubation &amp; Entrepreneurship Centre</div>
             <p class="incubation-desc">
-              Providing deep-tech startup incubation, engineering mentorship, IP strategy, and high-density orchard trial infrastructure at SKUAST-K Shalimar, Srinagar.
+              Providing deep-tech startup incubation, engineering mentorship, IP strategy, and high-density orchard
+              trial infrastructure at SKUAST-K Shalimar, Srinagar.
             </p>
             <div class="incubation-meta">
               <span>HOST // SKUAST-K SHALIMAR</span>
@@ -1151,29 +1418,44 @@
             <div class="section-tag section-tag--light">06 // Engineering Desk</div>
             <h2 class="section-title section-title--light">Partner with Kashbot Agri Systems</h2>
             <p class="contact-intro">
-              Whether you are an orchardist seeking field trials, an agricultural institution exploring research partnerships, or a commercial distributor, our Srinagar engineering team is ready to collaborate.
+              Whether you are an orchardist seeking field trials, an agricultural institution exploring research
+              partnerships, or a commercial distributor, our Srinagar engineering team is ready to collaborate.
             </p>
 
             <ul class="contact-info-list">
               <li class="contact-info-item">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
                 <div>
                   <strong>Location:</strong><br>
                   Buchpora, Srinagar, Jammu &amp; Kashmir – 190020, India
                 </div>
               </li>
               <li class="contact-info-item">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
                 <div>
                   <strong>Email:</strong><br>
                   <a href="mailto:info@kashbot.in" class="contact-link">info@kashbot.in</a>
                 </div>
               </li>
               <li class="contact-info-item">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
                 <div>
                   <strong>WhatsApp &amp; Phone:</strong><br>
-                  <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems." target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Chat with Kashbot on WhatsApp">7006613634 (Tap to Chat)</a>
+                  <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
+                    target="_blank" rel="noopener noreferrer" class="contact-link"
+                    aria-label="Chat with Kashbot on WhatsApp">7006613634 (Tap to Chat)</a>
                 </div>
               </li>
             </ul>
@@ -1192,54 +1474,69 @@
                 <span class="pulse-dot"></span>
                 <span>Fastest response: Connect directly with engineering</span>
               </div>
-              <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems." target="_blank" rel="noopener noreferrer" class="whatsapp-pill-btn" aria-label="One-tap WhatsApp direct chat">
+              <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
+                target="_blank" rel="noopener noreferrer" class="whatsapp-pill-btn"
+                aria-label="One-tap WhatsApp direct chat">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.928-.46-1.528-.63-2.522-2.18-2.598-2.28-.077-.101-.624-.832-.624-1.587 0-.756.398-1.127.539-1.28.14-.153.308-.192.41-.192.103 0 .205.002.296.006.096.004.225-.036.35.267.129.313.438 1.07.476 1.149.038.079.064.172.013.275-.051.103-.077.167-.154.256-.077.09-.161.2-.23.269-.077.077-.157.161-.067.315.09.154.4 1.002 1.488 1.701.353.227.65.372.873.443.355.113.565.097.778-.015.244-.128.846-.492 1.077-.795.231-.303.231-.564.161-.667-.07-.102-.256-.164-.541-.308z"/>
+                  <path
+                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.928-.46-1.528-.63-2.522-2.18-2.598-2.28-.077-.101-.624-.832-.624-1.587 0-.756.398-1.127.539-1.28.14-.153.308-.192.41-.192.103 0 .205.002.296.006.096.004.225-.036.35.267.129.313.438 1.07.476 1.149.038.079.064.172.013.275-.051.103-.077.167-.154.256-.077.09-.161.2-.23.269-.077.077-.157.161-.067.315.09.154.4 1.002 1.488 1.701.353.227.65.372.873.443.355.113.565.097.778-.015.244-.128.846-.492 1.077-.795.231-.303.231-.564.161-.667-.07-.102-.256-.164-.541-.308z" />
                 </svg>
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
 
             <div class="contact-mode-chips" role="group" aria-label="Inquiry mode">
-              <button type="button" class="chip is-on" id="mode-grower-btn" aria-pressed="true">Orchardist / Grower</button>
-              <button type="button" class="chip" id="mode-partner-btn" aria-pressed="false">Institution / Research</button>
+              <button type="button" class="chip is-on" id="mode-grower-btn" aria-pressed="true">Orchardist /
+                Grower</button>
+              <button type="button" class="chip" id="mode-partner-btn" aria-pressed="false">Institution /
+                Research</button>
             </div>
 
-            <form class="contact-form" id="kashbot-inquiry-form" action="https://api.web3forms.com/submit" method="POST" aria-label="Engineering and trial inquiry form" novalidate>
+            <form class="contact-form" id="kashbot-inquiry-form" action="https://api.web3forms.com/submit" method="POST"
+              aria-label="Engineering and trial inquiry form" novalidate>
               <input type="hidden" name="access_key" value="072bfda0-e3e8-45f7-a15c-c100ad09bd56">
-              <input type="hidden" name="subject" id="form-subject" value="New Engineering & Trial Inquiry — Kashbot Agri Systems">
+              <input type="hidden" name="subject" id="form-subject"
+                value="New Engineering & Trial Inquiry — Kashbot Agri Systems">
               <input type="hidden" name="from_name" value="Kashbot Agri Systems Website">
               <input type="hidden" name="inquiry_type" id="form-inquiry-type" value="Orchardist / Commercial Grower">
-              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" aria-hidden="true" autocomplete="off">
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1"
+                aria-hidden="true" autocomplete="off">
 
               <div class="form-group">
                 <label for="form-name">Your Full Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="form-name" name="name" placeholder="e.g. Er. Tariq Ahmad" autocomplete="name" enterkeyhint="next" required>
+                <input type="text" id="form-name" name="name" placeholder="e.g. Er. Tariq Ahmad" autocomplete="name"
+                  enterkeyhint="next" required>
               </div>
 
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="form-email">Email Address <span aria-hidden="true">*</span></label>
-                  <input type="email" id="form-email" name="email" placeholder="name@domain.com" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
+                  <input type="email" id="form-email" name="email" placeholder="name@domain.com" autocomplete="email"
+                    autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
                 </div>
                 <div class="form-group">
                   <label for="form-phone">Phone / WhatsApp Number <span aria-hidden="true">*</span></label>
-                  <input type="tel" id="form-phone" name="phone" placeholder="7006613634" autocomplete="tel" inputmode="tel" enterkeyhint="next" required>
+                  <input type="tel" id="form-phone" name="phone" placeholder="7006613634" autocomplete="tel"
+                    inputmode="tel" enterkeyhint="next" required>
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="form-org" id="label-org">Orchard / Farm Name</label>
-                <input type="text" id="form-org" name="organization" placeholder="e.g. Valley Apple Orchards" autocomplete="organization" enterkeyhint="next">
+                <input type="text" id="form-org" name="organization" placeholder="e.g. Valley Apple Orchards"
+                  autocomplete="organization" enterkeyhint="next">
               </div>
 
               <div class="form-group">
                 <label for="form-message" id="label-message">Acreage &amp; Field Trial Requirements *</label>
-                <textarea id="form-message" name="message" rows="4" placeholder="Describe your orchard/farm size, crop types (e.g. apple, pear), or specific operational challenges..." required></textarea>
+                <textarea id="form-message" name="message" rows="4"
+                  placeholder="Describe your orchard/farm size, crop types (e.g. apple, pear), or specific operational challenges..."
+                  required></textarea>
               </div>
 
               <button type="submit" class="btn-primary btn-submit-inquiry" id="submit-inquiry-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                 </svg>
@@ -1267,8 +1564,10 @@
       <div class="site-footer__notes">
         <p><strong>Kashbot Agri Systems Private Limited</strong></p>
         <p>Buchpora, Srinagar, Jammu &amp; Kashmir – 190020, India · info@kashbot.in · 7006613634</p>
-        <p class="site-footer__note--fine">Incubation Support by JKCIP &amp; SKIEE (SKUAST-Kashmir) · Field Validation with COAE&amp;T SKUAST-K Shalimar.</p>
-        <p class="site-footer__note--fine">&copy; 2026 Kashbot Agri Systems Private Limited. All rights reserved. Engineering robotics &amp; intelligent automation for modern agriculture.</p>
+        <p class="site-footer__note--fine">Incubation Support by JKCIP &amp; SKIEE (SKUAST-Kashmir) · Field Validation
+          with COAE&amp;T SKUAST-K Shalimar.</p>
+        <p class="site-footer__note--fine">&copy; 2026 Kashbot Agri Systems Private Limited. All rights reserved.
+          Engineering robotics &amp; intelligent automation for modern agriculture.</p>
       </div>
 
       <div>
@@ -1280,9 +1579,12 @@
   </footer>
 
   <!-- Floating WhatsApp Quick Action Button -->
-  <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems." class="floating-whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="One-tap WhatsApp inquiry with Kashbot engineering">
+  <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
+    class="floating-whatsapp-btn" target="_blank" rel="noopener noreferrer"
+    aria-label="One-tap WhatsApp inquiry with Kashbot engineering">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.928-.46-1.528-.63-2.522-2.18-2.598-2.28-.077-.101-.624-.832-.624-1.587 0-.756.398-1.127.539-1.28.14-.153.308-.192.41-.192.103 0 .205.002.296.006.096.004.225-.036.35.267.129.313.438 1.07.476 1.149.038.079.064.172.013.275-.051.103-.077.167-.154.256-.077.09-.161.2-.23.269-.077.077-.157.161-.067.315.09.154.4 1.002 1.488 1.701.353.227.65.372.873.443.355.113.565.097.778-.015.244-.128.846-.492 1.077-.795.231-.303.231-.564.161-.667-.07-.102-.256-.164-.541-.308z"/>
+      <path
+        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.928-.46-1.528-.63-2.522-2.18-2.598-2.28-.077-.101-.624-.832-.624-1.587 0-.756.398-1.127.539-1.28.14-.153.308-.192.41-.192.103 0 .205.002.296.006.096.004.225-.036.35.267.129.313.438 1.07.476 1.149.038.079.064.172.013.275-.051.103-.077.167-.154.256-.077.09-.161.2-.23.269-.077.077-.157.161-.067.315.09.154.4 1.002 1.488 1.701.353.227.65.372.873.443.355.113.565.097.778-.015.244-.128.846-.492 1.077-.795.231-.303.231-.564.161-.667-.07-.102-.256-.164-.541-.308z" />
     </svg>
     <span class="floating-whatsapp-text">WhatsApp Inquiry</span>
   </a>
@@ -1290,4 +1592,5 @@
   <!-- Application Logic -->
   <script src="js/app.js"></script>
 </body>
+
 </html>
