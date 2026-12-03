@@ -8,6 +8,46 @@
   <meta name="description"
     content="Kashbot Agri Systems Private Limited develops autonomous agricultural robotics, precision machinery, intelligent canopy spraying systems, and laser weed management prototypes in Srinagar, Jammu &amp; Kashmir.">
   <meta name="theme-color" content="#0B100D">
+  <link rel="canonical" href="https://kashbot.in/">
+
+  <!-- Open Graph & Twitter Card Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kashbot Agri Systems">
+  <meta property="og:url" content="https://kashbot.in/">
+  <meta property="og:title" content="Kashbot Agri Systems — Alpine Precision Agricultural Robotics">
+  <meta property="og:description"
+    content="Autonomous orchard rovers, intelligent canopy spraying systems (-85% chemical drift), and sub-mm laser weed management engineered in Srinagar, Jammu &amp; Kashmir.">
+  <meta property="og:image" content="https://kashbot.in/assets/active-spraying-trial.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="1500">
+  <meta property="og:image:alt"
+    content="Kashbot AIROS spraying rover performing live canopy mist trial in a Kashmir apple orchard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kashbot Agri Systems — Alpine Precision Agricultural Robotics">
+  <meta name="twitter:description"
+    content="Autonomous orchard rovers, intelligent canopy spraying (-85% chemical drift), and laser weed management engineered in Srinagar, Jammu &amp; Kashmir.">
+  <meta name="twitter:image" content="https://kashbot.in/assets/active-spraying-trial.jpg">
+
+  <!-- Structured Data (Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Kashbot Agri Systems Private Limited",
+    "url": "https://kashbot.in",
+    "logo": "https://kashbot.in/assets/logo.svg",
+    "email": "info@kashbot.in",
+    "telephone": "+91-7006613634",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Buchpora",
+      "addressLocality": "Srinagar",
+      "addressRegion": "Jammu & Kashmir",
+      "postalCode": "190020",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
 
   <!-- Standalone Botanical Emblem Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
@@ -73,9 +113,9 @@
       <!-- Desktop Navigation Links -->
       <nav class="main-nav" aria-label="Main Navigation">
         <a href="#overview" class="nav-link"><span class="nav-idx">01</span> AIROS</a>
-        <a href="#technologies" class="nav-link"><span class="nav-idx">02</span> Technologies</a>
-        <a href="#trials" class="nav-link"><span class="nav-idx">03</span> Field Trials</a>
-        <a href="#impact" class="nav-link"><span class="nav-idx">04</span> Impact</a>
+        <a href="#trials" class="nav-link"><span class="nav-idx">02</span> Field Trials</a>
+        <a href="#technologies" class="nav-link"><span class="nav-idx">03</span> Technologies</a>
+        <a href="#incubation" class="nav-link"><span class="nav-idx">04</span> Incubation</a>
         <a href="#contact" class="nav-link"><span class="nav-idx">05</span> Contact</a>
       </nav>
 
@@ -112,14 +152,14 @@
     <nav class="mobile-drawer-nav" aria-label="Mobile Links">
       <a href="#overview" class="mobile-drawer-link" style="--i: 0;"><span class="nav-idx">01</span> Overview &amp;
         AIROS</a>
-      <a href="#technologies" class="mobile-drawer-link" style="--i: 1;"><span class="nav-idx">02</span>
+      <a href="#trials" class="mobile-drawer-link" style="--i: 1;"><span class="nav-idx">02</span> Field Trials</a>
+      <a href="#technologies" class="mobile-drawer-link" style="--i: 2;"><span class="nav-idx">03</span>
         Technologies</a>
-      <a href="#trials" class="mobile-drawer-link" style="--i: 2;"><span class="nav-idx">03</span> Field Trials</a>
       <a href="#lifecycle" class="mobile-drawer-link" style="--i: 3;"><span class="nav-idx">04</span> R&amp;D
         Pipeline</a>
       <a href="#impact" class="mobile-drawer-link" style="--i: 4;"><span class="nav-idx">05</span> Impact Console</a>
-      <a href="#about" class="mobile-drawer-link" style="--i: 5;"><span class="nav-idx">06</span> Purpose &amp;
-        Vision</a>
+      <a href="#incubation" class="mobile-drawer-link" style="--i: 5;"><span class="nav-idx">06</span> Incubation (JKCIP
+        &amp; SKIEE)</a>
       <a href="#contact" class="mobile-drawer-link" style="--i: 6;"><span class="nav-idx">07</span> Engineering Desk</a>
     </nav>
     <div class="mobile-drawer-footer">
@@ -132,8 +172,11 @@
     <section class="hero-section" id="hero">
       <!-- Full-bleed orchard photography backdrop (LCP prioritized) -->
       <div class="hero-backdrop" aria-hidden="true">
-        <img src="assets/rover-in-orchard.jpg" alt="" class="hero-bg-img" fetchpriority="high" width="1000" height="750"
-          decoding="async">
+        <picture class="media-picture">
+          <source srcset="assets/rover-in-orchard.webp" type="image/webp">
+          <img src="assets/rover-in-orchard.jpg" alt="" class="hero-bg-img" fetchpriority="high" width="1000"
+            height="750" decoding="async">
+        </picture>
         <div class="hero-scrim"></div>
         <div class="hero-grid-overlay"></div>
         <canvas id="hero-lidar-canvas" class="hero-lidar-canvas" aria-hidden="true"></canvas>
@@ -185,9 +228,12 @@
             </div>
 
             <div class="viewfinder-media">
-              <img src="assets/active-spraying-trial.jpg"
-                alt="Kashbot AIROS spraying rover performing live canopy mist trial in a Kashmir apple orchard"
-                class="viewfinder-img" width="1000" height="1500">
+              <picture class="media-picture">
+                <source srcset="assets/active-spraying-trial.webp" type="image/webp">
+                <img src="assets/active-spraying-trial.jpg"
+                  alt="Kashbot AIROS spraying rover performing live canopy mist trial in a Kashmir apple orchard"
+                  class="viewfinder-img" width="1000" height="1500">
+              </picture>
               <div class="viewfinder-crosshair" aria-hidden="true"></div>
               <div class="viewfinder-scanline" aria-hidden="true"></div>
               <div class="viewfinder-telemetry-bar" aria-hidden="true">
@@ -483,6 +529,163 @@
       </div>
     </section>
 
+    <!-- ============ FIELD TRIALS & VALIDATION (DARK ASYMMETRIC BENTO) ============ -->
+    <section class="trials-section" id="trials" data-vision="rgb">
+      <div class="container">
+        <div class="trials-header reveal-on-scroll">
+          <div class="section-tag section-tag--light">02 // Field Validation &amp; Trials</div>
+          <h2 class="section-title section-title--light">Empirical Field Testing in High-Density Kashmir Orchards</h2>
+          <p class="trials-lead">
+            Our robotic platforms and intelligent canopy spraying technologies undergo rigorous field evaluations in
+            collaboration with the Division of Agricultural Engineering, COAE&amp;T SKUAST-K Shalimar, sponsored by the
+            Department of Science &amp; Technology (DST).
+          </p>
+        </div>
+
+        <div class="vision-modes" id="vision-modes" role="group" aria-label="Field camera vision mode">
+          <button type="button" class="vision-btn is-active" data-vision="rgb" aria-pressed="true">RGB</button>
+          <button type="button" class="vision-btn" data-vision="ndvi" aria-pressed="false">NDVI</button>
+          <button type="button" class="vision-btn" data-vision="thermal" aria-pressed="false">Thermal</button>
+          <span class="vision-readout" id="vision-readout" aria-live="polite">SENSOR: RGB OPTICAL</span>
+        </div>
+
+        <div class="trials-grid">
+          <!-- Featured Card 1: Active Spraying -->
+          <article class="trial-card trial-card--featured reveal-on-scroll" style="--stagger: 0;">
+            <div class="trial-card__media">
+              <button type="button" class="trial-inspect-btn" data-trial-inspect
+                aria-label="Inspect full-screen photo: Active Canopy Mist Deposition">
+                <picture class="media-picture">
+                  <source srcset="assets/active-spraying-trial.webp" type="image/webp">
+                  <img src="assets/active-spraying-trial.jpg"
+                    alt="Active spraying field trial at SKUAST-K Shalimar high-density apple orchard"
+                    class="trial-card__img" loading="lazy" width="1000" height="1500">
+                </picture>
+                <span class="trial-card__badge">Live Action Trial</span>
+                <span class="trial-inspect-cue" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  <span>INSPECT</span>
+                </span>
+              </button>
+            </div>
+            <div class="trial-card__body">
+              <div class="trial-card__meta">COAE&amp;T SKUAST-K SHALIMAR // DST SPONSORED</div>
+              <h3 class="trial-card__title">Active Canopy Mist Deposition</h3>
+              <p class="trial-card__desc">
+                High-pressure vertical spray masts deploying dynamic air-assisted micro-mist directly into apple canopy
+                under protective hail netting, achieving up to 85% reduction in pesticide runoff and zero operator
+                exposure.
+              </p>
+              <div class="trial-card__tags">
+                <span class="diet__tag">85% Chemical Saved</span>
+                <span class="diet__tag">Dual Spray Masts</span>
+                <span class="diet__tag diet__tag--neutral">Anti-Hail Compatible</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="trials-stack">
+            <!-- Card 2: Row Navigation -->
+            <article class="trial-card trial-card--wide reveal-on-scroll" style="--stagger: 1;">
+              <div class="trial-card__media">
+                <button type="button" class="trial-inspect-btn" data-trial-inspect
+                  aria-label="Inspect full-screen photo: Centimetre-Accurate Row Following">
+                  <picture class="media-picture">
+                    <source srcset="assets/rover-in-orchard.webp" type="image/webp">
+                    <img src="assets/rover-in-orchard.jpg"
+                      alt="AIROS autonomous rover navigating high-density apple orchard row" class="trial-card__img"
+                      loading="lazy" width="1000" height="750">
+                  </picture>
+                  <span class="trial-card__badge">Row Navigation</span>
+                  <span class="trial-inspect-cue" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                    <span>INSPECT</span>
+                  </span>
+                </button>
+              </div>
+              <div class="trial-card__body">
+                <div class="trial-card__meta">ORCHARD FIELD TRIALS // SRINAGAR</div>
+                <h3 class="trial-card__title">Centimetre-Accurate Row Following</h3>
+                <p class="trial-card__desc">
+                  Autonomous travel through narrow trellised orchard corridors utilizing dual-antenna RTK-GNSS and
+                  obstacle avoidance, handling damp valley soil and tree-support infrastructure with steady traction.
+                </p>
+                <div class="trial-card__tags">
+                  <span class="diet__tag">&plusmn;1.5 cm RTK Precision</span>
+                  <span class="diet__tag">4WD Electric Hub</span>
+                  <span class="diet__tag diet__tag--neutral">Zero Soil Compaction</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Calibration & Setup -->
+            <article class="trial-card trial-card--split reveal-on-scroll" style="--stagger: 2;">
+              <div class="trial-card__media">
+                <button type="button" class="trial-inspect-btn" data-trial-inspect
+                  aria-label="Inspect full-screen photo: AIROS Platform Architecture">
+                  <picture class="media-picture">
+                    <source srcset="assets/field-trial-setup.webp" type="image/webp">
+                    <img src="assets/field-trial-setup.jpg" alt="AIROS rover setup and calibration on orchard track"
+                      class="trial-card__img" loading="lazy" width="1000" height="1500">
+                  </picture>
+                  <span class="trial-card__badge">Platform Calibration</span>
+                  <span class="trial-inspect-cue" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                    <span>INSPECT</span>
+                  </span>
+                </button>
+              </div>
+              <div class="trial-card__body">
+                <div class="trial-card__meta">DST DEVICE DEVELOPMENT PROGRAM</div>
+                <h3 class="trial-card__title">AIROS Platform Architecture</h3>
+                <p class="trial-card__desc">
+                  Engineered for harsh valley orchards with automotive CAN bus networking, ruggedized fluid manifolds,
+                  intelligent PWM solenoid valves, and interchangeable agricultural implement bays.
+                </p>
+                <div class="trial-card__tags">
+                  <span class="diet__tag">TRL-5 Validated</span>
+                  <span class="diet__tag">DST Sponsored</span>
+                  <span class="diet__tag diet__tag--neutral">Modular Tool Bay</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Telemetry Ticker Band -->
+    <div class="telemetry-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>ROW 14 · CANOPY DENSITY 72%</span><span class="ticker-sep">&#9670;</span>
+          <span>SPRAY DRIFT &minus;85%</span><span class="ticker-sep">&#9670;</span>
+          <span>RTK FIX &plusmn;1.5 CM</span><span class="ticker-sep">&#9670;</span>
+          <span>NOZZLE PWM 50 HZ</span><span class="ticker-sep">&#9670;</span>
+          <span>SOIL VWC 31%</span><span class="ticker-sep">&#9670;</span>
+          <span>LASER TARGETS 1,284</span><span class="ticker-sep">&#9670;</span>
+          <span>BATTERY 78% · 6.2 H</span><span class="ticker-sep">&#9670;</span>
+          <span>ELEV 1,585 M · SRINAGAR</span><span class="ticker-sep">&#9670;</span>
+        </div>
+        <div class="ticker-group">
+          <span>ROW 14 · CANOPY DENSITY 72%</span><span class="ticker-sep">&#9670;</span>
+          <span>SPRAY DRIFT &minus;85%</span><span class="ticker-sep">&#9670;</span>
+          <span>RTK FIX &plusmn;1.5 CM</span><span class="ticker-sep">&#9670;</span>
+          <span>NOZZLE PWM 50 HZ</span><span class="ticker-sep">&#9670;</span>
+          <span>SOIL VWC 31%</span><span class="ticker-sep">&#9670;</span>
+          <span>LASER TARGETS 1,284</span><span class="ticker-sep">&#9670;</span>
+          <span>BATTERY 78% · 6.2 H</span><span class="ticker-sep">&#9670;</span>
+          <span>ELEV 1,585 M · SRINAGAR</span><span class="ticker-sep">&#9670;</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Contour Divider B -->
     <div class="contour-divider contour-divider--on-dark" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
@@ -497,7 +700,7 @@
     <!-- ============ TECHNOLOGIES CATALOG (ARCHITECTURE MATRIX) ============ -->
     <section class="technologies-catalog" id="technologies">
       <div class="container catalog-intro">
-        <div class="section-tag">02 // Core Engineering Vectors</div>
+        <div class="section-tag">03 // Core Engineering Vectors</div>
         <h2 class="section-title">Systems &amp; Research Portfolio</h2>
       </div>
 
@@ -766,9 +969,12 @@
               </ul>
               <div class="item__more" data-more>
                 <div class="item__visual-preview">
-                  <img src="assets/active-spraying-trial.jpg"
-                    alt="Active spraying field trial in SKUAST-K Shalimar apple orchard" class="item__preview-img"
-                    loading="lazy" width="1000" height="1500">
+                  <picture class="media-picture media-picture--auto">
+                    <source srcset="assets/active-spraying-trial.webp" type="image/webp">
+                    <img src="assets/active-spraying-trial.jpg"
+                      alt="Active spraying field trial in SKUAST-K Shalimar apple orchard" class="item__preview-img"
+                      loading="lazy" width="1000" height="1500">
+                  </picture>
                   <div class="item__preview-caption">
                     <strong>SKUAST-K Shalimar Field Validation:</strong> Real-time air-assist canopy mist deposition
                     during orchard trial run.
@@ -1041,127 +1247,6 @@
       </div>
     </section>
 
-    <!-- ============ FIELD TRIALS & VALIDATION (DARK ASYMMETRIC BENTO) ============ -->
-    <section class="trials-section" id="trials" data-vision="rgb">
-      <div class="container">
-        <div class="trials-header reveal-on-scroll">
-          <div class="section-tag section-tag--light">03 // Field Validation &amp; Trials</div>
-          <h2 class="section-title section-title--light">Empirical Field Testing in High-Density Kashmir Orchards</h2>
-          <p class="trials-lead">
-            Our robotic platforms and intelligent canopy spraying technologies undergo rigorous field evaluations in
-            collaboration with the Division of Agricultural Engineering, COAE&amp;T SKUAST-K Shalimar, sponsored by the
-            Department of Science &amp; Technology (DST).
-          </p>
-        </div>
-
-        <div class="vision-modes" id="vision-modes" role="group" aria-label="Field camera vision mode">
-          <button type="button" class="vision-btn is-active" data-vision="rgb" aria-pressed="true">RGB</button>
-          <button type="button" class="vision-btn" data-vision="ndvi" aria-pressed="false">NDVI</button>
-          <button type="button" class="vision-btn" data-vision="thermal" aria-pressed="false">Thermal</button>
-          <span class="vision-readout" id="vision-readout" aria-live="polite">SENSOR: RGB OPTICAL</span>
-        </div>
-
-        <div class="trials-grid">
-          <!-- Featured Card 1: Active Spraying -->
-          <article class="trial-card trial-card--featured reveal-on-scroll" style="--stagger: 0;">
-            <div class="trial-card__media">
-              <img src="assets/active-spraying-trial.jpg"
-                alt="Active spraying field trial at SKUAST-K Shalimar high-density apple orchard"
-                class="trial-card__img" loading="lazy" width="1000" height="1500">
-              <span class="trial-card__badge">Live Action Trial</span>
-            </div>
-            <div class="trial-card__body">
-              <div class="trial-card__meta">COAE&amp;T SKUAST-K SHALIMAR // DST SPONSORED</div>
-              <h3 class="trial-card__title">Active Canopy Mist Deposition</h3>
-              <p class="trial-card__desc">
-                High-pressure vertical spray masts deploying dynamic air-assisted micro-mist directly into apple canopy
-                under protective hail netting, achieving up to 85% reduction in pesticide runoff and zero operator
-                exposure.
-              </p>
-              <div class="trial-card__tags">
-                <span class="diet__tag">85% Chemical Saved</span>
-                <span class="diet__tag">Dual Spray Masts</span>
-                <span class="diet__tag diet__tag--neutral">Anti-Hail Compatible</span>
-              </div>
-            </div>
-          </article>
-
-          <div class="trials-stack">
-            <!-- Card 2: Row Navigation -->
-            <article class="trial-card trial-card--wide reveal-on-scroll" style="--stagger: 1;">
-              <div class="trial-card__media">
-                <img src="assets/rover-in-orchard.jpg"
-                  alt="AIROS autonomous rover navigating high-density apple orchard row" class="trial-card__img"
-                  loading="lazy" width="1000" height="750">
-                <span class="trial-card__badge">Row Navigation</span>
-              </div>
-              <div class="trial-card__body">
-                <div class="trial-card__meta">ORCHARD FIELD TRIALS // SRINAGAR</div>
-                <h3 class="trial-card__title">Centimetre-Accurate Row Following</h3>
-                <p class="trial-card__desc">
-                  Autonomous travel through narrow trellised orchard corridors utilizing dual-antenna RTK-GNSS and
-                  obstacle avoidance, handling damp valley soil and tree-support infrastructure with steady traction.
-                </p>
-                <div class="trial-card__tags">
-                  <span class="diet__tag">&plusmn;1.5 cm RTK Precision</span>
-                  <span class="diet__tag">4WD Electric Hub</span>
-                  <span class="diet__tag diet__tag--neutral">Zero Soil Compaction</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 3: Calibration & Setup -->
-            <article class="trial-card trial-card--split reveal-on-scroll" style="--stagger: 2;">
-              <div class="trial-card__media">
-                <img src="assets/field-trial-setup.jpg" alt="AIROS rover setup and calibration on orchard track"
-                  class="trial-card__img" loading="lazy" width="1000" height="1500">
-                <span class="trial-card__badge">Platform Calibration</span>
-              </div>
-              <div class="trial-card__body">
-                <div class="trial-card__meta">DST DEVICE DEVELOPMENT PROGRAM</div>
-                <h3 class="trial-card__title">AIROS Platform Architecture</h3>
-                <p class="trial-card__desc">
-                  Engineered for harsh valley orchards with automotive CAN bus networking, ruggedized fluid manifolds,
-                  intelligent PWM solenoid valves, and interchangeable agricultural implement bays.
-                </p>
-                <div class="trial-card__tags">
-                  <span class="diet__tag">TRL-5 Validated</span>
-                  <span class="diet__tag">DST Sponsored</span>
-                  <span class="diet__tag diet__tag--neutral">Modular Tool Bay</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Telemetry Ticker Band -->
-    <div class="telemetry-ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span>ROW 14 · CANOPY DENSITY 72%</span><span class="ticker-sep">&#9670;</span>
-          <span>SPRAY DRIFT &minus;85%</span><span class="ticker-sep">&#9670;</span>
-          <span>RTK FIX &plusmn;1.5 CM</span><span class="ticker-sep">&#9670;</span>
-          <span>NOZZLE PWM 50 HZ</span><span class="ticker-sep">&#9670;</span>
-          <span>SOIL VWC 31%</span><span class="ticker-sep">&#9670;</span>
-          <span>LASER TARGETS 1,284</span><span class="ticker-sep">&#9670;</span>
-          <span>BATTERY 78% · 6.2 H</span><span class="ticker-sep">&#9670;</span>
-          <span>ELEV 1,585 M · SRINAGAR</span><span class="ticker-sep">&#9670;</span>
-        </div>
-        <div class="ticker-group">
-          <span>ROW 14 · CANOPY DENSITY 72%</span><span class="ticker-sep">&#9670;</span>
-          <span>SPRAY DRIFT &minus;85%</span><span class="ticker-sep">&#9670;</span>
-          <span>RTK FIX &plusmn;1.5 CM</span><span class="ticker-sep">&#9670;</span>
-          <span>NOZZLE PWM 50 HZ</span><span class="ticker-sep">&#9670;</span>
-          <span>SOIL VWC 31%</span><span class="ticker-sep">&#9670;</span>
-          <span>LASER TARGETS 1,284</span><span class="ticker-sep">&#9670;</span>
-          <span>BATTERY 78% · 6.2 H</span><span class="ticker-sep">&#9670;</span>
-          <span>ELEV 1,585 M · SRINAGAR</span><span class="ticker-sep">&#9670;</span>
-        </div>
-      </div>
-    </div>
-
     <!-- ============ 5-STAGE R&D PIPELINE SECTION ============ -->
     <section class="lifecycle-section" id="lifecycle">
       <div class="container">
@@ -1337,7 +1422,7 @@
     <section class="incubation-section" id="incubation" aria-labelledby="incubation-heading">
       <div class="container">
         <div class="incubation-header reveal-on-scroll">
-          <div class="section-tag section-tag--light">Incubation &amp; Ecosystem Support</div>
+          <div class="section-tag section-tag--light">06 // Incubation &amp; Ecosystem Support</div>
           <h2 class="section-title section-title--light" id="incubation-heading">Incubation Support by JKCIP &amp; SKIEE
           </h2>
           <p class="incubation-lead">
@@ -1415,7 +1500,7 @@
       <div class="container">
         <div class="contact-card reveal-on-scroll">
           <div class="contact-left">
-            <div class="section-tag section-tag--light">06 // Engineering Desk</div>
+            <div class="section-tag section-tag--light">07 // Engineering Desk</div>
             <h2 class="section-title section-title--light">Partner with Kashbot Agri Systems</h2>
             <p class="contact-intro">
               Whether you are an orchardist seeking field trials, an agricultural institution exploring research
@@ -1588,6 +1673,43 @@
     </svg>
     <span class="floating-whatsapp-text">WhatsApp Inquiry</span>
   </a>
+
+  <!-- Native Top-Layer Field Trial Lightbox -->
+  <dialog class="trial-lightbox" id="trial-lightbox" aria-labelledby="trial-lightbox-title" closedby="any"
+    data-vision="rgb">
+    <div class="trial-lightbox__bar">
+      <div class="trial-lightbox__meta" id="trial-lightbox-meta">ORCHARD FIELD TRIAL // SKUAST-K SHALIMAR</div>
+      <div class="trial-lightbox__controls">
+        <div class="lightbox-vision-group" role="group" aria-label="Lightbox vision mode">
+          <button type="button" class="vision-btn lightbox-vision-btn is-active" data-lb-vision="rgb"
+            aria-pressed="true">RGB</button>
+          <button type="button" class="vision-btn lightbox-vision-btn" data-lb-vision="ndvi"
+            aria-pressed="false">NDVI</button>
+          <button type="button" class="vision-btn lightbox-vision-btn" data-lb-vision="thermal"
+            aria-pressed="false">Thermal</button>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="trial-lightbox__close" id="trial-lightbox-close"
+            aria-label="Close field trial lightbox" autofocus>&times;</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="trial-lightbox__stage">
+      <picture class="media-picture media-picture--contain">
+        <source id="trial-lightbox-webp" srcset="assets/active-spraying-trial.webp" type="image/webp">
+        <img id="trial-lightbox-img" src="assets/active-spraying-trial.jpg"
+          alt="Field trial photo preview" class="trial-lightbox__img" width="1000" height="1500">
+      </picture>
+      <span class="trial-card__badge" id="trial-lightbox-badge">Live Action Trial</span>
+    </div>
+
+    <div class="trial-lightbox__caption">
+      <h1 class="trial-lightbox__title" id="trial-lightbox-title">Active Canopy Mist Deposition</h1>
+      <p class="trial-lightbox__desc" id="trial-lightbox-desc"></p>
+      <div class="trial-lightbox__tags" id="trial-lightbox-tags"></div>
+    </div>
+  </dialog>
 
   <!-- Application Logic -->
   <script src="js/app.js"></script>
