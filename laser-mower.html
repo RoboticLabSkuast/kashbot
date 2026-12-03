@@ -34,6 +34,19 @@
   <!-- Core Stylesheet + Cross-Document View Transition Render Block -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="expect" href="#page-hero" blocking="render">
+  <script blocking="render">
+    window.addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition || !window.navigation || !window.navigation.activation) return;
+      var order = { '': 0, 'index.html': 0, 'systems.html': 1, 'laser-mower.html': 2, 'about.html': 3 };
+      var fromFile = new URL(window.navigation.activation.from.url).pathname.split('/').pop() || '';
+      var toFile = new URL(window.navigation.activation.entry.url).pathname.split('/').pop() || '';
+      var fromIdx = order[fromFile] ?? 0;
+      var toIdx = order[toFile] ?? 0;
+      if (toIdx !== fromIdx) {
+        e.viewTransition.types.add(toIdx > fromIdx ? 'forward' : 'backward');
+      }
+    });
+  </script>
 </head>
 
 <body>
@@ -116,19 +129,26 @@
   <main id="main-content">
     <!-- ============ SUB-PAGE HERO ============ -->
     <section class="page-hero" id="page-hero">
+      <canvas class="page-hero-canvas" data-hero-canvas="laser-grid" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="page-breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span>Laser Mower (R&amp;D)</span>
+        <div class="page-hero__top-row page-stagger" style="--delay: 0ms;">
+          <div class="page-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Laser Mower (R&amp;D)</span>
+          </div>
+          <button type="button" class="motion-toggle-btn" id="motion-toggle-btn"
+            aria-label="Pause ambient motion graphics">Pause Motion</button>
         </div>
-        <div class="section-tag section-tag--light">03 // Active R&amp;D Prototype · In Development</div>
-        <h1 class="page-hero__title">Autonomous Grass-Cutting &amp; Laser-Weeding Mower</h1>
-        <p class="page-hero__lead">
-          Dual-action orchard &amp; turf robotics currently in development at Kashbot Srinagar: cutting tall grass cleanly
-          with an electric rotary deck while burning invasive broadleaf weeds using targeted galvo laser pulses.
+        <div class="section-tag section-tag--light page-stagger" style="--delay: 60ms;">03 // Active R&amp;D Prototype ·
+          In Development</div>
+        <h1 class="page-hero__title page-stagger" style="--delay: 110ms;">Autonomous Grass-Cutting &amp; Laser-Weeding
+          Mower</h1>
+        <p class="page-hero__lead page-stagger" style="--delay: 160ms;">
+          Dual-action orchard &amp; turf robotics currently in development at Kashbot Srinagar: cutting tall grass
+          cleanly with an electric rotary deck while burning invasive broadleaf weeds using targeted galvo laser pulses.
         </p>
-        <div class="page-hero__pills">
+        <div class="page-hero__pills page-stagger" style="--delay: 210ms;">
           <div class="institutional-pill"><span class="pulse-dot pulse-dot--tomato"></span><span>ACTIVE R&amp;D BUILD ·
               CUT GRASS + BURN WEEDS</span></div>
           <div class="institutional-pill"><span class="pulse-dot"></span><span>0.0 KG HERBICIDE RESIDUE</span></div>
@@ -136,30 +156,55 @@
       </div>
     </section>
 
-    <!-- ============ INTERACTIVE CUTAWAY STAGE ============ -->
+    <!-- ============ INTERACTIVE CUTAWAY & LIVE SIMULATOR STAGE ============ -->
     <section class="mower-section" id="laser-mower" data-mower-mode="dual" aria-labelledby="laser-mower-heading">
       <div class="container">
         <div class="mower-header reveal-on-scroll">
           <div>
-            <div class="section-tag section-tag--light">Interactive Hardware Cutaway</div>
+            <div class="section-tag section-tag--light">Interactive Hardware Simulator &amp; Cutaway</div>
             <h2 class="section-title section-title--light" id="laser-mower-heading">Single-Pass Cut &amp; Thermal Burn
               Sequence</h2>
           </div>
           <p class="mower-lead">
-            Toggle between Dual Action, Grass Cutting Deck, and Laser Weed Burning modes to inspect how each chassis
-            subsystem coordinates under the light-shielded optical skirt.
+            Click anywhere on the turf below to plant invasive weeds and watch the rover cut tall grass cleanly and burn
+            weeds in real time, or switch to the CAD Cutaway view.
           </p>
         </div>
 
         <div class="mower-shell reveal-on-scroll">
-          <!-- Interactive Dual-Action Cutaway Stage -->
+          <!-- Interactive Dual-Action Stage -->
           <div class="mower-stage cad-frame">
             <div class="stage-meta stage-meta--dark">
-              <span>PROTOTYPE // DUAL-ACTION MOWER</span>
+              <div class="mower-stage-tabs" role="group" aria-label="Stage view switch">
+                <button type="button" class="mower-stage-tab is-active" data-stage-view="sim"
+                  aria-pressed="true">Live Simulator</button>
+                <button type="button" class="mower-stage-tab" data-stage-view="cad" aria-pressed="false">CAD
+                  Cutaway</button>
+              </div>
               <span class="mower-rd-pill"><span class="pulse-dot pulse-dot--tomato"></span> ACTIVE R&amp;D BUILD</span>
             </div>
 
-            <div class="mower-canvas">
+            <!-- Live Interactive Canvas Arena -->
+            <div class="mower-view-panel" id="mower-view-sim">
+              <div class="mower-sim-wrap">
+                <div class="mower-sim-hud" aria-live="polite">
+                  <span>GRASS CUT: <strong id="sim-grass-pct">0%</strong></span>
+                  <span class="mower-sim-hud__laser">WEEDS BURNED: <strong id="sim-weeds-burned">0</strong></span>
+                  <span>HERBICIDE: <strong>0.0 mL</strong></span>
+                </div>
+                <canvas id="mower-sim-canvas" class="mower-sim-canvas"
+                  aria-label="Interactive simulation of Kashbot autonomous mower cutting grass and burning weeds with a laser"></canvas>
+                <div class="mower-sim-actions">
+                  <span class="mower-sim-hint">Click anywhere on the lawn to plant weeds in the mower path</span>
+                  <div class="mower-sim-btns">
+                    <button type="button" class="sim-action-btn" id="sim-spawn-weeds-btn">+ Plant Weeds</button>
+                    <button type="button" class="sim-action-btn" id="sim-regrow-btn">Regrow Lawn</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mower-view-panel mower-canvas" id="mower-view-cad" hidden>
               <svg viewBox="0 0 640 310" class="mower-svg" aria-hidden="true">
                 <rect x="0" y="0" width="640" height="310" rx="12" fill="none" />
                 <text x="26" y="30" class="mower-svg-tag">CUT TURF</text>

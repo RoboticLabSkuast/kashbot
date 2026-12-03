@@ -77,6 +77,19 @@
   <!-- Core Stylesheet + Cross-Document View Transition Render Block -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="expect" href="#hero" blocking="render">
+  <script blocking="render">
+    window.addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition || !window.navigation || !window.navigation.activation) return;
+      var order = { '': 0, 'index.html': 0, 'systems.html': 1, 'laser-mower.html': 2, 'about.html': 3 };
+      var fromFile = new URL(window.navigation.activation.from.url).pathname.split('/').pop() || '';
+      var toFile = new URL(window.navigation.activation.entry.url).pathname.split('/').pop() || '';
+      var fromIdx = order[fromFile] ?? 0;
+      var toIdx = order[toFile] ?? 0;
+      if (toIdx !== fromIdx) {
+        e.viewTransition.types.add(toIdx > fromIdx ? 'forward' : 'backward');
+      }
+    });
+  </script>
 </head>
 
 <body>
@@ -417,23 +430,54 @@
         <!-- Deep-Dive Platform Portals -->
         <div class="platform-portals reveal-on-scroll" aria-label="Explore Engineering Modules">
           <a href="systems.html" class="portal-card">
-            <div class="portal-card__top">
-              <span class="portal-card__kicker">PORTFOLIO // 11 SYSTEMS · 5 VECTORS</span>
+            <div class="portal-card__content">
+              <div class="portal-card__top">
+                <span class="portal-card__kicker">PORTFOLIO // 11 SYSTEMS · 5 VECTORS</span>
+              </div>
+              <h3 class="portal-card__title">Systems &amp; Research Portfolio</h3>
+              <p class="portal-card__desc">Explore autonomous rovers, PWM flow control, intelligent canopy spraying,
+                laser weeders, and real-time physics schematics.</p>
+              <span class="portal-card__cta">Open Full Specification Matrix &rarr;</span>
             </div>
-            <h3 class="portal-card__title">Systems &amp; Research Portfolio</h3>
-            <p class="portal-card__desc">Explore autonomous rovers, PWM flow control, intelligent canopy spraying,
-              laser weeders, and real-time physics schematics.</p>
-            <span class="portal-card__cta">Open Full Specification Matrix &rarr;</span>
+            <div class="portal-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100" class="portal-svg">
+                <circle cx="50" cy="50" r="38" class="portal-orbit-ring" />
+                <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(74, 222, 128, 0.28)" stroke-width="1.2" />
+                <circle cx="50" cy="50" r="7" fill="#4ADE80" />
+                <g class="portal-orbit-nodes">
+                  <circle cx="50" cy="12" r="4" fill="#4ADE80" />
+                  <circle cx="88" cy="50" r="3.5" fill="#9EF5C0" />
+                  <circle cx="50" cy="88" r="4" fill="#4ADE80" />
+                  <circle cx="12" cy="50" r="3.5" fill="#9EF5C0" />
+                </g>
+              </svg>
+            </div>
           </a>
 
           <a href="laser-mower.html" class="portal-card portal-card--rd">
-            <div class="portal-card__top">
-              <span class="portal-card__kicker">ACTIVE R&amp;D BUILD // PROTOTYPE</span>
+            <div class="portal-card__content">
+              <div class="portal-card__top">
+                <span class="portal-card__kicker">ACTIVE R&amp;D BUILD // PROTOTYPE</span>
+              </div>
+              <h3 class="portal-card__title">Grass-Cutting &amp; Laser-Weeding Mower</h3>
+              <p class="portal-card__desc">Interactive live canvas simulator &amp; cutaway showing our electric mower
+                that cuts grass and burns weeds with laser pulses.</p>
+              <span class="portal-card__cta">Launch Interactive Laser Mower &rarr;</span>
             </div>
-            <h3 class="portal-card__title">Grass-Cutting &amp; Laser-Weeding Mower</h3>
-            <p class="portal-card__desc">Interactive dual-action cutaway showing our in-development electric mower
-              that cuts grass and burns weeds with laser pulses.</p>
-            <span class="portal-card__cta">Launch Interactive Laser Mower &rarr;</span>
+            <div class="portal-card__visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100" class="portal-svg">
+                <circle cx="38" cy="56" r="24" fill="none" stroke="rgba(74, 222, 128, 0.3)" stroke-width="1.2"
+                  stroke-dasharray="4 3" />
+                <g class="portal-blade-rotor" style="transform-origin: 38px 56px;">
+                  <line x1="18" y1="56" x2="58" y2="56" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" />
+                  <line x1="38" y1="36" x2="38" y2="76" stroke="#9EF5C0" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="38" cy="56" r="4.5" fill="#FFFFFF" />
+                </g>
+                <circle cx="74" cy="24" r="4" fill="#FF6B4A" />
+                <line x1="74" y1="24" x2="66" y2="82" class="portal-laser-zap" />
+                <circle cx="66" cy="82" r="6" fill="rgba(217, 78, 40, 0.35)" stroke="#FF6B4A" stroke-width="1.4" />
+              </svg>
+            </div>
           </a>
         </div>
       </div>
@@ -635,6 +679,16 @@
                   <button type="button" class="preset-btn is-active" data-acres="15">15 Ac</button>
                   <button type="button" class="preset-btn" data-acres="40">40 Ac</button>
                   <button type="button" class="preset-btn" data-acres="100">100 Ac</button>
+                </div>
+              </div>
+
+              <!-- Live Particle Spray Drift vs Targeted Canopy Visualizer -->
+              <div class="drift-sim-wrap">
+                <canvas id="drift-sim-canvas" class="drift-sim-canvas"
+                  aria-label="Live particle comparison between conventional 100% air-blast drift and Kashbot AIROS 15% canopy-targeted misting"></canvas>
+                <div class="drift-sim-legend">
+                  <span><i class="drift-legend-dot drift-legend-dot--blast" aria-hidden="true"></i>Air-Blast (Gap Wastage)</span>
+                  <span><i class="drift-legend-dot drift-legend-dot--targeted" aria-hidden="true"></i>AIROS Ultrasonic (Zero Gap Drift)</span>
                 </div>
               </div>
 

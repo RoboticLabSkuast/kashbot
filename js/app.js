@@ -110,6 +110,13 @@ const MOWER_MODES = {
 let isMotionPaused = false;
 let lidarAnimationControl = null;
 let cursorAnimationControl = null;
+const animationControllers = [];
+
+function registerAnimationController(ctrl) {
+  if (ctrl && typeof ctrl.start === 'function' && typeof ctrl.stop === 'function') {
+    animationControllers.push(ctrl);
+  }
+}
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' &&
@@ -188,6 +195,10 @@ function initMotionToggle() {
       if (isMotionPaused) cursorAnimationControl.stop();
       else cursorAnimationControl.start();
     }
+    animationControllers.forEach(ctrl => {
+      if (isMotionPaused) ctrl.stop();
+      else ctrl.start();
+    });
   });
 }
 
@@ -1677,12 +1688,922 @@ function initLaserMower() {
   });
 }
 
+/**
+ * Sub-Page Hero Canvas Engines (constellation | laser-grid | topography)
+ */
+function initPageHeroCanvas() {
+  if (typeof document === 'undefined' || typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
+    return;
+  }
+  const canvas = document.querySelector('.page-hero-canvas[data-hero-canvas]');
+  if (!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const mode = canvas.getAttribute('data-hero-canvas') || 'constellation';
+  const hero = canvas.closest('.page-hero');
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+  let isVisible = true;
+  let t = 0;
+  let pointerX = -9999;
+  let pointerY = -9999;
+
+  const techLabels = ['RTK', 'LIDAR', 'PWM', 'GALVO', 'ROS2', 'NPU', 'LORA'];
+  const constNodes = Array.from({ length: 24 }, (_, i) => ({
+    xNorm: (i * 0.173 + 0.08) % 0.92 + 0.04,
+    yNorm: (i * 0.291 + 0.12) % 0.78 + 0.11,
+    vx: ((i % 2 === 0 ? 1 : -1) * (0.00025 + (i % 5) * 0.00006)),
+    vy: ((i % 3 === 0 ? 1 : -1) * (0.00022 + (i % 4) * 0.00005)),
+    label: i < techLabels.length ? techLabels[i] : ''
+  }));
+
+  const laserTargets = [
+    { xNorm: 0.68, yNorm: 0.34 },
+    { xNorm: 0.82, yNorm: 0.62 },
+    { xNorm: 0.56, yNorm: 0.72 },
+    { xNorm: 0.89, yNorm: 0.28 }
+  ];
+
+  const ridgeBeacons = [
+    { xNorm: 0.62, yNorm: 0.36, label: 'SKIEE · SKUAST-K' },
+    { xNorm: 0.77, yNorm: 0.52, label: 'JKCIP' },
+    { xNorm: 0.89, yNorm: 0.42, label: 'SRINAGAR 1,585M' }
+  ];
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width || 960;
+    height = rect.height || 340;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawConstellation() {
+    ctx.clearRect(0, 0, width, height);
+
+    constNodes.forEach(n => {
+      n.xNorm += n.vx;
+      n.yNorm += n.vy;
+      if (n.xNorm < 0.03 || n.xNorm > 0.97) n.vx *= -1;
+      if (n.yNorm < 0.08 || n.yNorm > 0.92) n.vy *= -1;
+    });
+
+    for (let i = 0; i < constNodes.length; i++) {
+      const a = constNodes[i];
+      const ax = a.xNorm * width;
+      const ay = a.yNorm * height;
+      for (let j = i + 1; j < constNodes.length; j++) {
+        const b = constNodes[j];
+        const bx = b.xNorm * width;
+        const by = b.yNorm * height;
+        const dist = Math.hypot(bx - ax, by - ay);
+        if (dist < 175) {
+          const alpha = (1 - dist / 175) * 0.24;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = `rgba(74, 222, 128, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          if ((i + j) % 7 === 0) {
+            const p = (t * 0.45 + (i * 0.13)) % 1;
+            const px = ax + (bx - ax) * p;
+            const py = ay + (by - ay) * p;
+            ctx.beginPath();
+            ctx.arc(px, py, 2, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(158, 245, 192, 0.85)';
+            ctx.fill();
+          }
+        }
+      }
+
+      const nearPointer = Math.hypot(pointerX - ax, pointerY - ay) < 120;
+      ctx.beginPath();
+      ctx.arc(ax, ay, a.label ? 3.5 : 2, 0, Math.PI * 2);
+      ctx.fillStyle = nearPointer ? '#FF8A6B' : 'rgba(74, 222, 128, 0.72)';
+      ctx.fill();
+
+      if (a.label) {
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(245, 246, 242, 0.42)';
+        ctx.fillText(a.label, ax + 7, ay + 3);
+      }
+    }
+  }
+
+  function drawLaserGrid() {
+    ctx.clearRect(0, 0, width, height);
+    const originX = width * 0.78;
+    const originY = 24;
+    const activeIdx = Math.floor((t * 0.9) % laserTargets.length);
+    const target = laserTargets[activeIdx];
+    const tx = target.xNorm * width;
+    const ty = target.yNorm * height;
+
+    // Subtle sweep fan
+    const sweepAngle = Math.sin(t * 1.1) * 0.35 + Math.PI * 0.58;
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.arc(originX, originY, Math.max(width, height) * 0.65, sweepAngle - 0.12, sweepAngle + 0.12);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(74, 222, 128, 0.04)';
+    ctx.fill();
+
+    laserTargets.forEach((pt, idx) => {
+      const px = pt.xNorm * width;
+      const py = pt.yNorm * height;
+      const locked = idx === activeIdx;
+      const ringR = locked ? 10 + Math.sin(t * 8) * 3 : 8;
+      ctx.beginPath();
+      ctx.arc(px, py, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = locked ? 'rgba(255, 107, 74, 0.9)' : 'rgba(74, 222, 128, 0.25)';
+      ctx.lineWidth = locked ? 1.5 : 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(px, py, 3, 0, Math.PI * 2);
+      ctx.fillStyle = locked ? '#FF6B4A' : 'rgba(74, 222, 128, 0.45)';
+      ctx.fill();
+    });
+
+    // Active galvo laser lock line
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.lineTo(tx, ty);
+    ctx.strokeStyle = 'rgba(217, 78, 40, 0.52)';
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.lineTo(tx, ty);
+    ctx.strokeStyle = 'rgba(255, 226, 214, 0.9)';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+  }
+
+  function drawTopography() {
+    ctx.clearRect(0, 0, width, height);
+    const layers = 6;
+    for (let l = 0; l < layers; l++) {
+      ctx.beginPath();
+      const baseY = height * (0.34 + l * 0.11);
+      for (let x = 0; x <= width; x += 18) {
+        const y = baseY +
+          Math.sin(x * 0.008 + t * (0.45 + l * 0.08) + l * 1.1) * (16 + l * 2) +
+          Math.cos(x * 0.015 - t * 0.35 + l) * 8;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = l % 2 === 0 ? 'rgba(74, 222, 128, 0.22)' : 'rgba(159, 174, 163, 0.14)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    ridgeBeacons.forEach((b, idx) => {
+      const bx = b.xNorm * width;
+      const by = b.yNorm * height;
+      const pulse = ((t * 0.7 + idx * 0.33) % 1);
+      ctx.beginPath();
+      ctx.arc(bx, by, 4 + pulse * 14, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(74, 222, 128, ${(1 - pulse) * 0.5})`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(bx, by, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#4ADE80';
+      ctx.fill();
+
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(245, 246, 242, 0.45)';
+      ctx.fillText(b.label, bx + 8, by + 3);
+    });
+  }
+
+  function drawFrame() {
+    if (mode === 'laser-grid') drawLaserGrid();
+    else if (mode === 'topography') drawTopography();
+    else drawConstellation();
+  }
+
+  function tick() {
+    if (isMotionPaused || !isVisible || document.hidden) {
+      rafId = null;
+      return;
+    }
+    t += 0.018;
+    drawFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!rafId && !isMotionPaused && isVisible) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function stop() {
+    if (rafId && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  registerAnimationController({ start, stop });
+  resize();
+  drawFrame();
+
+  window.addEventListener('resize', () => {
+    resize();
+    drawFrame();
+  }, { passive: true });
+
+  if (hero) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      pointerX = e.clientX - r.left;
+      pointerY = e.clientY - r.top;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    });
+
+    if (typeof IntersectionObserver === 'function') {
+      const obs = new IntersectionObserver((entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !isMotionPaused) start();
+        else stop();
+      }, { threshold: 0.05 });
+      obs.observe(hero);
+    }
+  }
+
+  if (!isMotionPaused) start();
+}
+
+/**
+ * Live Spray Drift vs Targeted Canopy Visualizer Canvas (#drift-sim-canvas)
+ */
+function initSprayDriftCanvas() {
+  if (typeof document === 'undefined' || typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
+    return;
+  }
+  const canvas = document.getElementById('drift-sim-canvas');
+  if (!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+  let isVisible = true;
+  let headNorm = 0;
+  const particles = [];
+  const treeCenters = [0.24, 0.52, 0.80];
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width || 460;
+    height = rect.height || 152;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function inCanopy(normX) {
+    return treeCenters.some(cx => Math.abs(normX - cx) < 0.075);
+  }
+
+  function spawnStep() {
+    const laneTopY = height * 0.27;
+    const laneBotY = height * 0.77;
+    const hx = headNorm * width;
+
+    // Top lane: Conventional continuous blast (excess drift everywhere)
+    for (let i = 0; i < 2; i++) {
+      particles.push({
+        x: hx,
+        y: laneTopY + (Math.random() - 0.5) * 14,
+        vx: (Math.random() - 0.15) * 1.4,
+        vy: (Math.random() - 0.5) * 0.9,
+        life: 1,
+        targeted: false
+      });
+    }
+
+    // Bottom lane: Kashbot AIROS fires ONLY over detected tree canopies
+    if (inCanopy(headNorm)) {
+      particles.push({
+        x: hx,
+        y: laneBotY + (Math.random() - 0.5) * 8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.35,
+        life: 1,
+        targeted: true
+      });
+    }
+
+    if (particles.length > 220) {
+      particles.splice(0, particles.length - 220);
+    }
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, width, height);
+    const laneTopY = height * 0.27;
+    const laneBotY = height * 0.77;
+    const hx = headNorm * width;
+
+    // Divider line
+    ctx.beginPath();
+    ctx.moveTo(0, height * 0.5);
+    ctx.lineTo(width, height * 0.5);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Draw canopy silhouettes on both lanes
+    treeCenters.forEach(cx => {
+      const tx = cx * width;
+      [laneTopY, laneBotY].forEach((ly, idx) => {
+        ctx.beginPath();
+        ctx.arc(tx, ly, 16, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 1 && Math.abs(headNorm - cx) < 0.075
+          ? 'rgba(74, 222, 128, 0.26)'
+          : 'rgba(42, 111, 78, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+    });
+
+    // Draw moving sprayer nodes
+    [laneTopY, laneBotY].forEach((ly, idx) => {
+      const firing = idx === 0 || inCanopy(headNorm);
+      if (idx === 1 && firing) {
+        ctx.beginPath();
+        ctx.arc(hx, ly, 14, -0.5, 0.5);
+        ctx.strokeStyle = 'rgba(74, 222, 128, 0.75)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.rect(hx - 6, ly - 5, 12, 10);
+      ctx.fillStyle = idx === 0 ? 'rgba(255, 255, 255, 0.75)' : (firing ? '#4ADE80' : '#4B584E');
+      ctx.fill();
+    });
+
+    // Update & render spray droplets
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life -= 0.022;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.targeted ? 2.4 : 2.1, 0, Math.PI * 2);
+      ctx.fillStyle = p.targeted
+        ? `rgba(74, 222, 128, ${(p.life * 0.9).toFixed(2)})`
+        : `rgba(245, 246, 242, ${(p.life * 0.48).toFixed(2)})`;
+      ctx.fill();
+    }
+
+    ctx.font = '600 9px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(245, 246, 242, 0.55)';
+    ctx.fillText('100% AIR-BLAST', 8, 14);
+    ctx.fillStyle = '#4ADE80';
+    ctx.fillText(inCanopy(headNorm) ? 'AIROS PWM: ON' : 'AIROS PWM: GAP SHUTOFF', 8, height * 0.5 + 14);
+  }
+
+  function tick() {
+    if (isMotionPaused || !isVisible || document.hidden) {
+      rafId = null;
+      return;
+    }
+    headNorm = (headNorm + 0.0042) % 1;
+    spawnStep();
+    drawFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!rafId && !isMotionPaused && isVisible) rafId = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    if (rafId && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  registerAnimationController({ start, stop });
+  resize();
+  drawFrame();
+
+  window.addEventListener('resize', () => {
+    resize();
+    drawFrame();
+  }, { passive: true });
+
+  if (typeof IntersectionObserver === 'function') {
+    const obs = new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible && !isMotionPaused) start();
+      else stop();
+    }, { threshold: 0.05 });
+    obs.observe(canvas);
+  }
+
+  if (!isMotionPaused) start();
+}
+
+/**
+ * Interactive Autonomous Grass-Cutting & Laser-Weeding Mower Canvas Arena (#mower-sim-canvas)
+ */
+function initMowerSimulator() {
+  if (typeof document === 'undefined' || typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
+    return;
+  }
+  const canvas = document.getElementById('mower-sim-canvas');
+  const section = document.getElementById('laser-mower');
+  if (!canvas || typeof canvas.getContext !== 'function') return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const grassPctEl = document.getElementById('sim-grass-pct');
+  const weedsBurnedEl = document.getElementById('sim-weeds-burned');
+  const spawnBtn = document.getElementById('sim-spawn-weeds-btn');
+  const regrowBtn = document.getElementById('sim-regrow-btn');
+  const stageTabs = document.querySelectorAll('.mower-stage-tab[data-stage-view]');
+  const simPanel = document.getElementById('mower-view-sim');
+  const cadPanel = document.getElementById('mower-view-cad');
+
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+  let isVisible = true;
+  let stageActive = true;
+  let burnedCount = 0;
+  let time = 0;
+
+  let roverX = 0.2; // Normalized 0.08 .. 0.92
+  let roverDir = 1;
+  const blades = [];
+  const weeds = [];
+  const particles = [];
+
+  function createGrass() {
+    blades.length = 0;
+    const count = 64;
+    for (let i = 0; i < count; i++) {
+      blades.push({
+        xNorm: 0.03 + (i / (count - 1)) * 0.94,
+        fullH: 38 + (i % 5) * 6,
+        currentH: 38 + (i % 5) * 6,
+        cut: false,
+        phase: i * 0.35
+      });
+    }
+  }
+
+  function addWeed(xNorm) {
+    const clamped = Math.max(0.08, Math.min(0.92, xNorm));
+    weeds.push({
+      xNorm: clamped,
+      health: 1,
+      burning: false,
+      ripple: 1
+    });
+  }
+
+  function seedInitialWeeds() {
+    weeds.length = 0;
+    [0.28, 0.42, 0.57, 0.71, 0.84].forEach(addWeed);
+  }
+
+  function updateHud() {
+    const cutCount = blades.filter(b => b.cut).length;
+    const pct = blades.length ? Math.round((cutCount / blades.length) * 100) : 0;
+    if (grassPctEl) grassPctEl.textContent = `${pct}%`;
+    if (weedsBurnedEl) weedsBurnedEl.textContent = String(burnedCount);
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width || 560;
+    height = rect.height || 315;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function stepSimulation() {
+    const mode = (section && section.getAttribute('data-mower-mode')) || 'dual';
+    const cutEnabled = mode === 'dual' || mode === 'mow';
+    const laserEnabled = mode === 'dual' || mode === 'burn';
+
+    time += 0.04;
+    roverX += roverDir * 0.0028;
+    if (roverX > 0.88) {
+      roverX = 0.88;
+      roverDir = -1;
+    } else if (roverX < 0.12) {
+      roverX = 0.12;
+      roverDir = 1;
+    }
+
+    const deckXNorm = roverX + roverDir * 0.048;
+    const groundY = height * 0.84;
+
+    // Front rotary deck cuts tall grass & emits green clippings
+    if (cutEnabled) {
+      blades.forEach(b => {
+        if (!b.cut && Math.abs(b.xNorm - deckXNorm) < 0.032) {
+          b.cut = true;
+          b.currentH = 12;
+          for (let k = 0; k < 2; k++) {
+            particles.push({
+              x: b.xNorm * width,
+              y: groundY - 16,
+              vx: -roverDir * (0.8 + Math.random() * 1.4),
+              vy: -1.4 - Math.random() * 1.5,
+              life: 1,
+              type: 'grass'
+            });
+          }
+        }
+      });
+    }
+
+    // Rear/underbody galvo laser targets nearest living weed within optical bay range
+    const laserXNorm = roverX - roverDir * 0.025;
+    let activeTarget = null;
+    if (laserEnabled) {
+      let bestDist = 0.095;
+      weeds.forEach(w => {
+        w.burning = false;
+        const d = Math.abs(w.xNorm - laserXNorm);
+        if (w.health > 0 && d < bestDist) {
+          bestDist = d;
+          activeTarget = w;
+        }
+      });
+
+      if (activeTarget) {
+        activeTarget.burning = true;
+        activeTarget.health -= 0.055;
+        particles.push({
+          x: activeTarget.xNorm * width + (Math.random() - 0.5) * 6,
+          y: groundY - 10,
+          vx: (Math.random() - 0.5) * 1.3,
+          vy: -1.2 - Math.random() * 1.4,
+          life: 1,
+          type: 'ember'
+        });
+
+        if (activeTarget.health <= 0) {
+          activeTarget.health = 0;
+          burnedCount += 1;
+        }
+      }
+    } else {
+      weeds.forEach(w => { w.burning = false; });
+    }
+
+    for (let i = weeds.length - 1; i >= 0; i--) {
+      if (weeds[i].ripple > 0) weeds[i].ripple = Math.max(0, weeds[i].ripple - 0.04);
+      if (weeds[i].health <= 0) weeds.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.type === 'grass') p.vy += 0.12;
+      p.life -= 0.04;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    if (particles.length > 140) particles.splice(0, particles.length - 140);
+    updateHud();
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, width, height);
+    const mode = (section && section.getAttribute('data-mower-mode')) || 'dual';
+    const cutEnabled = mode === 'dual' || mode === 'mow';
+    const laserEnabled = mode === 'dual' || mode === 'burn';
+
+    const groundY = height * 0.84;
+    const rx = roverX * width;
+    const chassisW = Math.min(148, width * 0.28);
+    const chassisH = 44;
+    const wheelR = 14;
+    const deckX = rx + roverDir * (chassisW * 0.28);
+    const visionX = rx + roverDir * (chassisW * 0.04);
+    const laserOriginX = rx - roverDir * (chassisW * 0.16);
+    const laserOriginY = groundY - 46;
+
+    // Subtle CAD grid background
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < width; gx += 40) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, groundY);
+      ctx.stroke();
+    }
+
+    // Soil line
+    ctx.beginPath();
+    ctx.moveTo(12, groundY);
+    ctx.lineTo(width - 12, groundY);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Grass blades
+    blades.forEach(b => {
+      const bx = b.xNorm * width;
+      const sway = Math.sin(time + b.phase) * (b.cut ? 1 : 3);
+      ctx.beginPath();
+      ctx.moveTo(bx - 2, groundY);
+      ctx.quadraticCurveTo(bx + sway, groundY - b.currentH, bx + 2, groundY);
+      ctx.strokeStyle = b.cut ? 'rgba(74, 222, 128, 0.52)' : 'rgba(86, 168, 118, 0.86)';
+      ctx.lineWidth = b.cut ? 1.4 : 1.8;
+      ctx.stroke();
+    });
+
+    // Weeds + thermal burn lock rings + laser beam
+    let firingWeed = null;
+    weeds.forEach(w => {
+      const wx = w.xNorm * width;
+      if (w.ripple > 0) {
+        ctx.beginPath();
+        ctx.arc(wx, groundY - 8, (1 - w.ripple) * 26 + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 107, 74, ${(w.ripple * 0.7).toFixed(2)})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      // Broadleaf weed silhouette
+      ctx.beginPath();
+      ctx.moveTo(wx, groundY);
+      ctx.lineTo(wx - 8, groundY - 13);
+      ctx.moveTo(wx, groundY);
+      ctx.lineTo(wx + 8, groundY - 12);
+      ctx.moveTo(wx, groundY);
+      ctx.lineTo(wx, groundY - 17);
+      ctx.strokeStyle = w.burning ? '#FF6B4A' : '#E87354';
+      ctx.lineWidth = 2.1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(wx, groundY - 12, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#D94E28';
+      ctx.fill();
+
+      if (w.burning) {
+        firingWeed = w;
+        ctx.beginPath();
+        ctx.arc(wx, groundY - 12, 11 + Math.sin(time * 6) * 2, 0, Math.PI * 2);
+        ctx.strokeStyle = '#FF8A6B';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    });
+
+    // Vision cone under rover
+    if (laserEnabled) {
+      ctx.beginPath();
+      ctx.moveTo(visionX, laserOriginY);
+      ctx.lineTo(visionX - 24, groundY);
+      ctx.lineTo(visionX + 24, groundY);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.13)';
+      ctx.fill();
+    }
+
+    // Active Laser Beam
+    if (laserEnabled && firingWeed) {
+      const fx = firingWeed.xNorm * width;
+      const fy = groundY - 12;
+      ctx.beginPath();
+      ctx.moveTo(laserOriginX, laserOriginY);
+      ctx.lineTo(fx, fy);
+      ctx.strokeStyle = 'rgba(217, 78, 40, 0.55)';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(laserOriginX, laserOriginY);
+      ctx.lineTo(fx, fy);
+      ctx.strokeStyle = '#FFE4D8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Spinning front rotary cutting deck indicator
+    if (cutEnabled) {
+      ctx.beginPath();
+      ctx.ellipse(deckX, groundY - 15, 22, 4, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.7)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const bladeSpan = Math.cos(time * 9) * 20;
+      ctx.beginPath();
+      ctx.moveTo(deckX - bladeSpan, groundY - 15);
+      ctx.lineTo(deckX + bladeSpan, groundY - 15);
+      ctx.strokeStyle = '#F5F6F2';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+    }
+
+    // Main Rover Body
+    ctx.fillStyle = '#17231C';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(rx - chassisW * 0.5, groundY - chassisH - 22, chassisW, chassisH, 8);
+    } else {
+      ctx.rect(rx - chassisW * 0.5, groundY - chassisH - 22, chassisW, chassisH);
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    // Lidar / RTK mast
+    const mastX = rx + roverDir * (chassisW * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(mastX, groundY - chassisH - 22);
+    ctx.lineTo(mastX, groundY - chassisH - 42);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(mastX, groundY - chassisH - 45, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#4ADE80';
+    ctx.fill();
+
+    // Label on chassis
+    ctx.font = '700 9px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#4ADE80';
+    ctx.textAlign = 'center';
+    ctx.fillText('AIROS-M // ACTIVE', rx, groundY - chassisH - 2);
+    ctx.textAlign = 'start';
+
+    // Wheels
+    [rx - chassisW * 0.36, rx + chassisW * 0.36].forEach(wx => {
+      ctx.beginPath();
+      ctx.arc(wx, groundY - wheelR, wheelR, 0, Math.PI * 2);
+      ctx.fillStyle = '#0E1511';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const rot = rx * 0.08;
+      ctx.beginPath();
+      ctx.moveTo(wx + Math.cos(rot) * 9, groundY - wheelR + Math.sin(rot) * 9);
+      ctx.lineTo(wx - Math.cos(rot) * 9, groundY - wheelR - Math.sin(rot) * 9);
+      ctx.strokeStyle = '#4ADE80';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    });
+
+    // Particles (grass clippings & thermal laser embers)
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.type === 'ember' ? 2.2 : 2, 0, Math.PI * 2);
+      ctx.fillStyle = p.type === 'ember'
+        ? `rgba(255, 118, 82, ${p.life.toFixed(2)})`
+        : `rgba(158, 245, 192, ${p.life.toFixed(2)})`;
+      ctx.fill();
+    });
+  }
+
+  function tick() {
+    if (isMotionPaused || !isVisible || !stageActive || document.hidden) {
+      rafId = null;
+      return;
+    }
+    stepSimulation();
+    drawFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!rafId && !isMotionPaused && isVisible && stageActive) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function stop() {
+    if (rafId && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  registerAnimationController({ start, stop });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const r = canvas.getBoundingClientRect();
+    if (r.width > 0) {
+      addWeed((e.clientX - r.left) / r.width);
+      drawFrame();
+    }
+  });
+
+  if (spawnBtn) {
+    spawnBtn.addEventListener('click', () => {
+      [0.18, 0.34, 0.5, 0.66, 0.82].forEach(x => addWeed(x + (Math.random() - 0.5) * 0.06));
+      drawFrame();
+    });
+  }
+
+  if (regrowBtn) {
+    regrowBtn.addEventListener('click', () => {
+      createGrass();
+      seedInitialWeeds();
+      updateHud();
+      drawFrame();
+    });
+  }
+
+  stageTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const view = tab.getAttribute('data-stage-view') || 'sim';
+      stageActive = view === 'sim';
+      stageTabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (simPanel) {
+        if (stageActive) simPanel.removeAttribute('hidden');
+        else simPanel.setAttribute('hidden', '');
+      }
+      if (cadPanel) {
+        if (!stageActive) cadPanel.removeAttribute('hidden');
+        else cadPanel.setAttribute('hidden', '');
+      }
+      if (stageActive && !isMotionPaused) {
+        resize();
+        start();
+      } else {
+        stop();
+      }
+    });
+  });
+
+  createGrass();
+  seedInitialWeeds();
+  updateHud();
+  resize();
+  drawFrame();
+
+  window.addEventListener('resize', () => {
+    resize();
+    drawFrame();
+  }, { passive: true });
+
+  if (typeof IntersectionObserver === 'function') {
+    const obs = new IntersectionObserver((entries) => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+      if (isVisible && !isMotionPaused && stageActive) start();
+      else stop();
+    }, { threshold: 0.05 });
+    obs.observe(canvas);
+  }
+
+  if (!isMotionPaused) start();
+}
+
 // Global DOM Initialization
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     initBootSequence();
     initMotionToggle();
     initHeroLidarCanvas();
+    initPageHeroCanvas();
+    initSprayDriftCanvas();
+    initMowerSimulator();
     initHeadlineDecode();
     initHeroTelemetry();
     initAirosBlueprint();

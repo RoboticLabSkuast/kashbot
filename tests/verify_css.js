@@ -53,7 +53,11 @@ const requiredClasses = [
   '.mower-svg',
   '@view-transition',
   '.page-hero',
-  '.platform-portals'
+  '.platform-portals',
+  '@property --rim-angle',
+  'active-view-transition-type',
+  '.mower-sim-canvas',
+  '.drift-sim-canvas'
 ];
 
 let failed = false;

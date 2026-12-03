@@ -34,6 +34,19 @@
   <!-- Core Stylesheet + Cross-Document View Transition Render Block -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="expect" href="#page-hero" blocking="render">
+  <script blocking="render">
+    window.addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition || !window.navigation || !window.navigation.activation) return;
+      var order = { '': 0, 'index.html': 0, 'systems.html': 1, 'laser-mower.html': 2, 'about.html': 3 };
+      var fromFile = new URL(window.navigation.activation.from.url).pathname.split('/').pop() || '';
+      var toFile = new URL(window.navigation.activation.entry.url).pathname.split('/').pop() || '';
+      var fromIdx = order[fromFile] ?? 0;
+      var toIdx = order[toFile] ?? 0;
+      if (toIdx !== fromIdx) {
+        e.viewTransition.types.add(toIdx > fromIdx ? 'forward' : 'backward');
+      }
+    });
+  </script>
 </head>
 
 <body>
@@ -115,19 +128,26 @@
   <main id="main-content">
     <!-- ============ SUB-PAGE HERO ============ -->
     <section class="page-hero" id="page-hero">
+      <canvas class="page-hero-canvas" data-hero-canvas="constellation" aria-hidden="true"></canvas>
       <div class="container">
-        <div class="page-breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span>Systems Portfolio</span>
+        <div class="page-hero__top-row page-stagger" style="--delay: 0ms;">
+          <div class="page-breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Systems Portfolio</span>
+          </div>
+          <button type="button" class="motion-toggle-btn" id="motion-toggle-btn"
+            aria-label="Pause ambient motion graphics">Pause Motion</button>
         </div>
-        <div class="section-tag section-tag--light">02 // Core Engineering Vectors</div>
-        <h1 class="page-hero__title">Autonomous Robotics &amp; Precision Machinery</h1>
-        <p class="page-hero__lead">
+        <div class="section-tag section-tag--light page-stagger" style="--delay: 60ms;">02 // Core Engineering Vectors
+        </div>
+        <h1 class="page-hero__title page-stagger" style="--delay: 110ms;">Autonomous Robotics &amp; Precision Machinery
+        </h1>
+        <p class="page-hero__lead page-stagger" style="--delay: 160ms;">
           Filter Kashbot's 11 specialized hardware, sensor AI, spraying, and photonics modules across 5 engineering
           vectors—each architected for steep Himalayan orchards and chemical-free field operations.
         </p>
-        <div class="page-hero__pills">
+        <div class="page-hero__pills page-stagger" style="--delay: 210ms;">
           <div class="institutional-pill"><span class="pulse-dot"></span><span>11 SYSTEMS · 5 R&amp;D VECTORS</span></div>
           <div class="institutional-pill"><span class="pulse-dot"></span><span>TRL-5 FIELD VALIDATED AT SKUAST-K</span>
           </div>
