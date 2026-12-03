@@ -50,7 +50,10 @@ const requiredClasses = [
   '.trial-inspect-btn',
   '.is-docked',
   '.mower-section',
-  '.mower-svg'
+  '.mower-svg',
+  '@view-transition',
+  '.page-hero',
+  '.platform-portals'
 ];
 
 let failed = false;

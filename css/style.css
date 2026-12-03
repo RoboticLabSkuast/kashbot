@@ -55,6 +55,41 @@
   initial-value: 0%;
 }
 
+/* Native Cross-Document View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: mpa-out 0.24s var(--ease) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: mpa-in 0.28s var(--ease) both;
+  }
+
+  @keyframes mpa-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes mpa-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
 /* ==========================================================================
    AIROS FIRST-VISIT BOOT SEQUENCE
    ========================================================================== */
@@ -362,7 +397,10 @@ body.motion-paused *::after {
 .hero-grid>*,
 .overview-grid>*,
 .blueprint-shell>*,
+.platform-portals>*,
 .mower-shell>*,
+.mower-arch-grid>*,
+.page-cta-box>*,
 .incubation-grid>*,
 .trials-grid>*,
 .impact-grid>*,
@@ -440,6 +478,7 @@ body.motion-paused *::after {
   position: sticky;
   top: 0;
   z-index: 60;
+  view-transition-name: site-header;
   background: rgba(var(--void-rgb), 0.88);
   border-bottom: 1px solid var(--line-dark);
   backdrop-filter: blur(16px);
@@ -550,9 +589,10 @@ body.motion-paused *::after {
 }
 
 .nav-link:hover,
-.nav-link.active {
+.nav-link.active,
+.nav-link[aria-current="page"] {
   color: var(--ink-light);
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* Header Right */
@@ -4620,6 +4660,276 @@ dialog::backdrop {
 }
 
 /* ==========================================================================
+   MULTI-PAGE SUB-HERO, PORTAL BRIDGES, MOWER SPEC MATRIX & FOOTER SITEMAP
+   ========================================================================== */
+.page-hero {
+  position: relative;
+  padding: 3.75rem 0 3.25rem;
+  background: var(--void);
+  background-image:
+    radial-gradient(ellipse 68% 58% at 78% 15%, rgba(var(--herb-rgb), 0.2), transparent 68%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--line-dark);
+  overflow: clip;
+}
+
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  margin-bottom: 1.15rem;
+}
+
+.page-hero .institutional-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line-dark-strong);
+  color: var(--ink-light);
+}
+
+.page-hero .institutional-pill--accent {
+  background: rgba(var(--herb-rgb), 0.24);
+  border-color: rgba(var(--signal-bright-rgb), 0.45);
+  color: var(--signal-bright);
+}
+
+.page-breadcrumb a:hover {
+  color: var(--signal-bright);
+}
+
+.page-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  max-width: 52rem;
+  margin-bottom: 1rem;
+}
+
+.page-hero__lead {
+  font-size: 1.06rem;
+  line-height: 1.68;
+  color: var(--ink-light-muted);
+  max-width: 46rem;
+  margin-bottom: 1.6rem;
+}
+
+.page-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Homepage Compact Deep-Dive Portals */
+.platform-portals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 2.25rem;
+}
+
+.portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: var(--void);
+  color: var(--ink-light);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 1.15rem;
+  padding: 1.65rem 1.75rem;
+  box-shadow: var(--shadow-dark);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.portal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--signal-bright-rgb), 0.55);
+}
+
+.portal-card--rd:hover {
+  border-color: rgba(var(--tomato-rgb), 0.65);
+}
+
+.portal-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.portal-card__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--signal-bright);
+}
+
+.portal-card--rd .portal-card__kicker {
+  color: #FF9478;
+}
+
+.portal-card__title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--paper);
+}
+
+.portal-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+}
+
+.portal-card__cta {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--signal-bright);
+}
+
+.portal-card--rd .portal-card__cta {
+  color: #FF9478;
+}
+
+/* Laser Mower Sub-Page Subsystem Matrix */
+.mower-arch-section {
+  padding: 5rem 0;
+  background: var(--ground);
+}
+
+.mower-arch-header {
+  max-width: 46rem;
+  margin-bottom: 2.25rem;
+}
+
+.mower-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.mower-arch-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--herb);
+  border-radius: 1.15rem;
+  padding: 1.65rem;
+  box-shadow: var(--shadow);
+}
+
+.mower-arch-card--laser {
+  border-top-color: var(--tomato);
+}
+
+.mower-arch-card__code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--herb);
+  margin-bottom: 0.5rem;
+}
+
+.mower-arch-card--laser .mower-arch-card__code {
+  color: var(--tomato);
+}
+
+.mower-arch-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+.mower-arch-card p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Sub-Page Bottom CTA Band */
+.page-cta-band {
+  padding: 4.25rem 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.page-cta-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background: var(--void);
+  color: var(--ink-light);
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 1.35rem;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-dark);
+}
+
+.page-cta-box h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 0.5rem;
+}
+
+.page-cta-box p {
+  font-size: 0.96rem;
+  color: var(--ink-light-muted);
+  max-width: 36rem;
+}
+
+.page-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Footer Sitemap Navigation */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  margin-top: 0.85rem;
+}
+
+.footer-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--signal-bright);
+  transition: color 0.18s var(--ease);
+}
+
+.footer-nav a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1080px) {
@@ -4705,6 +5015,8 @@ dialog::backdrop {
   }
 
   .purpose-vision-grid,
+  .platform-portals,
+  .mower-arch-grid,
   .form-row-2,
   .pipeline-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -4713,6 +5025,7 @@ dialog::backdrop {
   .impact-console,
   .mower-stage,
   .mower-readout,
+  .page-cta-box,
   .incubation-card,
   .contact-left,
   .contact-right {

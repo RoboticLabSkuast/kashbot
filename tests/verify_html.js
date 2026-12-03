@@ -2,15 +2,63 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join(__dirname, '..', 'index.html');
-if (!fs.existsSync(htmlPath)) {
-  console.error("FAIL: index.html does not exist");
-  process.exit(1);
+const rootDir = path.join(__dirname, '..');
+const pages = ['index.html', 'systems.html', 'laser-mower.html', 'about.html'];
+const contents = {};
+
+for (const page of pages) {
+  const fullPath = path.join(rootDir, page);
+  if (!fs.existsSync(fullPath)) {
+    console.error(`FAIL: Missing page ${page}`);
+    process.exit(1);
+  }
+  contents[page] = fs.readFileSync(fullPath, 'utf8');
 }
 
-const html = fs.readFileSync(htmlPath, 'utf8');
+const combinedHtml = pages.map(p => contents[p]).join('\n');
 
-const requiredStrings = [
+// Per-page multi-page navigation, viewport, and render-blocking expectations
+let failed = false;
+for (const page of pages) {
+  const html = contents[page];
+  const perPageChecks = [
+    'meta name="viewport"',
+    'rel="expect"',
+    'blocking="render"',
+    'index.html',
+    'systems.html',
+    'laser-mower.html',
+    'about.html',
+    'footer-nav',
+    'floating-whatsapp-btn'
+  ];
+  for (const check of perPageChecks) {
+    if (!html.includes(check)) {
+      console.error(`FAIL: ${page} missing "${check}"`);
+      failed = true;
+    }
+  }
+}
+
+// Page-specific anchor IDs
+const pageSpecific = {
+  'index.html': ['id="hero"', 'id="airos-blueprint"', 'id="trials"', 'id="trial-lightbox"', 'id="impact"', 'id="contact"', 'platform-portals'],
+  'systems.html': ['id="page-hero"', 'id="technologies"', 'id="motion-schematic"', 'data-tabs', 'data-filters'],
+  'laser-mower.html': ['id="page-hero"', 'id="laser-mower"', 'id="mower-architecture"', 'data-mower-mode="dual"'],
+  'about.html': ['id="page-hero"', 'id="about"', 'id="lifecycle"', 'id="incubation"']
+};
+
+for (const [page, checks] of Object.entries(pageSpecific)) {
+  for (const check of checks) {
+    if (!contents[page].includes(check)) {
+      console.error(`FAIL: ${page} missing page-specific marker "${check}"`);
+      failed = true;
+    }
+  }
+}
+
+// Sitewide company data, WebP assets, SEO, Web3Forms, institutional backing
+const requiredSitewide = [
   'Kashbot Agri Systems Private Limited',
   'Buchpora, Srinagar, Jammu &amp; Kashmir',
   '190020',
@@ -21,8 +69,6 @@ const requiredStrings = [
   'JetBrains+Mono',
   'assets/logo.svg',
   'assets/logo-mark.svg',
-  'data-tabs',
-  'data-filters',
   'Agricultural Robotics',
   'Precision Agricultural Machinery',
   'Intelligent Spraying Systems',
@@ -33,23 +79,15 @@ const requiredStrings = [
   'Integrate relevant sensors, control systems',
   'Build and test prototypes',
   'Evaluate performance and refine',
-  'meta name="viewport"',
-  'id="airos-blueprint"',
+  'Autonomous Grass-Cutting',
   'id="hero-lidar-canvas"',
-  'id="motion-schematic"',
   'id="vision-modes"',
   'id="boot-screen"',
-  'id="incubation"',
   'JKCIP',
   'SKIEE',
   'telemetry-ticker',
   'contour-divider',
   'footer-wordmark',
-  'id="technologies"',
-  'id="trials"',
-  'id="lifecycle"',
-  'id="impact"',
-  'id="contact"',
   'fetchpriority="high"',
   'assets/rover.png',
   'assets/active-spraying-trial.jpg',
@@ -60,11 +98,7 @@ const requiredStrings = [
   'assets/field-trial-setup.webp',
   'og:image',
   'application/ld+json',
-  'id="trial-lightbox"',
-  'id="laser-mower"',
-  'Autonomous Grass-Cutting',
   'wa.me/917006613634',
-  'floating-whatsapp-btn',
   'action="https://api.web3forms.com/submit"',
   '072bfda0-e3e8-45f7-a15c-c100ad09bd56',
   'name="access_key"',
@@ -79,16 +113,15 @@ const requiredStrings = [
   'name="botcheck"'
 ];
 
-let failed = false;
-requiredStrings.forEach(str => {
-  if (!html.includes(str)) {
-    console.error(`FAIL: Missing required content in index.html: "${str}"`);
+for (const str of requiredSitewide) {
+  if (!combinedHtml.includes(str)) {
+    console.error(`FAIL: Missing required content across 4-page site: "${str}"`);
     failed = true;
   }
-});
+}
 
 if (failed) {
   process.exit(1);
 } else {
-  console.log("PASS: index.html contains all required company data, Alpine Field-Engineering typography, interactive blueprint, and official logos.");
+  console.log("PASS: All 4 HTML pages, cross-document links, systems, R&D lifecycle, WebP photos, JKCIP/SKIEE incubation, and Web3Forms form are valid.");
 }

@@ -1405,6 +1405,14 @@ function initScrollSpy() {
 
   if (!sections.length || !navLinks.length || typeof window === 'undefined') return;
 
+  const hashLinks = Array.from(navLinks).filter(link => {
+    const href = link.getAttribute('href') || '';
+    return href.startsWith('#') && Boolean(document.getElementById(href.slice(1)));
+  });
+  if (!hashLinks.length) return;
+
+  const pageLinks = Array.from(navLinks).filter(link => link.getAttribute('aria-current') === 'page');
+
   window.addEventListener('scroll', () => {
     let currentId = '';
     const scrollPos = window.scrollY + 140;
@@ -1417,11 +1425,14 @@ function initScrollSpy() {
       }
     });
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentId}`) {
-        link.classList.add('active');
-      }
+    const matchesHash = hashLinks.some(link => link.getAttribute('href') === `#${currentId}`);
+
+    hashLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+    });
+
+    pageLinks.forEach(link => {
+      link.classList.toggle('active', !matchesHash);
     });
   }, { passive: true });
 }
