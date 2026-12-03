@@ -2834,9 +2834,69 @@ function initSpaRouter() {
   }
 }
 
+/**
+ * Light (Default) / Dark Theme Toggle with <meta name="color-scheme"> + localStorage sync
+ */
+function initThemeToggle() {
+  if (typeof document === 'undefined' || !document.documentElement) return;
+  const STORAGE_KEY = 'kashbot-theme';
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const toggleButtons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+
+  function getStoredTheme() {
+    try {
+      const val = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+      return val === 'dark' || val === 'light' ? val : 'light';
+    } catch (_) {
+      return 'light';
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute('content', normalized);
+    }
+    document.documentElement.setAttribute('data-theme', normalized);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', normalized === 'dark' ? '#0B100D' : '#F5F6F2');
+    }
+    toggleButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', normalized === 'dark' ? 'true' : 'false');
+    });
+    if (persist) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, normalized);
+        }
+      } catch (_) {}
+    }
+  }
+
+  applyTheme(getStoredTheme(), false);
+
+  toggleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+  });
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        applyTheme(e.newValue === 'dark' ? 'dark' : 'light', false);
+      }
+    });
+  }
+}
+
 // Global DOM Initialization
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initBootSequence();
     initSpaRouter();
     initMotionToggle();

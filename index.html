@@ -4,10 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('kashbot-theme');
+      var activeTheme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : 'light';
+      document.querySelector('meta[name="color-scheme"]').content = activeTheme;
+      document.documentElement.setAttribute('data-theme', activeTheme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
   <title>Kashbot Agri Systems — Alpine Precision Agricultural Robotics</title>
   <meta name="description"
     content="Kashbot Agri Systems Private Limited develops autonomous agricultural robotics, precision machinery, intelligent canopy spraying systems, and laser weed management prototypes in Srinagar, Jammu &amp; Kashmir.">
-  <meta name="theme-color" content="#0B100D">
+  <meta name="theme-color" content="#F5F6F2">
   <link rel="canonical" href="https://kashbot.in/">
 
   <!-- Open Graph & Twitter Card Metadata -->
@@ -121,12 +132,32 @@
           Contact</a>
       </nav>
 
-      <!-- Operations Status Pill & CTA -->
+      <!-- Operations Status Pill, Theme Toggle & CTA -->
       <div class="header-right">
         <div class="operations-meta" aria-label="Field Lab Status">
           <span class="pulse-dot"></span>
           <span class="meta-status">TRL-5 // FIELD ACTIVE</span>
         </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" data-theme-toggle aria-pressed="false"
+          title="Toggle light or dark theme">
+          <span class="theme-opt theme-opt--to-dark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <span class="theme-toggle-label">Dark</span>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+          <span class="theme-opt theme-opt--to-light">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span class="theme-toggle-label">Light</span>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+        </button>
         <a href="#contact" data-route="home" data-scroll-target="contact" class="btn-primary" id="header-cta-btn">Request
           Trial</a>
 
@@ -165,6 +196,23 @@
           class="nav-idx">05</span> Engineering Desk</a>
     </nav>
     <div class="mobile-drawer-footer">
+      <button type="button" class="theme-toggle-btn theme-toggle-btn--drawer" data-theme-toggle aria-pressed="false">
+        <span class="theme-opt theme-opt--to-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <span>Switch to Dark Mode</span>
+        </span>
+        <span class="theme-opt theme-opt--to-light">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span>Switch to Light Mode</span>
+        </span>
+      </button>
       <a href="#contact" data-route="home" data-scroll-target="contact" class="btn-primary mobile-drawer-link"
         style="width: 100%; --i: 5;">Request Pilot Trial</a>
     </div>
