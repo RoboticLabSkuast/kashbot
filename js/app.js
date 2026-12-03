@@ -112,10 +112,28 @@ let lidarAnimationControl = null;
 let cursorAnimationControl = null;
 const animationControllers = [];
 
+function isElementInActiveView(el) {
+  if (!el || typeof el.closest !== 'function') return true;
+  const view = el.closest('.spa-view');
+  return !view || !view.classList.contains('inactive');
+}
+
 function registerAnimationController(ctrl) {
   if (ctrl && typeof ctrl.start === 'function' && typeof ctrl.stop === 'function') {
     animationControllers.push(ctrl);
   }
+}
+
+function syncViewCanvases() {
+  animationControllers.forEach(ctrl => {
+    const active = !ctrl.viewEl || !ctrl.viewEl.classList.contains('inactive');
+    if (active) {
+      if (typeof ctrl.resize === 'function') ctrl.resize();
+      if (!isMotionPaused) ctrl.start();
+    } else {
+      ctrl.stop();
+    }
+  });
 }
 
 function prefersReducedMotion() {
@@ -168,36 +186,42 @@ function formatNumber(num) {
  * Global Motion Pause/Play Toggle (WCAG 2.2.2)
  */
 function initMotionToggle() {
-  const toggleBtn = document.getElementById('motion-toggle-btn');
-  if (!toggleBtn) return;
+  const buttons = document.querySelectorAll('#motion-toggle-btn, [data-motion-toggle]');
+  if (!buttons.length) return;
+
+  function syncButtons() {
+    buttons.forEach(btn => {
+      btn.textContent = isMotionPaused ? 'Play Motion' : 'Pause Motion';
+      btn.setAttribute(
+        'aria-label',
+        isMotionPaused ? 'Play ambient motion graphics' : 'Pause ambient motion graphics'
+      );
+    });
+  }
 
   if (prefersReducedMotion()) {
     isMotionPaused = true;
-    toggleBtn.textContent = 'Play Motion';
-    toggleBtn.setAttribute('aria-label', 'Play ambient motion graphics');
+    syncButtons();
   }
 
-  toggleBtn.addEventListener('click', () => {
-    isMotionPaused = !isMotionPaused;
-    if (typeof document !== 'undefined' && document.body) {
-      document.body.classList.toggle('motion-paused', isMotionPaused);
-    }
-    toggleBtn.textContent = isMotionPaused ? 'Play Motion' : 'Pause Motion';
-    toggleBtn.setAttribute(
-      'aria-label',
-      isMotionPaused ? 'Play ambient motion graphics' : 'Pause ambient motion graphics'
-    );
-    if (lidarAnimationControl) {
-      if (isMotionPaused) lidarAnimationControl.stop();
-      else lidarAnimationControl.start();
-    }
-    if (cursorAnimationControl) {
-      if (isMotionPaused) cursorAnimationControl.stop();
-      else cursorAnimationControl.start();
-    }
-    animationControllers.forEach(ctrl => {
-      if (isMotionPaused) ctrl.stop();
-      else ctrl.start();
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      isMotionPaused = !isMotionPaused;
+      if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.toggle('motion-paused', isMotionPaused);
+      }
+      syncButtons();
+      if (cursorAnimationControl) {
+        if (isMotionPaused) cursorAnimationControl.stop();
+        else cursorAnimationControl.start();
+      }
+      animationControllers.forEach(ctrl => {
+        if (isMotionPaused || (ctrl.viewEl && ctrl.viewEl.classList.contains('inactive'))) {
+          ctrl.stop();
+        } else {
+          ctrl.start();
+        }
+      });
     });
   });
 }
@@ -494,7 +518,7 @@ function initHeroLidarCanvas() {
   }
 
   function tick() {
-    if (isMotionPaused || !isVisible || (typeof document !== 'undefined' && document.hidden)) {
+    if (isMotionPaused || !isVisible || !isElementInActiveView(canvas) || (typeof document !== 'undefined' && document.hidden)) {
       rafId = null;
       return;
     }
@@ -504,7 +528,7 @@ function initHeroLidarCanvas() {
   }
 
   function start() {
-    if (!rafId && !isMotionPaused && isVisible) {
+    if (!rafId && !isMotionPaused && isVisible && isElementInActiveView(canvas)) {
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -516,7 +540,22 @@ function initHeroLidarCanvas() {
     }
   }
 
-  lidarAnimationControl = { start, stop };
+  const homeViewEl = typeof canvas.closest === 'function' ? canvas.closest('.spa-view') : null;
+  lidarAnimationControl = {
+    start: () => {
+      if (isElementInActiveView(canvas)) {
+        isVisible = true;
+        start();
+      }
+    },
+    stop,
+    resize: () => {
+      resize();
+      drawFrame();
+    },
+    viewEl: homeViewEl
+  };
+  registerAnimationController(lidarAnimationControl);
 
   resize();
   drawFrame();
@@ -1411,39 +1450,28 @@ function initHeaderScroll() {
 }
 
 function initScrollSpy() {
-  const sections = document.querySelectorAll('section[id]');
+  const contactSection = document.getElementById('contact');
+  const homeView = document.getElementById('view-home');
   const navLinks = document.querySelectorAll('.site-header .nav-link');
 
-  if (!sections.length || !navLinks.length || typeof window === 'undefined') return;
-
-  const hashLinks = Array.from(navLinks).filter(link => {
-    const href = link.getAttribute('href') || '';
-    return href.startsWith('#') && Boolean(document.getElementById(href.slice(1)));
-  });
-  if (!hashLinks.length) return;
-
-  const pageLinks = Array.from(navLinks).filter(link => link.getAttribute('aria-current') === 'page');
+  if (!contactSection || !homeView || !navLinks.length || typeof window === 'undefined') return;
 
   window.addEventListener('scroll', () => {
-    let currentId = '';
-    const scrollPos = window.scrollY + 140;
+    if (homeView.classList.contains('inactive')) return;
+    const scrollPos = window.scrollY + 180;
+    const top = contactSection.offsetTop;
+    const inContact = scrollPos >= top && scrollPos < top + contactSection.offsetHeight;
 
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = section.getAttribute('id');
+    navLinks.forEach(link => {
+      const target = link.getAttribute('data-scroll-target');
+      const route = link.getAttribute('data-route');
+      if (target === 'contact') {
+        link.classList.toggle('active', inContact);
+      } else if (route === 'home') {
+        link.classList.toggle('active', !inContact);
+      } else {
+        link.classList.remove('active');
       }
-    });
-
-    const matchesHash = hashLinks.some(link => link.getAttribute('href') === `#${currentId}`);
-
-    hashLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-    });
-
-    pageLinks.forEach(link => {
-      link.classList.toggle('active', !matchesHash);
     });
   }, { passive: true });
 }
@@ -1695,13 +1723,20 @@ function initPageHeroCanvas() {
   if (typeof document === 'undefined' || typeof window === 'undefined' || typeof requestAnimationFrame !== 'function') {
     return;
   }
-  const canvas = document.querySelector('.page-hero-canvas[data-hero-canvas]');
+  const canvases = document.querySelectorAll('.page-hero-canvas[data-hero-canvas]');
+  if (!canvases.length) return;
+
+  canvases.forEach(canvas => setupHeroCanvasInstance(canvas));
+}
+
+function setupHeroCanvasInstance(canvas) {
   if (!canvas || typeof canvas.getContext !== 'function') return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const mode = canvas.getAttribute('data-hero-canvas') || 'constellation';
   const hero = canvas.closest('.page-hero');
+  const viewEl = canvas.closest('.spa-view');
   let width = 0;
   let height = 0;
   let rafId = null;
@@ -1805,7 +1840,6 @@ function initPageHeroCanvas() {
     const tx = target.xNorm * width;
     const ty = target.yNorm * height;
 
-    // Subtle sweep fan
     const sweepAngle = Math.sin(t * 1.1) * 0.35 + Math.PI * 0.58;
     ctx.beginPath();
     ctx.moveTo(originX, originY);
@@ -1831,7 +1865,6 @@ function initPageHeroCanvas() {
       ctx.fill();
     });
 
-    // Active galvo laser lock line
     ctx.beginPath();
     ctx.moveTo(originX, originY);
     ctx.lineTo(tx, ty);
@@ -1893,7 +1926,7 @@ function initPageHeroCanvas() {
   }
 
   function tick() {
-    if (isMotionPaused || !isVisible || document.hidden) {
+    if (isMotionPaused || !isVisible || document.hidden || !isElementInActiveView(canvas)) {
       rafId = null;
       return;
     }
@@ -1903,7 +1936,7 @@ function initPageHeroCanvas() {
   }
 
   function start() {
-    if (!rafId && !isMotionPaused && isVisible) {
+    if (!rafId && !isMotionPaused && isVisible && isElementInActiveView(canvas)) {
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -1915,13 +1948,15 @@ function initPageHeroCanvas() {
     }
   }
 
-  registerAnimationController({ start, stop });
+  registerAnimationController({ start, stop, resize: () => { resize(); drawFrame(); }, viewEl });
   resize();
   drawFrame();
 
   window.addEventListener('resize', () => {
-    resize();
-    drawFrame();
+    if (isElementInActiveView(canvas)) {
+      resize();
+      drawFrame();
+    }
   }, { passive: true });
 
   if (hero) {
@@ -1938,14 +1973,14 @@ function initPageHeroCanvas() {
     if (typeof IntersectionObserver === 'function') {
       const obs = new IntersectionObserver((entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible && !isMotionPaused) start();
+        if (isVisible && !isMotionPaused && isElementInActiveView(canvas)) start();
         else stop();
       }, { threshold: 0.05 });
       obs.observe(hero);
     }
   }
 
-  if (!isMotionPaused) start();
+  if (!isMotionPaused && isElementInActiveView(canvas)) start();
 }
 
 /**
@@ -2088,7 +2123,7 @@ function initSprayDriftCanvas() {
   }
 
   function tick() {
-    if (isMotionPaused || !isVisible || document.hidden) {
+    if (isMotionPaused || !isVisible || document.hidden || !isElementInActiveView(canvas)) {
       rafId = null;
       return;
     }
@@ -2099,7 +2134,7 @@ function initSprayDriftCanvas() {
   }
 
   function start() {
-    if (!rafId && !isMotionPaused && isVisible) rafId = requestAnimationFrame(tick);
+    if (!rafId && !isMotionPaused && isVisible && isElementInActiveView(canvas)) rafId = requestAnimationFrame(tick);
   }
 
   function stop() {
@@ -2109,25 +2144,27 @@ function initSprayDriftCanvas() {
     }
   }
 
-  registerAnimationController({ start, stop });
+  registerAnimationController({ start, stop, resize: () => { resize(); drawFrame(); }, viewEl: canvas.closest('.spa-view') });
   resize();
   drawFrame();
 
   window.addEventListener('resize', () => {
-    resize();
-    drawFrame();
+    if (isElementInActiveView(canvas)) {
+      resize();
+      drawFrame();
+    }
   }, { passive: true });
 
   if (typeof IntersectionObserver === 'function') {
     const obs = new IntersectionObserver((entries) => {
       isVisible = entries[0]?.isIntersecting ?? true;
-      if (isVisible && !isMotionPaused) start();
+      if (isVisible && !isMotionPaused && isElementInActiveView(canvas)) start();
       else stop();
     }, { threshold: 0.05 });
     obs.observe(canvas);
   }
 
-  if (!isMotionPaused) start();
+  if (!isMotionPaused && isElementInActiveView(canvas)) start();
 }
 
 /**
@@ -2498,7 +2535,7 @@ function initMowerSimulator() {
   }
 
   function tick() {
-    if (isMotionPaused || !isVisible || !stageActive || document.hidden) {
+    if (isMotionPaused || !isVisible || !stageActive || document.hidden || !isElementInActiveView(canvas)) {
       rafId = null;
       return;
     }
@@ -2508,7 +2545,7 @@ function initMowerSimulator() {
   }
 
   function start() {
-    if (!rafId && !isMotionPaused && isVisible && stageActive) {
+    if (!rafId && !isMotionPaused && isVisible && stageActive && isElementInActiveView(canvas)) {
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -2520,7 +2557,7 @@ function initMowerSimulator() {
     }
   }
 
-  registerAnimationController({ start, stop });
+  registerAnimationController({ start, stop, resize: () => { resize(); drawFrame(); }, viewEl: canvas.closest('.spa-view') });
 
   canvas.addEventListener('pointerdown', (e) => {
     const r = canvas.getBoundingClientRect();
@@ -2586,19 +2623,222 @@ function initMowerSimulator() {
   if (typeof IntersectionObserver === 'function') {
     const obs = new IntersectionObserver((entries) => {
       isVisible = entries[0]?.isIntersecting ?? true;
-      if (isVisible && !isMotionPaused && stageActive) start();
+      if (isVisible && !isMotionPaused && stageActive && isElementInActiveView(canvas)) start();
       else stop();
     }, { threshold: 0.05 });
     obs.observe(canvas);
   }
 
-  if (!isMotionPaused) start();
+  if (!isMotionPaused && isElementInActiveView(canvas)) start();
+}
+
+/**
+ * Single-URL Multi-View SPA Router with State Caching & Same-Document Directional Transitions
+ */
+function initSpaRouter() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+  const views = document.querySelectorAll('.spa-view[data-view]');
+  if (!views.length) return;
+
+  const routeOrder = { home: 0, systems: 1, mower: 2, about: 3 };
+  const hashAliases = {
+    '': 'home',
+    home: 'home',
+    hero: 'home',
+    overview: 'home',
+    'airos-blueprint': 'home',
+    trials: 'home',
+    impact: 'home',
+    incubation: 'home',
+    contact: 'home',
+    systems: 'systems',
+    technologies: 'systems',
+    'motion-schematic': 'systems',
+    'laser-mower': 'mower',
+    mower: 'mower',
+    'mower-architecture': 'mower',
+    about: 'about',
+    lifecycle: 'about',
+    'about-incubation': 'about'
+  };
+  const titles = {
+    home: 'Kashbot Agri Systems — Alpine Precision Agricultural Robotics',
+    systems: 'Systems & Research Portfolio — Kashbot Agri Systems',
+    mower: 'Grass-Cutting & Laser-Weeding Mower (R&D) — Kashbot Agri Systems',
+    about: 'About, Pipeline & JKCIP/SKIEE Incubation — Kashbot Agri Systems'
+  };
+  const routeHashes = {
+    home: '#home',
+    systems: '#systems',
+    mower: '#laser-mower',
+    about: '#about'
+  };
+
+  let currentView = 'home';
+  const navLinks = document.querySelectorAll('.site-header .nav-link');
+
+  function updateNavHighlight(viewName, scrollTarget) {
+    navLinks.forEach(link => {
+      const route = link.getAttribute('data-route');
+      const target = link.getAttribute('data-scroll-target');
+      const isMatch = scrollTarget === 'contact'
+        ? target === 'contact'
+        : route === viewName && !target;
+      link.classList.toggle('active', isMatch);
+      if (isMatch) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function finishFocusAndScroll(targetViewEl, scrollTarget, shouldFocus) {
+    if (scrollTarget) {
+      const el = document.getElementById(scrollTarget);
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    if (shouldFocus && targetViewEl && typeof targetViewEl.focus === 'function') {
+      targetViewEl.focus({ preventScroll: true });
+    }
+  }
+
+  function switchView(targetViewName, opts = {}) {
+    const viewName = routeOrder[targetViewName] !== undefined ? targetViewName : 'home';
+    const scrollTarget = opts.scrollTarget || '';
+    const animate = opts.animate !== false;
+    const pushHash = opts.pushHash !== false;
+    const isSameView = viewName === currentView;
+    const targetViewEl = document.getElementById(`view-${viewName}`);
+    if (!targetViewEl) return;
+
+    if (pushHash) {
+      const nextHash = scrollTarget ? `#${scrollTarget}` : routeHashes[viewName];
+      if (window.location.hash !== nextHash && window.history && typeof window.history.pushState === 'function') {
+        window.history.pushState(null, '', nextHash);
+      }
+    }
+
+    if (isSameView) {
+      updateNavHighlight(viewName, scrollTarget);
+      if (scrollTarget) {
+        finishFocusAndScroll(targetViewEl, scrollTarget, false);
+      } else if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    const direction = (routeOrder[viewName] ?? 0) >= (routeOrder[currentView] ?? 0) ? 'forward' : 'backward';
+    currentView = viewName;
+
+    const applyDom = () => {
+      views.forEach(v => {
+        const match = v.getAttribute('data-view') === viewName;
+        v.classList.toggle('inactive', !match);
+        v.classList.remove('is-entering');
+        v.setAttribute('aria-hidden', match ? 'false' : 'true');
+        if (match) v.removeAttribute('inert');
+        else v.setAttribute('inert', 'inert');
+      });
+
+      updateNavHighlight(viewName, scrollTarget);
+      if (titles[viewName]) document.title = titles[viewName];
+
+      // Replay staggered header entrance inside the newly visible view
+      targetViewEl.querySelectorAll('.page-stagger').forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+
+      if (!scrollTarget && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      syncViewCanvases();
+    };
+
+    const canTransition =
+      animate &&
+      typeof document.startViewTransition === 'function' &&
+      !isMotionPaused &&
+      !prefersReducedMotion();
+
+    if (canTransition) {
+      let transition = null;
+      try {
+        transition = document.startViewTransition({
+          update: applyDom,
+          types: [direction]
+        });
+      } catch (_) {
+        transition = document.startViewTransition(applyDom);
+      }
+      if (transition && transition.finished && typeof transition.finished.finally === 'function') {
+        transition.finished.finally(() => {
+          syncViewCanvases();
+          finishFocusAndScroll(targetViewEl, scrollTarget, true);
+        });
+      } else {
+        finishFocusAndScroll(targetViewEl, scrollTarget, true);
+      }
+    } else {
+      applyDom();
+      if (animate && !isMotionPaused && !prefersReducedMotion()) {
+        targetViewEl.classList.add('is-entering');
+      }
+      finishFocusAndScroll(targetViewEl, scrollTarget, true);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target && typeof e.target.closest === 'function' ? e.target.closest('a[data-route]') : null;
+    if (!link) return;
+
+    e.preventDefault();
+    const targetRoute = link.getAttribute('data-route') || 'home';
+    const scrollTarget = link.getAttribute('data-scroll-target') || '';
+
+    const drawer = document.getElementById('mobile-drawer');
+    if (drawer && drawer.classList.contains('is-open')) {
+      const closeBtn = document.getElementById('mobile-menu-close-btn');
+      if (closeBtn) closeBtn.click();
+    }
+
+    switchView(targetRoute, { scrollTarget, pushHash: true, animate: true });
+  });
+
+  const backTopBtn = document.getElementById('back-to-top-btn');
+  if (backTopBtn) {
+    backTopBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+
+  function applyHashFromLocation(animate) {
+    const raw = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    const targetRoute = hashAliases[raw] || 'home';
+    const isSubSection = raw && raw !== 'home' && raw !== 'systems' && raw !== 'laser-mower' && raw !== 'mower' && raw !== 'about';
+    const scrollTarget = isSubSection ? raw : '';
+    switchView(targetRoute, { scrollTarget, pushHash: false, animate });
+  }
+
+  window.addEventListener('hashchange', () => applyHashFromLocation(true));
+  if (window.location.hash) {
+    applyHashFromLocation(false);
+  }
 }
 
 // Global DOM Initialization
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     initBootSequence();
+    initSpaRouter();
     initMotionToggle();
     initHeroLidarCanvas();
     initPageHeroCanvas();

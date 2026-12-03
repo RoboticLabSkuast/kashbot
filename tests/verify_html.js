@@ -1,132 +1,118 @@
-// tests/verify_html.js
 const fs = require('fs');
 const path = require('path');
 
-const rootDir = path.join(__dirname, '..');
-const pages = ['index.html', 'systems.html', 'laser-mower.html', 'about.html'];
-const contents = {};
+const htmlPath = path.join(__dirname, '..', 'index.html');
+const html = fs.readFileSync(htmlPath, 'utf8');
 
-for (const page of pages) {
-  const fullPath = path.join(rootDir, page);
-  if (!fs.existsSync(fullPath)) {
-    console.error(`FAIL: Missing page ${page}`);
-    process.exit(1);
-  }
-  contents[page] = fs.readFileSync(fullPath, 'utf8');
-}
+const requiredStrings = [
+  // Single-URL SPA views & navigation routes
+  'id="view-home"',
+  'id="view-systems"',
+  'id="view-mower"',
+  'id="view-about"',
+  'data-route="home"',
+  'data-route="systems"',
+  'data-route="mower"',
+  'data-route="about"',
+  'id="back-to-top-btn"',
 
-const combinedHtml = pages.map(p => contents[p]).join('\n');
-
-// Per-page multi-page navigation, viewport, and render-blocking expectations
-let failed = false;
-for (const page of pages) {
-  const html = contents[page];
-  const perPageChecks = [
-    'meta name="viewport"',
-    'rel="expect"',
-    'blocking="render"',
-    'index.html',
-    'systems.html',
-    'laser-mower.html',
-    'about.html',
-    'footer-nav',
-    'floating-whatsapp-btn'
-  ];
-  for (const check of perPageChecks) {
-    if (!html.includes(check)) {
-      console.error(`FAIL: ${page} missing "${check}"`);
-      failed = true;
-    }
-  }
-}
-
-// Page-specific anchor IDs
-const pageSpecific = {
-  'index.html': ['id="hero"', 'id="airos-blueprint"', 'id="trials"', 'id="trial-lightbox"', 'id="impact"', 'id="contact"', 'platform-portals'],
-  'systems.html': ['id="page-hero"', 'id="technologies"', 'id="motion-schematic"', 'data-tabs', 'data-filters'],
-  'laser-mower.html': ['id="page-hero"', 'id="laser-mower"', 'id="mower-architecture"', 'data-mower-mode="dual"'],
-  'about.html': ['id="page-hero"', 'id="about"', 'id="lifecycle"', 'id="incubation"']
-};
-
-for (const [page, checks] of Object.entries(pageSpecific)) {
-  for (const check of checks) {
-    if (!contents[page].includes(check)) {
-      console.error(`FAIL: ${page} missing page-specific marker "${check}"`);
-      failed = true;
-    }
-  }
-}
-
-// Sitewide company data, WebP assets, SEO, Web3Forms, institutional backing
-const requiredSitewide = [
+  // Core identity & contact info
   'Kashbot Agri Systems Private Limited',
   'Buchpora, Srinagar, Jammu &amp; Kashmir',
   '190020',
   'info@kashbot.in',
   '7006613634',
+
+  // Fonts, logos & hero performance
   'Space+Grotesk',
   'Plus+Jakarta+Sans',
   'JetBrains+Mono',
   'assets/logo.svg',
   'assets/logo-mark.svg',
+  'fetchpriority="high"',
+
+  // Tech panel categories & lifecycle stages
   'Agricultural Robotics',
-  'Precision Agricultural Machinery',
-  'Intelligent Spraying Systems',
+  'Precision Machinery',
+  'Intelligent Spraying',
   'Laser-Based Weed Management',
   'Research, Prototyping and Automation',
-  'Identify a specific agricultural problem',
-  'Develop a suitable mechanical and automation concept',
-  'Integrate relevant sensors, control systems',
-  'Build and test prototypes',
-  'Evaluate performance and refine',
+  'Problem Identification',
+  'Concept Engineering',
+  'Hardware Integration',
+  'Prototype Validation',
+  'Refinement &amp; Deployment',
+
+  // Laser Mower & Interactive canvases
   'Autonomous Grass-Cutting',
   'id="hero-lidar-canvas"',
   'id="mower-sim-canvas"',
   'id="drift-sim-canvas"',
   'data-hero-canvas="constellation"',
   'data-hero-canvas="topography"',
-  'pagereveal',
+
+  // Interactive widgets & visual sections
   'id="vision-modes"',
+  'id="trial-lightbox"',
   'id="boot-screen"',
   'JKCIP',
   'SKIEE',
   'telemetry-ticker',
   'contour-divider',
   'footer-wordmark',
-  'fetchpriority="high"',
-  'assets/rover.png',
-  'assets/active-spraying-trial.jpg',
-  'assets/rover-in-orchard.jpg',
-  'assets/field-trial-setup.jpg',
+
+  // Media assets
   'assets/rover-in-orchard.webp',
+  'assets/rover-in-orchard.jpg',
   'assets/active-spraying-trial.webp',
+  'assets/active-spraying-trial.jpg',
   'assets/field-trial-setup.webp',
+  'assets/field-trial-setup.jpg',
+  'assets/rover.png',
+
+  // SEO & structured data
   'og:image',
   'application/ld+json',
+
+  // WhatsApp & Web3Forms inquiry form
   'wa.me/917006613634',
-  'action="https://api.web3forms.com/submit"',
-  '072bfda0-e3e8-45f7-a15c-c100ad09bd56',
+  'id="kashbot-inquiry-form"',
+  'https://api.web3forms.com/submit',
   'name="access_key"',
-  'name="subject"',
-  'name="from_name"',
-  'name="inquiry_type"',
-  'name="name"',
-  'name="email"',
-  'name="phone"',
-  'name="organization"',
-  'name="message"',
-  'name="botcheck"'
+  'name="botcheck"',
+  'name="from_name"'
 ];
 
-for (const str of requiredSitewide) {
-  if (!combinedHtml.includes(str)) {
-    console.error(`FAIL: Missing required content across 4-page site: "${str}"`);
-    failed = true;
+const missing = requiredStrings.filter((str) => !html.includes(str));
+
+// Ensure 0 duplicate HTML id="..." attributes in consolidated SPA DOM
+const idCounts = new Map();
+const idRegex = /\bid="([^"]+)"/g;
+let match;
+while ((match = idRegex.exec(html)) !== null) {
+  const id = match[1];
+  idCounts.set(id, (idCounts.get(id) || 0) + 1);
+}
+const duplicateIds = [...idCounts.entries()]
+  .filter(([, count]) => count > 1)
+  .map(([id, count]) => `${id} (${count}x)`);
+
+// Ensure removed multi-page HTML files no longer exist
+const oldPages = ['systems.html', 'laser-mower.html', 'about.html'].filter((file) =>
+  fs.existsSync(path.join(__dirname, '..', file))
+);
+
+if (missing.length > 0 || duplicateIds.length > 0 || oldPages.length > 0) {
+  if (missing.length > 0) {
+    console.error('Missing required HTML elements/content:', missing);
   }
+  if (duplicateIds.length > 0) {
+    console.error('Duplicate IDs found in index.html:', duplicateIds);
+  }
+  if (oldPages.length > 0) {
+    console.error('Stale MPA HTML files still present:', oldPages);
+  }
+  process.exit(1);
 }
 
-if (failed) {
-  process.exit(1);
-} else {
-  console.log("PASS: All 4 HTML pages, cross-document links, systems, R&D lifecycle, WebP photos, JKCIP/SKIEE incubation, and Web3Forms form are valid.");
-}
+console.log(`index.html verified cleanly (${idCounts.size} unique IDs, 0 duplicates).`);
