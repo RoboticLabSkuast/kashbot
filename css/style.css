@@ -92,7 +92,7 @@ html[data-theme="dark"] {
 @property --fill {
   syntax: '<percentage>';
   inherits: false;
-  initial-value: 0%;
+  initial-value: 100%;
 }
 
 @property --rim-angle {
@@ -5301,9 +5301,14 @@ html[data-theme="dark"] .site-footer {
   color: transparent;
   -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.16);
   background: linear-gradient(90deg, var(--herb), var(--signal-bright)) no-repeat;
-  background-size: var(--fill, 0%) 100%;
+  background-size: var(--fill, 100%) 100%;
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+body.motion-paused .footer-wordmark {
+  animation: none;
+  --fill: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -5311,7 +5316,7 @@ html[data-theme="dark"] .site-footer {
     .footer-wordmark {
       animation: wordmark-fill linear both;
       animation-timeline: view(block);
-      animation-range: entry 0% cover 55%;
+      animation-range: entry 0% entry 95%;
     }
     @keyframes wordmark-fill {
       from { --fill: 0%; }
