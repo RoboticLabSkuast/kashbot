@@ -279,15 +279,16 @@ function initHeadlineDecode() {
 }
 
 /**
- * Field Trial Camera Vision Modes (RGB / NDVI / Thermal with View Transition Sweep)
+ * Synchronize Field Camera Vision Mode across #trials grid and #trial-lightbox
  */
-function initVisionModes() {
+function applyVisionMode(mode, useTransition) {
+  const safeMode = mode || 'rgb';
   const trialsSection = document.getElementById('trials');
   const trialsGrid = document.querySelector('.trials-grid');
-  const buttons = document.querySelectorAll('.vision-btn[data-vision]');
+  const trialsButtons = document.querySelectorAll('#trials .vision-btn[data-vision]');
   const readout = document.getElementById('vision-readout');
-
-  if (!trialsSection || !buttons.length) return;
+  const lightbox = document.getElementById('trial-lightbox');
+  const lbButtons = document.querySelectorAll('.lightbox-vision-btn[data-lb-vision]');
 
   const readouts = {
     rgb: 'SENSOR: RGB OPTICAL',
@@ -295,30 +296,51 @@ function initVisionModes() {
     thermal: 'SENSOR: LWIR THERMAL'
   };
 
+  const applyDOM = () => {
+    if (trialsSection) trialsSection.setAttribute('data-vision', safeMode);
+    if (lightbox) lightbox.setAttribute('data-vision', safeMode);
+
+    trialsButtons.forEach(b => {
+      const active = b.getAttribute('data-vision') === safeMode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    lbButtons.forEach(b => {
+      const active = b.getAttribute('data-lb-vision') === safeMode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (readout) {
+      readout.textContent = readouts[safeMode] || readouts.rgb;
+    }
+  };
+
+  if (useTransition && trialsGrid) {
+    trialsGrid.classList.add('vt-vision');
+    const transition = runWithViewTransition(applyDOM);
+    if (transition && transition.finished && typeof transition.finished.finally === 'function') {
+      transition.finished.finally(() => trialsGrid.classList.remove('vt-vision'));
+    } else {
+      trialsGrid.classList.remove('vt-vision');
+    }
+  } else {
+    applyDOM();
+  }
+}
+
+/**
+ * Field Trial Camera Vision Modes (RGB / NDVI / Thermal with View Transition Sweep)
+ */
+function initVisionModes() {
+  const buttons = document.querySelectorAll('#trials .vision-btn[data-vision]');
+  if (!buttons.length) return;
+
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       const mode = btn.getAttribute('data-vision') || 'rgb';
-      if (trialsGrid) trialsGrid.classList.add('vt-vision');
-
-      const transition = runWithViewTransition(() => {
-        trialsSection.setAttribute('data-vision', mode);
-        buttons.forEach(b => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        if (readout) {
-          readout.textContent = readouts[mode] || readouts.rgb;
-        }
-      });
-
-      if (transition && transition.finished && typeof transition.finished.finally === 'function') {
-        transition.finished.finally(() => {
-          if (trialsGrid) trialsGrid.classList.remove('vt-vision');
-        });
-      } else if (trialsGrid) {
-        trialsGrid.classList.remove('vt-vision');
-      }
+      applyVisionMode(mode, true);
     });
   });
 }
@@ -1365,6 +1387,193 @@ function initScrollSpy() {
   }, { passive: true });
 }
 
+/**
+ * Feature-detect discrete display transitions (guards Firefox allow-discrete quirk)
+ */
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (
+    typeof window === 'undefined' ||
+    typeof document === 'undefined' ||
+    !window.CSS ||
+    typeof window.CSS.supports !== 'function' ||
+    !window.CSS.supports('transition-behavior', 'allow-discrete') ||
+    !document.body
+  ) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  if (typeof getComputedStyle === 'function') {
+    getComputedStyle(probe).display;
+  }
+  probe.style.display = 'none';
+  supportsDisplayTransition = typeof getComputedStyle === 'function' && getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.CSS && typeof window.CSS.supports === 'function' && window.CSS.supports('overlay', 'auto')) &&
+    canTransitionDisplay()
+  );
+}
+
+async function closeTopLayer(element) {
+  if (!element || typeof element.close !== 'function') return;
+  if (!supportsTopLayerExit()) {
+    element.setAttribute('data-closing', '');
+    const animations = typeof element.getAnimations === 'function'
+      ? element.getAnimations({ subtree: true })
+      : [];
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map(a => a.finished)),
+        new Promise(resolve => setTimeout(resolve, 600))
+      ]);
+    }
+    if (!element.hasAttribute('data-closing')) return;
+    element.removeAttribute('data-closing');
+  }
+
+  element.close();
+}
+
+/**
+ * Native <dialog> Full-Screen Field Trial Photo Lightbox
+ */
+function initTrialLightbox() {
+  const dialog = document.getElementById('trial-lightbox');
+  const triggers = document.querySelectorAll('[data-trial-inspect]');
+  if (!dialog || !triggers.length || typeof dialog.showModal !== 'function') return;
+
+  const metaEl = document.getElementById('trial-lightbox-meta');
+  const badgeEl = document.getElementById('trial-lightbox-badge');
+  const titleEl = document.getElementById('trial-lightbox-title');
+  const descEl = document.getElementById('trial-lightbox-desc');
+  const tagsEl = document.getElementById('trial-lightbox-tags');
+  const imgEl = document.getElementById('trial-lightbox-img');
+  const webpEl = document.getElementById('trial-lightbox-webp');
+  const closeBtn = document.getElementById('trial-lightbox-close');
+  const lbVisionButtons = dialog.querySelectorAll('.lightbox-vision-btn[data-lb-vision]');
+  const trialsSection = document.getElementById('trials');
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const card = trigger.closest('.trial-card');
+      if (!card) return;
+
+      const cardImg = card.querySelector('.trial-card__img');
+      const cardWebp = card.querySelector('source[type="image/webp"]');
+      const cardBadge = card.querySelector('.trial-card__badge');
+      const cardMeta = card.querySelector('.trial-card__meta');
+      const cardTitle = card.querySelector('.trial-card__title');
+      const cardDesc = card.querySelector('.trial-card__desc');
+      const cardTags = card.querySelector('.trial-card__tags');
+
+      if (cardImg && imgEl) {
+        imgEl.src = cardImg.getAttribute('src') || '';
+        imgEl.alt = cardImg.getAttribute('alt') || '';
+        const w = cardImg.getAttribute('width');
+        const h = cardImg.getAttribute('height');
+        if (w) imgEl.setAttribute('width', w);
+        if (h) imgEl.setAttribute('height', h);
+      }
+
+      if (webpEl) {
+        webpEl.srcset = cardWebp ? (cardWebp.getAttribute('srcset') || '') : '';
+      }
+
+      if (metaEl && cardMeta) metaEl.textContent = cardMeta.textContent.trim();
+      if (badgeEl && cardBadge) badgeEl.textContent = cardBadge.textContent.trim();
+      if (titleEl && cardTitle) titleEl.textContent = cardTitle.textContent.trim();
+      if (descEl && cardDesc) descEl.textContent = cardDesc.textContent.trim();
+      if (tagsEl && cardTags) tagsEl.innerHTML = cardTags.innerHTML;
+
+      const activeVision = (trialsSection && trialsSection.getAttribute('data-vision')) || 'rgb';
+      applyVisionMode(activeVision, false);
+
+      dialog.removeAttribute('data-closing');
+      dialog.showModal();
+    });
+  });
+
+  lbVisionButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-lb-vision') || 'rgb';
+      applyVisionMode(mode, false);
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', (e) => {
+      if (!supportsTopLayerExit()) {
+        e.preventDefault();
+        closeTopLayer(dialog);
+      }
+    });
+  }
+
+  dialog.addEventListener('cancel', (e) => {
+    if (!supportsTopLayerExit()) {
+      e.preventDefault();
+      closeTopLayer(dialog);
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    dialog.returnValue = '';
+  });
+
+  if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e)) {
+        closeTopLayer(dialog);
+      }
+    });
+  }
+}
+
+/**
+ * Auto-hide floating WhatsApp CTA when Contact or Footer is visible
+ */
+function initFloatingFabAutoHide() {
+  if (typeof IntersectionObserver !== 'function' || typeof document === 'undefined') return;
+
+  const fab = document.querySelector('.floating-whatsapp-btn');
+  const contactSection = document.getElementById('contact');
+  const footer = document.querySelector('.site-footer');
+  const dockTargets = [contactSection, footer].filter(Boolean);
+
+  if (!fab || !dockTargets.length) return;
+
+  const activeDockSections = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        activeDockSections.add(entry.target);
+      } else {
+        activeDockSections.delete(entry.target);
+      }
+    });
+    fab.classList.toggle('is-docked', activeDockSections.size > 0);
+  }, { threshold: 0.08 });
+
+  dockTargets.forEach(target => observer.observe(target));
+}
+
 // Global DOM Initialization
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
@@ -1378,11 +1587,13 @@ if (typeof document !== 'undefined') {
     initSorrelFilters();
     initItemToggles();
     initVisionModes();
+    initTrialLightbox();
     initLifecycle();
     initImpactSlider();
     initFormSwitcher();
     initInquiryForm();
     initMobileNav();
+    initFloatingFabAutoHide();
     initInteractiveEffects();
     initTargetingCursor();
     initScrollRevealFallback();

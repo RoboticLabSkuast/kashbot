@@ -45,7 +45,10 @@ const requiredClasses = [
   '.impact-gauge',
   '.boot-screen',
   '.incubation-section',
-  '.incubation-card'
+  '.incubation-card',
+  '.trial-lightbox',
+  '.trial-inspect-btn',
+  '.is-docked'
 ];
 
 let failed = false;
