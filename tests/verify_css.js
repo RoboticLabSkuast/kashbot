@@ -58,10 +58,13 @@ const requiredClasses = [
   '.platform-portals',
   '@property --rim-angle',
   'active-view-transition-type',
+  '.spa-stage.is-sliding',
+  '.nav-slider',
   '.mower-sim-canvas',
   '.drift-sim-canvas',
   '.workspace-dock',
   '.workspace-tab',
+  '.workspace-tab-slider',
   '.vector-gallery-grid',
   '.lifecycle-visualizer',
   '.viewfinder-oscilloscope'

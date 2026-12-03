@@ -125,14 +125,15 @@
       </a>
 
       <!-- Desktop Single-Page Multi-Tab Navigation Links -->
-      <nav class="main-nav" aria-label="Main Navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
+        <span class="nav-slider" id="nav-slider" aria-hidden="true"></span>
         <a href="#home" data-route="home" class="nav-link active" aria-current="page"><span class="nav-idx">01</span>
-          Overview</a>
+          Home</a>
         <a href="#systems" data-route="systems" class="nav-link"><span class="nav-idx">02</span> Systems</a>
         <a href="#laser-mower" data-route="mower" class="nav-link"><span class="nav-idx">03</span> Mower</a>
         <a href="#trials" data-route="trials" class="nav-link"><span class="nav-idx">04</span> Trials</a>
         <a href="#about" data-route="about" class="nav-link"><span class="nav-idx">05</span> About</a>
-        <a href="#contact" data-scroll-target="contact" class="nav-link"><span class="nav-idx">06</span> Contact</a>
+        <a href="#contact" data-route="contact" class="nav-link"><span class="nav-idx">06</span> Contact</a>
       </nav>
 
       <!-- Operations Status Pill, Theme Toggle & CTA -->
@@ -162,7 +163,7 @@
             <span class="sr-only">Switch to light theme</span>
           </span>
         </button>
-        <a href="#contact" data-scroll-target="contact" class="btn-primary" id="header-cta-btn">Request Trial</a>
+        <a href="#contact" data-route="contact" class="btn-primary" id="header-cta-btn">Request Trial</a>
 
         <button type="button" class="mobile-menu-btn" id="mobile-menu-open-btn" aria-label="Open Navigation Menu"
           aria-expanded="false">
@@ -197,8 +198,8 @@
           class="nav-idx">04</span> Field Trials &amp; Impact</a>
       <a href="#about" data-route="about" class="mobile-drawer-link" style="--i: 4;"><span class="nav-idx">05</span>
         About &amp; Incubation</a>
-      <a href="#contact" data-scroll-target="contact" class="mobile-drawer-link" style="--i: 5;"><span
-          class="nav-idx">06</span> Engineering Desk</a>
+      <a href="#contact" data-route="contact" class="mobile-drawer-link" style="--i: 5;"><span
+          class="nav-idx">06</span> Contact &amp; Desk</a>
     </nav>
     <div class="mobile-drawer-footer">
       <button type="button" class="theme-toggle-btn theme-toggle-btn--drawer" data-theme-toggle aria-pressed="false">
@@ -219,7 +220,7 @@
           <span>Switch to Light Mode</span>
         </span>
       </button>
-      <a href="#contact" data-scroll-target="contact" class="btn-primary mobile-drawer-link"
+      <a href="#contact" data-route="contact" class="btn-primary mobile-drawer-link"
         style="width: 100%; --i: 6;">Request Pilot Trial</a>
     </div>
   </div>
@@ -277,7 +278,7 @@
               <a href="#laser-mower" data-route="mower" class="btn-secondary btn-secondary--dark">
                 <span>Launch Laser Mower Sim</span>
               </a>
-              <a href="#contact" data-scroll-target="contact" class="hero-text-link">Partner with Us &rarr;</a>
+              <a href="#contact" data-route="contact" class="hero-text-link">Partner with Us &rarr;</a>
             </div>
           </div>
 
@@ -417,6 +418,7 @@
         <div class="container">
           <div class="workspace-dock">
             <div class="workspace-tablist" role="tablist" aria-label="Kashbot Platform Modules" id="workspace-tablist">
+              <span class="workspace-tab-slider" id="workspace-tab-slider" aria-hidden="true"></span>
               <button type="button" role="tab" id="tab-btn-home" class="workspace-tab is-active"
                 data-route="home" aria-selected="true" aria-controls="view-home" tabindex="0">
                 <span class="workspace-tab__icon" aria-hidden="true">
@@ -428,7 +430,7 @@
                   </svg>
                 </span>
                 <span class="workspace-tab__idx">01</span>
-                <span class="workspace-tab__label">Overview &amp; AIROS</span>
+                <span class="workspace-tab__label">Home &amp; AIROS</span>
               </button>
 
               <button type="button" role="tab" id="tab-btn-systems" class="workspace-tab"
@@ -479,12 +481,24 @@
                   </svg>
                 </span>
                 <span class="workspace-tab__idx">05</span>
-                <span class="workspace-tab__label">About &amp; Pipeline</span>
+                <span class="workspace-tab__label">About</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-btn-contact" class="workspace-tab"
+                data-route="contact" aria-selected="false" aria-controls="view-contact" tabindex="-1">
+                <span class="workspace-tab__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <span class="workspace-tab__idx">06</span>
+                <span class="workspace-tab__label">Contact</span>
               </button>
             </div>
 
             <div class="workspace-dock__meta" aria-hidden="true">
-              <span class="workspace-dock__indicator" id="workspace-active-label">MODULE 01 / 05</span>
+              <span class="workspace-dock__indicator" id="workspace-active-label">MODULE 01 / 06</span>
             </div>
           </div>
         </div>
@@ -1858,7 +1872,7 @@
                   </div>
 
                   <div class="mower-cta-row">
-                    <a href="#contact" data-scroll-target="contact" class="btn-primary">Partner on Laser Mower Pilot
+                    <a href="#contact" data-route="contact" class="btn-primary">Partner on Laser Mower Pilot
                       &rarr;</a>
                   </div>
                 </div>
@@ -2405,6 +2419,153 @@
           </section>
         </div>
 
+        <!-- ================================================================
+             TAB 6: CONTACT & WEB3FORMS ENGINEERING DESK
+             ================================================================ -->
+        <div class="spa-view inactive" id="view-contact" data-view="contact" role="tabpanel"
+          aria-labelledby="tab-btn-contact" aria-hidden="true" inert tabindex="-1">
+          <section class="contact-section" id="contact">
+            <div class="container">
+              <div class="contact-card">
+                <div class="contact-left">
+                  <div class="section-tag section-tag--light">06 // Engineering Desk</div>
+                  <h2 class="section-title section-title--light">Partner with Kashbot Agri Systems</h2>
+                  <p class="contact-intro">
+                    Whether you are an orchardist seeking field trials, an agricultural institution exploring research
+                    partnerships, or a commercial distributor, our Srinagar engineering team is ready to collaborate.
+                  </p>
+
+                  <ul class="contact-info-list">
+                    <li class="contact-info-item">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <div>
+                        <strong>Location:</strong><br>
+                        Buchpora, Srinagar, Jammu &amp; Kashmir – 190020, India
+                      </div>
+                    </li>
+                    <li class="contact-info-item">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                      </svg>
+                      <div>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:info@kashbot.in" class="contact-link">info@kashbot.in</a>
+                      </div>
+                    </li>
+                    <li class="contact-info-item">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <path
+                          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                      <div>
+                        <strong>WhatsApp &amp; Phone:</strong><br>
+                        <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
+                          target="_blank" rel="noopener noreferrer" class="contact-link"
+                          aria-label="Chat with Kashbot on WhatsApp">7006613634 (Tap to Chat)</a>
+                      </div>
+                    </li>
+                  </ul>
+
+                  <div class="contact-coords">
+                    <span>LAT 34.1442° N</span>
+                    <span>LON 74.8124° E</span>
+                    <span>ALT 1,585 M</span>
+                  </div>
+                </div>
+
+                <div class="contact-right">
+                  <!-- One-Tap WhatsApp Direct Strip -->
+                  <div class="whatsapp-quick-banner">
+                    <div class="whatsapp-quick-text">
+                      <span class="pulse-dot"></span>
+                      <span>Fastest response: Connect directly with engineering</span>
+                    </div>
+                    <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
+                      target="_blank" rel="noopener noreferrer" class="whatsapp-pill-btn"
+                      aria-label="One-tap WhatsApp direct chat">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                          d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.928-.46-1.528-.63-2.522-2.18-2.598-2.28-.077-.101-.624-.832-.624-1.587 0-.756.398-1.127.539-1.28.14-.153.308-.192.41-.192.103 0 .205.002.296.006.096.004.225-.036.35.267.129.313.438 1.07.476 1.149.038.079.064.172.013.275-.051.103-.077.167-.154.256-.077.09-.161.2-.23.269-.077.077-.157.161-.067.315.09.154.4 1.002 1.488 1.701.353.227.65.372.873.443.355.113.565.097.778-.015.244-.128.846-.492 1.077-.795.231-.303.231-.564.161-.667-.07-.102-.256-.164-.541-.308z" />
+                      </svg>
+                      <span>Chat on WhatsApp</span>
+                    </a>
+                  </div>
+
+                  <div class="contact-mode-chips" role="group" aria-label="Inquiry mode">
+                    <button type="button" class="chip is-on" id="mode-grower-btn" aria-pressed="true">Orchardist /
+                      Grower</button>
+                    <button type="button" class="chip" id="mode-partner-btn" aria-pressed="false">Institution /
+                      Research</button>
+                  </div>
+
+                  <form class="contact-form" id="kashbot-inquiry-form" action="https://api.web3forms.com/submit"
+                    method="POST" aria-label="Engineering and trial inquiry form" novalidate>
+                    <input type="hidden" name="access_key" value="072bfda0-e3e8-45f7-a15c-c100ad09bd56">
+                    <input type="hidden" name="subject" id="form-subject"
+                      value="New Engineering & Trial Inquiry — Kashbot Agri Systems">
+                    <input type="hidden" name="from_name" value="Kashbot Agri Systems Website">
+                    <input type="hidden" name="inquiry_type" id="form-inquiry-type"
+                      value="Orchardist / Commercial Grower">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1"
+                      aria-hidden="true" autocomplete="off">
+
+                    <div class="form-group">
+                      <label for="form-name">Your Full Name <span aria-hidden="true">*</span></label>
+                      <input type="text" id="form-name" name="name" placeholder="e.g. Er. Tariq Ahmad"
+                        autocomplete="name" enterkeyhint="next" required>
+                    </div>
+
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="form-email">Email Address <span aria-hidden="true">*</span></label>
+                        <input type="email" id="form-email" name="email" placeholder="name@domain.com"
+                          autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false"
+                          enterkeyhint="next" required>
+                      </div>
+                      <div class="form-group">
+                        <label for="form-phone">Phone / WhatsApp Number <span aria-hidden="true">*</span></label>
+                        <input type="tel" id="form-phone" name="phone" placeholder="7006613634" autocomplete="tel"
+                          inputmode="tel" enterkeyhint="next" required>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="form-org" id="label-org">Orchard / Farm Name</label>
+                      <input type="text" id="form-org" name="organization" placeholder="e.g. Valley Apple Orchards"
+                        autocomplete="organization" enterkeyhint="next">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="form-message" id="label-message">Acreage &amp; Field Trial Requirements *</label>
+                      <textarea id="form-message" name="message" rows="4"
+                        placeholder="Describe your orchard/farm size, crop types (e.g. apple, pear), or specific operational challenges..."
+                        required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-submit-inquiry" id="submit-inquiry-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                      </svg>
+                      <span>Send Inquiry to Engineering</span>
+                    </button>
+
+                    <div id="form-feedback-msg" role="status" aria-live="polite" style="display: none;"></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
       </div><!-- /.spa-stage -->
 
       <!-- Sequential Tab Switcher Footer Strip (Effortless Single-Page Tab Cycling) -->
@@ -2412,7 +2573,7 @@
         <div class="container workspace-pager__inner">
           <button type="button" class="pager-btn" id="tab-prev-btn">
             <span>&larr; Prev Module</span>
-            <strong id="tab-prev-label">About &amp; Pipeline</strong>
+            <strong id="tab-prev-label">Contact Desk</strong>
           </button>
           <div class="pager-dots" aria-hidden="true" id="workspace-pager-dots">
             <span class="pager-dot is-active" data-dot-route="home"></span>
@@ -2420,6 +2581,7 @@
             <span class="pager-dot" data-dot-route="mower"></span>
             <span class="pager-dot" data-dot-route="trials"></span>
             <span class="pager-dot" data-dot-route="about"></span>
+            <span class="pager-dot" data-dot-route="contact"></span>
           </div>
           <button type="button" class="pager-btn pager-btn--next" id="tab-next-btn">
             <span>Next Module &rarr;</span>
@@ -2439,146 +2601,6 @@
           d="M0,44 C240,20 440,62 680,36 S1080,18 1270,46 S1390,58 1440,34" />
       </svg>
     </div>
-
-    <!-- ============ CONTACT & WEB3FORMS ENGINEERING DESK (PERSISTENT) ============ -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="contact-card reveal-on-scroll">
-          <div class="contact-left">
-            <div class="section-tag section-tag--light">06 // Engineering Desk</div>
-            <h2 class="section-title section-title--light">Partner with Kashbot Agri Systems</h2>
-            <p class="contact-intro">
-              Whether you are an orchardist seeking field trials, an agricultural institution exploring research
-              partnerships, or a commercial distributor, our Srinagar engineering team is ready to collaborate.
-            </p>
-
-            <ul class="contact-info-list">
-              <li class="contact-info-item">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <div>
-                  <strong>Location:</strong><br>
-                  Buchpora, Srinagar, Jammu &amp; Kashmir – 190020, India
-                </div>
-              </li>
-              <li class="contact-info-item">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-                <div>
-                  <strong>Email:</strong><br>
-                  <a href="mailto:info@kashbot.in" class="contact-link">info@kashbot.in</a>
-                </div>
-              </li>
-              <li class="contact-info-item">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                <div>
-                  <strong>WhatsApp &amp; Phone:</strong><br>
-                  <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
-                    target="_blank" rel="noopener noreferrer" class="contact-link"
-                    aria-label="Chat with Kashbot on WhatsApp">7006613634 (Tap to Chat)</a>
-                </div>
-              </li>
-            </ul>
-
-            <div class="contact-coords">
-              <span>LAT 34.1442° N</span>
-              <span>LON 74.8124° E</span>
-              <span>ALT 1,585 M</span>
-            </div>
-          </div>
-
-          <div class="contact-right">
-            <!-- One-Tap WhatsApp Direct Strip -->
-            <div class="whatsapp-quick-banner">
-              <div class="whatsapp-quick-text">
-                <span class="pulse-dot"></span>
-                <span>Fastest response: Connect directly with engineering</span>
-              </div>
-              <a href="https://wa.me/917006613634?text=Hello%20Kashbot%20Agri%20Systems%2C%20I%20would%20like%20to%20inquire%20about%20your%20agricultural%20robotics%20and%20precision%20spraying%20systems."
-                target="_blank" rel="noopener noreferrer" class="whatsapp-pill-btn"
-                aria-label="One-tap WhatsApp direct chat">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.074-1.928-.46-1.528-.63-2.522-2.18-2.598-2.28-.077-.101-.624-.832-.624-1.587 0-.756.398-1.127.539-1.28.14-.153.308-.192.41-.192.103 0 .205.002.296.006.096.004.225-.036.35.267.129.313.438 1.07.476 1.149.038.079.064.172.013.275-.051.103-.077.167-.154.256-.077.09-.161.2-.23.269-.077.077-.157.161-.067.315.09.154.4 1.002 1.488 1.701.353.227.65.372.873.443.355.113.565.097.778-.015.244-.128.846-.492 1.077-.795.231-.303.231-.564.161-.667-.07-.102-.256-.164-.541-.308z" />
-                </svg>
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-
-            <div class="contact-mode-chips" role="group" aria-label="Inquiry mode">
-              <button type="button" class="chip is-on" id="mode-grower-btn" aria-pressed="true">Orchardist /
-                Grower</button>
-              <button type="button" class="chip" id="mode-partner-btn" aria-pressed="false">Institution /
-                Research</button>
-            </div>
-
-            <form class="contact-form" id="kashbot-inquiry-form" action="https://api.web3forms.com/submit" method="POST"
-              aria-label="Engineering and trial inquiry form" novalidate>
-              <input type="hidden" name="access_key" value="072bfda0-e3e8-45f7-a15c-c100ad09bd56">
-              <input type="hidden" name="subject" id="form-subject"
-                value="New Engineering & Trial Inquiry — Kashbot Agri Systems">
-              <input type="hidden" name="from_name" value="Kashbot Agri Systems Website">
-              <input type="hidden" name="inquiry_type" id="form-inquiry-type" value="Orchardist / Commercial Grower">
-              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1"
-                aria-hidden="true" autocomplete="off">
-
-              <div class="form-group">
-                <label for="form-name">Your Full Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="form-name" name="name" placeholder="e.g. Er. Tariq Ahmad" autocomplete="name"
-                  enterkeyhint="next" required>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="form-email">Email Address <span aria-hidden="true">*</span></label>
-                  <input type="email" id="form-email" name="email" placeholder="name@domain.com" autocomplete="email"
-                    autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required>
-                </div>
-                <div class="form-group">
-                  <label for="form-phone">Phone / WhatsApp Number <span aria-hidden="true">*</span></label>
-                  <input type="tel" id="form-phone" name="phone" placeholder="7006613634" autocomplete="tel"
-                    inputmode="tel" enterkeyhint="next" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="form-org" id="label-org">Orchard / Farm Name</label>
-                <input type="text" id="form-org" name="organization" placeholder="e.g. Valley Apple Orchards"
-                  autocomplete="organization" enterkeyhint="next">
-              </div>
-
-              <div class="form-group">
-                <label for="form-message" id="label-message">Acreage &amp; Field Trial Requirements *</label>
-                <textarea id="form-message" name="message" rows="4"
-                  placeholder="Describe your orchard/farm size, crop types (e.g. apple, pear), or specific operational challenges..."
-                  required></textarea>
-              </div>
-
-              <button type="submit" class="btn-primary btn-submit-inquiry" id="submit-inquiry-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-                <span>Send Inquiry to Engineering</span>
-              </button>
-
-              <div id="form-feedback-msg" role="status" aria-live="polite" style="display: none;"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
 
   </main>
 
@@ -2605,7 +2627,7 @@
           <a href="#laser-mower" data-route="mower">Laser Mower</a>
           <a href="#trials" data-route="trials">Trials &amp; Impact</a>
           <a href="#about" data-route="about">About</a>
-          <a href="#contact" data-scroll-target="contact">Contact</a>
+          <a href="#contact" data-route="contact">Contact</a>
         </nav>
       </div>
 

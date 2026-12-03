@@ -11,13 +11,17 @@ const requiredStrings = [
   'id="view-mower"',
   'id="view-trials"',
   'id="view-about"',
+  'id="view-contact"',
   'id="workspace-tablist"',
+  'id="workspace-tab-slider"',
+  'id="nav-slider"',
   'id="lifecycle-visualizer"',
   'data-route="home"',
   'data-route="systems"',
   'data-route="mower"',
   'data-route="trials"',
   'data-route="about"',
+  'data-route="contact"',
   'id="back-to-top-btn"',
 
   // Core identity & contact info

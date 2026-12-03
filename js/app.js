@@ -1670,25 +1670,41 @@ function initTrialLightbox() {
 }
 
 function initFloatingFabAutoHide() {
-  if (typeof IntersectionObserver !== 'function' || typeof document === 'undefined') return;
+  if (typeof document === 'undefined') return;
 
   const fab = document.querySelector('.floating-whatsapp-btn');
-  const contactSection = document.getElementById('contact');
+  const contactView = document.getElementById('view-contact');
   const footer = document.querySelector('.site-footer');
-  const dockTargets = [contactSection, footer].filter(Boolean);
+  if (!fab) return;
 
-  if (!fab || !dockTargets.length) return;
+  let footerVisible = false;
+  let activeRoute = 'home';
 
-  const activeDockSections = new Set();
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) activeDockSections.add(entry.target);
-      else activeDockSections.delete(entry.target);
-    });
-    fab.classList.toggle('is-docked', activeDockSections.size > 0);
-  }, { threshold: 0.08 });
+  const syncDockState = (viewName) => {
+    if (typeof viewName === 'string' && viewName) activeRoute = viewName;
+    const contactVisible = activeRoute === 'contact' || Boolean(
+      contactView &&
+      !contactView.classList.contains('inactive') &&
+      !contactView.classList.contains('is-leaving')
+    );
+    fab.classList.toggle('is-docked', contactVisible || footerVisible);
+  };
 
-  dockTargets.forEach(target => observer.observe(target));
+  if (typeof IntersectionObserver === 'function' && footer) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.target === footer) footerVisible = entry.isIntersecting;
+      });
+      syncDockState();
+    }, { threshold: 0.08 });
+    observer.observe(footer);
+  }
+
+  document.addEventListener('kashbot:viewchange', (e) => {
+    syncDockState(e && e.detail ? e.detail.view : undefined);
+  });
+
+  syncDockState();
 }
 
 function initLaserMower() {
@@ -2673,21 +2689,22 @@ function initMowerSimulator() {
 }
 
 /**
- * Single-Page Multi-Tab Router with Sliding Pill, Directional View Transitions & Keyboard Support
+ * Single-Page Multi-Tab Router with Sliding Pill, Directional Dual-Panel Slide Transitions & Keyboard Support
  */
 function initSpaRouter() {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   const views = document.querySelectorAll('.spa-view[data-view]');
   if (!views.length) return;
 
-  const routeList = ['home', 'systems', 'mower', 'trials', 'about'];
-  const routeOrder = { home: 0, systems: 1, mower: 2, trials: 3, about: 4 };
+  const routeList = ['home', 'systems', 'mower', 'trials', 'about', 'contact'];
+  const routeOrder = { home: 0, systems: 1, mower: 2, trials: 3, about: 4, contact: 5 };
   const routeLabels = {
-    home: 'Overview & AIROS',
+    home: 'Home & AIROS',
     systems: 'Systems Matrix',
     mower: 'Laser Mower',
     trials: 'Trials & Impact',
-    about: 'About & Pipeline'
+    about: 'About & Pipeline',
+    contact: 'Contact Desk'
   };
   const hashAliases = {
     '': 'home',
@@ -2704,18 +2721,28 @@ function initSpaRouter() {
     impact: 'trials',
     about: 'about',
     lifecycle: 'about',
-    incubation: 'about'
+    incubation: 'about',
+    contact: 'contact',
+    'inquiry-form': 'contact'
   };
   const routeHashes = {
     home: '#home',
     systems: '#systems',
     mower: '#laser-mower',
     trials: '#trials',
-    about: '#about'
+    about: '#about',
+    contact: '#contact'
   };
 
   let currentView = 'home';
+  let activeSlide = null;
+
+  const stageEl = document.querySelector('.spa-stage');
+  const mainNav = document.getElementById('main-nav');
+  const navSlider = document.getElementById('nav-slider');
   const navLinks = document.querySelectorAll('.site-header .nav-link');
+  const workspaceTablist = document.getElementById('workspace-tablist');
+  const tabSlider = document.getElementById('workspace-tab-slider');
   const workspaceTabs = document.querySelectorAll('.workspace-tab[data-route]');
   const activeIndicatorEl = document.getElementById('workspace-active-label');
   const prevBtn = document.getElementById('tab-prev-btn');
@@ -2724,7 +2751,42 @@ function initSpaRouter() {
   const nextLabelEl = document.getElementById('tab-next-label');
   const pagerDots = document.querySelectorAll('.pager-dot[data-dot-route]');
 
-  function syncDockAndPager(viewName) {
+  function positionSlider(container, slider, activeEl, animateSlider) {
+    if (!container || !slider) return;
+    if (!activeEl || !activeEl.offsetWidth) {
+      container.classList.remove('has-slider');
+      return;
+    }
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    if (!animateSlider) {
+      slider.style.transition = 'none';
+      slider.style.width = `${width}px`;
+      slider.style.transform = `translate3d(${left}px, 0, 0)`;
+      container.classList.add('has-slider');
+      void slider.offsetWidth;
+      slider.style.transition = '';
+      return;
+    }
+    container.classList.add('has-slider');
+    slider.style.width = `${width}px`;
+    slider.style.transform = `translate3d(${left}px, 0, 0)`;
+  }
+
+  function syncSliders(animateSlider = true) {
+    const activeTab = document.querySelector('.workspace-tab.is-active[data-route]');
+    const activeNav = document.querySelector('.site-header .nav-link.active');
+    positionSlider(workspaceTablist, tabSlider, activeTab, animateSlider);
+    positionSlider(mainNav, navSlider, activeNav, animateSlider);
+  }
+
+  function notifyViewChange(viewName) {
+    if (typeof CustomEvent === 'function' && typeof document.dispatchEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('kashbot:viewchange', { detail: { view: viewName } }));
+    }
+  }
+
+  function syncDockAndPager(viewName, animateSlider = true) {
     const idx = routeOrder[viewName] ?? 0;
     const prevIdx = (idx - 1 + routeList.length) % routeList.length;
     const nextIdx = (idx + 1) % routeList.length;
@@ -2748,15 +2810,14 @@ function initSpaRouter() {
     pagerDots.forEach(dot => {
       dot.classList.toggle('is-active', dot.getAttribute('data-dot-route') === viewName);
     });
+
+    syncSliders(animateSlider);
   }
 
-  function updateNavHighlight(viewName, scrollTarget) {
+  function updateNavHighlight(viewName) {
     navLinks.forEach(link => {
       const route = link.getAttribute('data-route');
-      const target = link.getAttribute('data-scroll-target');
-      const isMatch = scrollTarget === 'contact'
-        ? target === 'contact'
-        : route === viewName && !target;
+      const isMatch = route === viewName;
       link.classList.toggle('active', isMatch);
       if (isMatch) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -2779,15 +2840,57 @@ function initSpaRouter() {
     }
   }
 
+  function setSingleActiveViewDom(viewName) {
+    views.forEach(v => {
+      const match = v.getAttribute('data-view') === viewName;
+      v.classList.toggle('inactive', !match);
+      v.classList.remove('is-sliding-layer', 'is-leaving', 'is-entering', 'is-entering-forward', 'is-entering-backward');
+      v.style.transition = '';
+      v.style.transform = '';
+      v.style.opacity = '';
+      v.style.zIndex = '';
+      v.setAttribute('aria-hidden', match ? 'false' : 'true');
+      if (match) v.removeAttribute('inert');
+      else v.setAttribute('inert', 'inert');
+    });
+  }
+
+  function finalizeActiveSlide(commitViewName) {
+    if (!activeSlide) return;
+    const state = activeSlide;
+    activeSlide = null;
+    if (state.rafId && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(state.rafId);
+    }
+    if (state.timerId) clearTimeout(state.timerId);
+    if (state.targetEl && state.onTransitionEnd) {
+      state.targetEl.removeEventListener('transitionend', state.onTransitionEnd);
+    }
+    if (stageEl) {
+      stageEl.classList.remove('is-sliding');
+      stageEl.style.height = '';
+    }
+    setSingleActiveViewDom(commitViewName);
+    syncViewCanvases();
+    syncSliders(false);
+    notifyViewChange(commitViewName);
+  }
+
   function switchView(targetViewName, opts = {}) {
     const viewName = routeOrder[targetViewName] !== undefined ? targetViewName : 'home';
     const scrollTarget = opts.scrollTarget || '';
     const animate = opts.animate !== false;
     const pushHash = opts.pushHash !== false;
     const scrollToWorkspace = Boolean(opts.scrollToWorkspace);
-    const isSameView = viewName === currentView;
     const targetViewEl = document.getElementById(`view-${viewName}`);
     if (!targetViewEl) return;
+
+    if (activeSlide) {
+      finalizeActiveSlide(currentView);
+    }
+
+    const prevView = currentView;
+    const isSameView = viewName === prevView;
 
     if (pushHash) {
       const nextHash = scrollTarget ? `#${scrollTarget}` : routeHashes[viewName];
@@ -2797,88 +2900,131 @@ function initSpaRouter() {
     }
 
     if (isSameView) {
-      updateNavHighlight(viewName, scrollTarget);
-      syncDockAndPager(viewName);
+      updateNavHighlight(viewName);
+      syncDockAndPager(viewName, false);
+      notifyViewChange(viewName);
       scrollTargetSection(scrollTarget, scrollToWorkspace);
       return;
     }
 
-    const direction = (routeOrder[viewName] ?? 0) >= (routeOrder[currentView] ?? 0) ? 'forward' : 'backward';
+    const oldViewEl = document.getElementById(`view-${prevView}`);
+    const isForward = (routeOrder[viewName] ?? 0) >= (routeOrder[prevView] ?? 0);
     currentView = viewName;
 
-    const applyDom = () => {
-      views.forEach(v => {
-        const match = v.getAttribute('data-view') === viewName;
-        v.classList.toggle('inactive', !match);
-        v.classList.remove('is-entering', 'is-entering-forward', 'is-entering-backward', 'animate-children');
-        v.setAttribute('aria-hidden', match ? 'false' : 'true');
-        if (match) v.removeAttribute('inert');
-        else v.setAttribute('inert', 'inert');
-      });
+    const canSlide =
+      animate &&
+      Boolean(stageEl) &&
+      Boolean(oldViewEl) &&
+      !isMotionPaused &&
+      !prefersReducedMotion() &&
+      typeof requestAnimationFrame === 'function';
 
-      updateNavHighlight(viewName, scrollTarget);
-      syncDockAndPager(viewName);
-
+    if (!canSlide) {
+      setSingleActiveViewDom(viewName);
       if (animate && !isMotionPaused && !prefersReducedMotion()) {
         targetViewEl.classList.add('animate-children');
-      }
-
-      syncViewCanvases();
-    };
-
-    const canTransition =
-      animate &&
-      typeof document.startViewTransition === 'function' &&
-      !isMotionPaused &&
-      !prefersReducedMotion();
-
-    if (canTransition) {
-      let transition = null;
-      try {
-        transition = document.startViewTransition({
-          update: applyDom,
-          types: [direction]
-        });
-      } catch (_) {
-        transition = document.startViewTransition(applyDom);
-      }
-      if (transition && transition.finished && typeof transition.finished.finally === 'function') {
-        transition.finished.finally(() => {
-          syncViewCanvases();
-          scrollTargetSection(scrollTarget, scrollToWorkspace);
-        });
+        targetViewEl.classList.add(isForward ? 'is-entering-forward' : 'is-entering-backward');
       } else {
-        scrollTargetSection(scrollTarget, scrollToWorkspace);
+        views.forEach(v => v.classList.remove('animate-children'));
       }
-    } else {
-      applyDom();
-      if (animate && !isMotionPaused && !prefersReducedMotion()) {
-        targetViewEl.classList.add(direction === 'forward' ? 'is-entering-forward' : 'is-entering-backward');
-      }
+      updateNavHighlight(viewName);
+      syncDockAndPager(viewName, animate);
+      syncViewCanvases();
+      notifyViewChange(viewName);
       scrollTargetSection(scrollTarget, scrollToWorkspace);
-    }
-  }
-
-  // Click delegation for tab buttons, header nav, portal cards, footer links, and contact anchors
-  document.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-    const contactOnly = e.target && typeof e.target.closest === 'function'
-      ? e.target.closest('a[data-scroll-target]:not([data-route])')
-      : null;
-
-    if (contactOnly) {
-      e.preventDefault();
-      const targetId = contactOnly.getAttribute('data-scroll-target');
-      const drawer = document.getElementById('mobile-drawer');
-      if (drawer && drawer.classList.contains('is-open')) {
-        const closeBtn = document.getElementById('mobile-menu-close-btn');
-        if (closeBtn) closeBtn.click();
-      }
-      updateNavHighlight(currentView, targetId);
-      scrollTargetSection(targetId, false);
       return;
     }
+
+    const startHeight = Math.ceil(stageEl.getBoundingClientRect().height);
+    if (startHeight > 0) {
+      stageEl.style.height = `${startHeight}px`;
+    }
+    stageEl.classList.add('is-sliding');
+
+    views.forEach(v => {
+      if (v !== oldViewEl && v !== targetViewEl) {
+        v.classList.add('inactive');
+        v.classList.remove('is-sliding-layer', 'is-leaving', 'is-entering', 'is-entering-forward', 'is-entering-backward', 'animate-children');
+        v.style.transition = '';
+        v.style.transform = '';
+        v.style.opacity = '';
+        v.style.zIndex = '';
+        v.setAttribute('aria-hidden', 'true');
+        v.setAttribute('inert', 'inert');
+      }
+    });
+
+    oldViewEl.classList.remove('inactive', 'is-entering', 'is-entering-forward', 'is-entering-backward', 'animate-children');
+    oldViewEl.classList.add('is-sliding-layer', 'is-leaving');
+    oldViewEl.setAttribute('aria-hidden', 'true');
+    oldViewEl.setAttribute('inert', 'inert');
+    oldViewEl.style.zIndex = '1';
+    oldViewEl.style.transition = 'none';
+    oldViewEl.style.transform = 'translate3d(0, 0, 0)';
+    oldViewEl.style.opacity = '1';
+
+    targetViewEl.classList.remove('inactive', 'is-leaving', 'is-entering', 'is-entering-forward', 'is-entering-backward', 'animate-children');
+    targetViewEl.classList.add('is-sliding-layer');
+    targetViewEl.setAttribute('aria-hidden', 'false');
+    targetViewEl.removeAttribute('inert');
+    targetViewEl.style.zIndex = '2';
+    targetViewEl.style.transition = 'none';
+    targetViewEl.style.transform = isForward ? 'translate3d(100%, 0, 0)' : 'translate3d(-100%, 0, 0)';
+    targetViewEl.style.opacity = '0.32';
+
+    const targetHeight = Math.ceil(targetViewEl.getBoundingClientRect().height) || targetViewEl.offsetHeight;
+
+    updateNavHighlight(viewName);
+    syncDockAndPager(viewName, true);
+    notifyViewChange(viewName);
+    syncViewCanvases();
+    scrollTargetSection(scrollTarget, scrollToWorkspace);
+
+    // Commit initial offscreen coordinates before triggering GPU slide
+    void targetViewEl.offsetWidth;
+
+    const slideState = {
+      rafId: 0,
+      timerId: 0,
+      targetEl: targetViewEl,
+      onTransitionEnd: null
+    };
+    activeSlide = slideState;
+
+    const slideTransition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+
+    slideState.onTransitionEnd = (e) => {
+      if (e.target !== targetViewEl || e.propertyName !== 'transform') return;
+      if (activeSlide === slideState) finalizeActiveSlide(viewName);
+    };
+    targetViewEl.addEventListener('transitionend', slideState.onTransitionEnd);
+
+    slideState.rafId = requestAnimationFrame(() => {
+      if (activeSlide !== slideState) return;
+      slideState.rafId = 0;
+
+      oldViewEl.style.transition = slideTransition;
+      targetViewEl.style.transition = slideTransition;
+      targetViewEl.classList.add('animate-children');
+
+      oldViewEl.style.transform = isForward ? 'translate3d(-100%, 0, 0)' : 'translate3d(100%, 0, 0)';
+      oldViewEl.style.opacity = '0';
+      targetViewEl.style.transform = 'translate3d(0, 0, 0)';
+      targetViewEl.style.opacity = '1';
+
+      if (stageEl && targetHeight > 0) {
+        stageEl.style.height = `${targetHeight}px`;
+      }
+
+      slideState.timerId = setTimeout(() => {
+        if (activeSlide === slideState) finalizeActiveSlide(viewName);
+      }, 560);
+    });
+  }
+
+  // Click delegation for tab buttons, header nav, portal cards, footer links, and contact CTAs
+  document.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
     const trigger = e.target && typeof e.target.closest === 'function'
       ? e.target.closest('[data-route]')
@@ -2920,7 +3066,7 @@ function initSpaRouter() {
   // Sequential Prev / Next Pager Buttons
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      const r = prevBtn.getAttribute('data-target-route') || 'about';
+      const r = prevBtn.getAttribute('data-target-route') || 'contact';
       switchView(r, { pushHash: true, animate: true, scrollToWorkspace: true });
     });
   }
@@ -2932,9 +3078,8 @@ function initSpaRouter() {
   }
 
   // WAI-ARIA Tablist Keyboard Navigation (ArrowLeft / ArrowRight / Home / End)
-  const tablistEl = document.getElementById('workspace-tablist');
-  if (tablistEl) {
-    tablistEl.addEventListener('keydown', (e) => {
+  if (workspaceTablist) {
+    workspaceTablist.addEventListener('keydown', (e) => {
       const activeTab = document.activeElement;
       const idx = Array.from(workspaceTabs).indexOf(activeTab);
       if (idx === -1) return;
@@ -2954,17 +3099,6 @@ function initSpaRouter() {
     });
   }
 
-  // ScrollSpy highlights Contact when scrolled to Contact Desk
-  const contactSection = document.getElementById('contact');
-  if (contactSection) {
-    window.addEventListener('scroll', () => {
-      const scrollPos = window.scrollY + 220;
-      const top = contactSection.offsetTop;
-      const inContact = scrollPos >= top && scrollPos < top + contactSection.offsetHeight;
-      updateNavHighlight(currentView, inContact ? 'contact' : '');
-    }, { passive: true });
-  }
-
   const backTopBtn = document.getElementById('back-to-top-btn');
   if (backTopBtn) {
     backTopBtn.addEventListener('click', (e) => {
@@ -2977,12 +3111,9 @@ function initSpaRouter() {
 
   function applyHashFromLocation(animate) {
     const raw = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-    if (raw === 'contact') {
-      scrollTargetSection('contact', false);
-      return;
-    }
     const targetRoute = hashAliases[raw] || 'home';
-    const isSubSection = raw && !['home', 'systems', 'laser-mower', 'mower', 'trials', 'about'].includes(raw);
+    const topLevelHashes = ['home', 'systems', 'laser-mower', 'mower', 'trials', 'about', 'contact'];
+    const isSubSection = Boolean(raw && !topLevelHashes.includes(raw));
     const scrollTarget = isSubSection ? raw : '';
     const shouldScrollWorkspace = Boolean(raw && raw !== 'home');
     switchView(targetRoute, {
@@ -2993,8 +3124,16 @@ function initSpaRouter() {
     });
   }
 
-  syncDockAndPager('home');
-  window.addEventListener('hashchange', () => applyHashFromLocation(true));
+  syncDockAndPager('home', false);
+  notifyViewChange('home');
+
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', () => syncSliders(false), { passive: true });
+    window.addEventListener('hashchange', () => applyHashFromLocation(true));
+  }
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(() => syncSliders(false));
+  }
   if (window.location.hash) {
     applyHashFromLocation(false);
   }
