@@ -2738,9 +2738,6 @@ function initSpaRouter() {
   let activeSlide = null;
 
   const stageEl = document.querySelector('.spa-stage');
-  const mainNav = document.getElementById('main-nav');
-  const navSlider = document.getElementById('nav-slider');
-  const navLinks = document.querySelectorAll('.site-header .nav-link');
   const workspaceTablist = document.getElementById('workspace-tablist');
   const tabSlider = document.getElementById('workspace-tab-slider');
   const workspaceTabs = document.querySelectorAll('.workspace-tab[data-route]');
@@ -2775,9 +2772,7 @@ function initSpaRouter() {
 
   function syncSliders(animateSlider = true) {
     const activeTab = document.querySelector('.workspace-tab.is-active[data-route]');
-    const activeNav = document.querySelector('.site-header .nav-link.active');
     positionSlider(workspaceTablist, tabSlider, activeTab, animateSlider);
-    positionSlider(mainNav, navSlider, activeNav, animateSlider);
   }
 
   function notifyViewChange(viewName) {
@@ -2812,16 +2807,6 @@ function initSpaRouter() {
     });
 
     syncSliders(animateSlider);
-  }
-
-  function updateNavHighlight(viewName) {
-    navLinks.forEach(link => {
-      const route = link.getAttribute('data-route');
-      const isMatch = route === viewName;
-      link.classList.toggle('active', isMatch);
-      if (isMatch) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
   }
 
   function scrollTargetSection(targetId, scrollToWorkspace) {
@@ -2900,7 +2885,6 @@ function initSpaRouter() {
     }
 
     if (isSameView) {
-      updateNavHighlight(viewName);
       syncDockAndPager(viewName, false);
       notifyViewChange(viewName);
       scrollTargetSection(scrollTarget, scrollToWorkspace);
@@ -2927,7 +2911,6 @@ function initSpaRouter() {
       } else {
         views.forEach(v => v.classList.remove('animate-children'));
       }
-      updateNavHighlight(viewName);
       syncDockAndPager(viewName, animate);
       syncViewCanvases();
       notifyViewChange(viewName);
@@ -2974,7 +2957,6 @@ function initSpaRouter() {
 
     const targetHeight = Math.ceil(targetViewEl.getBoundingClientRect().height) || targetViewEl.offsetHeight;
 
-    updateNavHighlight(viewName);
     syncDockAndPager(viewName, true);
     notifyViewChange(viewName);
     syncViewCanvases();

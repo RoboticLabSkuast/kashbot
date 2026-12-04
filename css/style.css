@@ -869,76 +869,10 @@ html[data-theme="dark"] .btn-secondary--dark:hover {
   white-space: nowrap;
 }
 
-/* Main Nav */
-.main-nav {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-wrap: nowrap;
-}
-
-.nav-slider {
-  position: absolute;
-  left: 0;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--accent-ui);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 2;
-  transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring), opacity 0.2s var(--ease);
-}
-
-.main-nav.has-slider .nav-slider {
-  opacity: 1;
-}
-
-.main-nav.has-slider .nav-link.active::after {
-  display: none;
-}
-
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-soft);
-  padding: 0.45rem 0.6rem;
-  border-radius: 0.45rem;
-  white-space: nowrap;
-  transition: color 0.18s var(--ease), background 0.18s var(--ease);
-}
-
 .nav-idx {
   color: var(--accent-ui);
   opacity: 0.85;
   font-size: 0.66rem;
-}
-
-.nav-link:hover,
-.nav-link.active,
-.nav-link[aria-current="page"] {
-  color: var(--ink-strong);
-  background: rgba(var(--herb-rgb), 0.1);
-}
-
-.site-header .nav-link.active::after {
-  content: "";
-  position: absolute;
-  left: 0.6rem;
-  right: 0.6rem;
-  bottom: 2px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--accent-ui);
-  view-transition-name: nav-indicator;
 }
 
 .header-right {
@@ -1753,7 +1687,7 @@ html[data-theme="dark"] .telemetry-ticker {
 
 .workspace-dock-wrap {
   position: sticky;
-  top: 63px;
+  top: 75px;
   z-index: 45;
   background: rgba(var(--ground-rgb), 0.94);
   backdrop-filter: blur(14px);
@@ -5684,21 +5618,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1180px) {
-  .operations-meta {
-    display: none;
-  }
-}
-
 @media (max-width: 1080px) {
-  .main-nav {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: inline-flex;
-  }
-
   .workspace-dock__meta {
     display: none;
   }
@@ -5748,12 +5668,16 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
     display: none;
   }
 
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
   #header-cta-btn {
     display: none;
   }
 
   .workspace-dock-wrap {
-    top: 59px;
+    top: 65px;
     padding: 0.55rem 0;
   }
 

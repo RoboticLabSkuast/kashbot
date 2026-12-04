@@ -14,7 +14,6 @@ const requiredStrings = [
   'id="view-contact"',
   'id="workspace-tablist"',
   'id="workspace-tab-slider"',
-  'id="nav-slider"',
   'id="lifecycle-visualizer"',
   'data-route="home"',
   'data-route="systems"',
